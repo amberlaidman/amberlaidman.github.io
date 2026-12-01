@@ -30876,5 +30876,281 @@
       "[Unverified] UK trade press headlines report '240 jobs lost as Zurich restructures' (title only, UK business, not North America).",
       "[Unverified] A 2012 Insurance Journal headline says Zurich would add 150 jobs in Chicago (title only)."
     ]
+  },
+  {
+    "name": "Square",
+    "cats": [
+      {
+        "f": "Per Block's own \"Inside Block\" posts and its 2024 Workforce Diversity Report (published Aug 2025), the company maintains an Inclusion & Diversity team, publishes annual workforce diversity reports comparing representation against U.S. Census benchmarks, and in Sept 2025 expanded self-identification options to include LGBTQ+ status and socioeconomic background, which it describes as a first in its industry. The search surfaced no report of a DEI rollback at the company.",
+        "s": 2,
+        "d": 1
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Square/Block union activity, NLRB cases and labor lawsuits returned numerous NLRB matches, but all were against \"Block By Block Corp,\" an unrelated janitorial and facilities-services company, not Block, Inc. (Cash App/Square). A Jan 2024 Oregon WARN layoff notice from Block, Inc. itself states explicitly that none of the affected employees were represented by a union. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "Per Block's own climate disclosures, the company set a goal in 2020 to be net zero carbon for operations (Scopes 1, 2 and 3) by 2030, works with sustainability partner Watershed on carbon audits, and purchased 150,000 tonnes of carbon removal credits per its 2025 CDP filing. Block received a 'B' grade in the 2025 CDP Climate Change assessment for the second consecutive year, which CDP places in its \"management\" category rather than its top \"leadership\" tier.",
+        "s": 3,
+        "d": 1
+      },
+      {
+        "f": "Per Senate/House lobbying disclosure filings compiled by ProPublica and Quiver Quantitative, Block, Inc. lobbies on fintech, digital-asset and AI policy, with individual quarterly filings in the $10,000-$60,000 range (one filing shows $310,000 for a quarter in 2026) and about 49 lobbyists with prior government positions having worked for the company. Federal election filings under ticker XYZ show small-dollar PAC contributions (mostly $3,000-$5,000 each) split between Democratic and Republican recipients. This is routine, disclosed, bipartisan lobbying and PAC activity rather than a notable political-spending controversy.",
+        "s": 2,
+        "d": 0
+      },
+      {
+        "f": "Per Block's own press materials, the company (then Square) made Election Day a company holiday starting in 2016, gives employees time off to vote in other U.S. elections, and was an early member of the nonpartisan Time to Vote coalition. The search surfaced no later reversal of this policy.",
+        "s": 3,
+        "d": 1
+      },
+      {
+        "f": "Per TechCrunch and the company's SEC filing, Block confirmed in April 2022 that a former Cash App employee downloaded reports containing full names and brokerage account numbers for approximately 8.2 million current and former Cash App Investing customers, accessing the data after their employment had ended; the breach was discovered roughly four months after the access occurred. A class action alleged Block was slow and insufficiently detailed in its breach notification. Passwords, Social Security numbers and payment card data were not included.",
+        "s": 4,
+        "d": -1
+      },
+      {
+        "f": "Per multiple news reports, Block has cut staff in nearly continuous rounds since 2024: about 1,000 roles in Jan 2024, 931 roles (about 8% of headcount) in March 2025, and in Feb 2026 CEO Jack Dorsey announced cutting more than 4,000 employees, reducing headcount from over 10,000 to under 6,000 (roughly 40%), which Fast Company and other outlets reported was followed by a second, smaller round of cuts to Customer Ops, Risk Ops and Learning & Content Operations months later, plus some administrative rehiring of mistakenly cut staff.",
+        "s": 5,
+        "d": -1
+      },
+      {
+        "f": "MIXED: Per Block's own SEC pay-ratio disclosures and AFL-CIO Paywatch, CEO Jack Dorsey took a symbolic token salary (as low as $2-3 total in several recent years), giving a near-zero CEO-to-median-worker pay ratio. However, per SEC proxy filings and Comparably, other named executives (the CFO/COO and other business-unit leads) received total compensation in the $10-15 million range in the same period Block was conducting its largest-ever layoffs (Feb 2026, roughly 40% of staff). The CEO's own pay stayed symbolic while senior executives below him continued to earn multi-million-dollar packages during mass layoffs.",
+        "s": 2,
+        "d": 0
+      },
+      {
+        "f": "Per Dorsey's own Feb 2026 shareholder letter and multiple news outlets (Fast Company, Fox affiliates, onlabor.org), the roughly 40% workforce reduction announced that month was explicitly attributed to AI: Dorsey wrote that \"intelligence tools we're creating and using, paired with smaller and flatter teams, are enabling a new way of working,\" tying the cuts directly to AI-driven efficiency rather than financial distress, since the letter also states gross profit and profitability were improving at the time.",
+        "s": 4,
+        "d": -1
+      },
+      {
+        "f": "Per Block's own press materials, the company has funded a recurring small-grant program for Utah nonprofits since 2021 (the \"Squared\" grant initiative, over $150,000 distributed through its 2025 round), committed $100 million in 2020 to Black-owned banks and minority depository institutions, invested $25 million in community development financial institutions, and in 2025 committed $3 million plus in-kind relief to Los Angeles wildfire recovery through Square, Cash App and direct Block donations.",
+        "s": 3,
+        "d": 1
+      },
+      {
+        "f": "NO CONFIRMED FINDING: Block is not a defense or government contractor in the traditional sense; the search surfaced only routine functions \u2013 a Law Enforcement Response Team that processes subpoenas and legal requests for Cash App/Square user data, a Modern Slavery Act statement, and membership in the Tech Coalition and a partnership with INHOPE against online child sexual exploitation. No human-rights or civil-liberties controversy tied to government or law-enforcement cooperation was found.",
+        "s": 2,
+        "d": 0
+      },
+      {
+        "f": "Per BuiltIn company-benefits pages for Block across several of its U.S. offices, the company lists \"abortion travel benefits\" among its health benefits alongside fertility and transgender health care benefits. The search surfaced no later removal of this benefit.",
+        "s": 2,
+        "d": 1
+      },
+      {
+        "f": "Per the Consumer Financial Protection Bureau (Jan 2025) and a 46-state attorney general coalition (announced July 2026), Block agreed to pay up to $175 million (a $55 million fine plus up to $120 million in consumer refunds) to the CFPB, and separately $45 million to 46 states, to resolve allegations that Cash App's fraud-protection and dispute-resolution practices were inadequate and that the company misrepresented the scope of FDIC insurance on customer balances. Block said in its press statement that it \"strongly disagree[s] with the CFPB's mischaracterizations\" but settled to move past the matter.",
+        "s": 5,
+        "d": -1
+      }
+    ],
+    "wave": "Added Dec 1, 2026 (requested by name)",
+    "note": "Scored as Block, Inc. (formerly Square, Inc.), covering Square, Cash App, Afterpay and related brands. Near-continuous layoffs since 2024, the Feb 2026 round (~40% of staff) explicitly tied to AI. $220M+ combined CFPB/state settlements over Cash App fraud protection. 2022 insider data breach affected 8.2M Cash App Investing customers. Strong DEI, climate, voting-rights and community-giving record; CEO takes token pay while other executives earn multi-million packages during layoffs.",
+    "entity": "Block, Inc. (NYSE: XYZ), the financial technology company formerly known as Square, Inc., led by co-founder and CEO Jack Dorsey; businesses include Square (seller/merchant tools), Cash App, Afterpay, TIDAL, and the bitcoin-focused Proto and Bitkey units.",
+    "src": {
+      "0": [
+        [
+          "https://block.xyz/inside/2024-workforce-diversity-report",
+          "Aug 2025 workforce diversity report"
+        ],
+        [
+          "https://block.xyz/inside/building-teams-that-reflect-the-customers-we-serve",
+          "Sept 2025 expanded self-identification options"
+        ]
+      ],
+      "2": [
+        [
+          "https://block.xyz/inside/block-achieves-b-grade-in-2025-cdp-climate-assessment-signaling-strong-progress-toward-net-zero-leadership",
+          "Jan 2026 CDP 'B' grade announcement"
+        ],
+        [
+          "https://block.xyz/inside/net-zero-carbon-2022",
+          "2020 net zero by 2030 commitment"
+        ]
+      ],
+      "3": [
+        [
+          "https://projects.propublica.org/represent/lobbying/301025535",
+          "ProPublica lobbying disclosure record"
+        ],
+        [
+          "https://www.quiverquant.com/election-contributions/ticker/XYZ",
+          "PAC contribution record"
+        ]
+      ],
+      "4": [
+        [
+          "https://block.xyz/inside/press-release-make-voting-easy",
+          "2016 Election Day holiday announcement"
+        ],
+        [
+          "https://www.block.xyz/inside/press-release-time-off-to-vote-data",
+          "Time to Vote coalition membership"
+        ]
+      ],
+      "5": [
+        [
+          "https://techcrunch.com/2022/04/05/block-cash-app-data-breach/",
+          "2022 Cash App Investing insider breach"
+        ]
+      ],
+      "6": [
+        [
+          "https://www.theblock.co/post/388971/jack-dorseys-block-reportedly-cutting-up-to-10-of-workforce-in-latest-efficiency-push-bloomberg",
+          "Feb 2026 layoff reporting and layoff history"
+        ],
+        [
+          "https://www.fastcompany.com/91636771/w_32",
+          "Second 2026 round, Customer Ops/Risk Ops"
+        ]
+      ],
+      "7": [
+        [
+          "https://aflcio.org/paywatch/XYZ",
+          "CEO token pay, AFL-CIO Paywatch"
+        ],
+        [
+          "https://www.comparably.com/companies/block-85109/executive-salaries",
+          "Other named executives' compensation"
+        ]
+      ],
+      "8": [
+        [
+          "https://www.aol.com/articles/block-laying-off-40-percent-145230109.html",
+          "Dorsey's Feb 2026 AI-attributed layoff announcement"
+        ]
+      ],
+      "9": [
+        [
+          "https://www.businesswire.com/news/home/20250924028665/en/Square-Financial-Services-Inc.-Launches-25-Squared-Grant-Initiative-to-Drive-Community-Development-in-Utah",
+          "2025 Squared grant initiative"
+        ],
+        [
+          "https://squareup.com/us/en/press/la-rebuilding-grants",
+          "2025 LA wildfire relief"
+        ]
+      ],
+      "11": [
+        [
+          "https://builtin.com/company/block-inc/benefits",
+          "Abortion travel benefit listing"
+        ]
+      ],
+      "12": [
+        [
+          "https://fortune.com/2025/01/16/jack-dorsey-block-cash-app-consumer-financial-protection-bureau/",
+          "Jan 2025 CFPB $175M settlement"
+        ],
+        [
+          "https://thenextweb.com/news/block-cash-app-45-million-settlement-states-cfpb",
+          "2026 46-state $45M settlement"
+        ]
+      ]
+    },
+    "unv": [
+      "[Unverified] A Feb 2026 Bloomberg/Cointelegraph report said Block was separately considering cutting up to 10% of staff through year-end performance reviews around the same period as the 40% AI-attributed cut; it is unclear whether this is the same round or an additional one.",
+      "[Unverified] Some Glassdoor/employee-review commentary around the 2024-2026 layoff rounds describes low morale and job-security concerns; not read in full or confirmed."
+    ]
+  },
+  {
+    "name": "Kiteworks",
+    "cats": [
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks DEI policy and workforce diversity surfaced no company-specific results; only general industry coverage of the 2025-2026 corporate retreat from DEI programs, none of which named Kiteworks. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks union activity, labor disputes or workforce lawsuits surfaced nothing specific to this company. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks sustainability, emissions or climate commitments surfaced nothing specific to this company; results were dominated by its cybersecurity survey reports. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks lobbying, PAC and political contributions surfaced nothing specific to this privately held company. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on a Kiteworks voting rights statement or time off to vote policy surfaced nothing specific to this company. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "Per multiple outlets (HIPAA Journal, SecurityWeek, scworld), Kiteworks' predecessor Accellion suffered a major breach of its legacy File Transfer Appliance beginning Dec 2020 via zero-day vulnerabilities exploited by an extortion group; it was the largest healthcare data breach of 2020, affecting roughly 9.2 million individuals across banks, law firms, universities and healthcare systems (including Centene, Kroger and Trinity Health). Accellion (which rebranded as Kiteworks in Oct 2021) agreed in Jan 2022 to an $8.1 million class-action settlement while denying liability; per Law360, a federal judge in April 2025 was still weighing class certification in related litigation. Separately, in Sept 2026 Kiteworks issued a precautionary shutdown advisory after \"credible threat intelligence from federal intelligence authorities\" about a possible imminent attack; during the shutdown it found and fixed a previously unknown critical vulnerability in a feature used by under 1% of customers, and said it found no evidence of any compromise before lifting the advisory two days later.",
+        "s": 5,
+        "d": -1
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks layoffs or workforce reductions surfaced nothing specific to this company; results instead showed the company raised $456 million in a Aug 2024 funding round that gave it a unicorn valuation (over $1 billion). Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "Kiteworks is privately held (backed by Insight Partners and Sixth Street Growth as of its 2024 raise) and does not publish executive pay or a CEO pay ratio. With no pay disclosure, this category cannot be scored above 1.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks layoffs or workforce changes tied to AI surfaced nothing specific to this company; results instead described Kiteworks' own AI-governance products (an Agent Marketplace and the 2026 acquisition of Bonfy.AI for AI data classification), which is a product line, not a reported workforce change. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks community investment, philanthropy or a corporate foundation surfaced nothing specific to this company. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "Per Kiteworks' own press materials, the company holds continuous FedRAMP Moderate authorization since 2017 and is the only vendor with both FedRAMP High and Moderate authorization, serving federal civilian, defense and intelligence-community agencies and helping defense contractors meet CMMC 2.0 requirements for handling Controlled Unclassified Information. This is extensive, routine government/defense-sector compliance work; the search surfaced no human-rights or civil-liberties controversy tied to it.",
+        "s": 2,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on a Kiteworks reproductive-health benefit or abortion-travel policy surfaced nothing specific to this privately held company, which does not publish a public benefits page comparable to larger public companies. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      },
+      {
+        "f": "NO CONFIRMED FINDING: one search on Kiteworks product-safety or consumer-protection lawsuits beyond the Accellion-era breach litigation (scored under data security) surfaced nothing additional. Absence of evidence, not confirmed evidence of none.",
+        "s": 1,
+        "d": 0
+      }
+    ],
+    "wave": "Added Dec 1, 2026 (requested by name)",
+    "note": "Formerly Accellion; a 2020-2021 zero-day breach of its legacy file-transfer product was the largest healthcare data breach of that year (~9.2M individuals), settled for $8.1M in 2022 with litigation still active as of April 2025. A separate Sept 2026 precautionary shutdown found and fixed a vulnerability before any confirmed exploitation. Privately held and FedRAMP-authorized for government/defense work since 2017; no other category returned a documentable finding.",
+    "entity": "Kiteworks, the privately held secure-file-transfer and data-governance company headquartered in the San Francisco Bay Area (San Mateo/Palo Alto, CA); rebranded from Accellion, Inc. in October 2021, carrying forward Accellion's legal history and obligations.",
+    "src": {
+      "5": [
+        [
+          "https://www.hipaajournal.com/accellion-proposes-8-1-settlement-to-resolve-class-action-fta-data-breach-lawsuit/",
+          "2020-2021 Accellion FTA breach and 2022 settlement"
+        ],
+        [
+          "https://www.securityweek.com/kiteworks-urges-server-shutdown-finds-advanced-forms-vulnerability/",
+          "Sept 2026 precautionary shutdown and vulnerability fix"
+        ],
+        [
+          "https://www.law360.com/cases/602d440644490a01b6da0231/articles",
+          "April 2025 class certification litigation status"
+        ]
+      ],
+      "10": [
+        [
+          "https://www.kiteworks.com/solutions/government/federal-and-central/",
+          "Dual FedRAMP High/Moderate authorization since 2017"
+        ]
+      ]
+    },
+    "unv": [
+      "[Unverified] A Sept 2026 tech-insider.org piece speculated about why federal intelligence authorities specifically tipped off Kiteworks ahead of the precautionary shutdown, suggesting it reflects how deeply Kiteworks is embedded in sensitive government and defense data flows; this is the outlet's own framing, not a confirmed fact.",
+      "[Unverified] Class-action plaintiffs in the ongoing Accellion breach litigation allege a broader negligence class of roughly 5 million additional breach victims beyond the settled claims; certification of that broader class was still being litigated as of April 2025."
+    ]
   }
 ]
