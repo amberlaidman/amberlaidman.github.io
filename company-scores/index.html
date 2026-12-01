@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Company Values Record</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Space+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column. Search on top, then one company as a card: score, a 13-tile picture of the categories,
+   and three tabs (Summary, Categories, Notes) so nothing needs a long scroll. Palette and type match amberlaidman.github.io (teal, cream, mint; Fraunces, Space Grotesk, IBM Plex Mono). */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#000000; --muted:#333333; --line:rgba(0,0,0,.14);
+  --teal:#3D6B7A; --teal-deep:#2E5461; --cream:#F5F1E8; --mint:#C7E0D0;
+  --accent:#3D6B7A; --accent-soft:#E6F1EB; --chip-bg:#F5F1E8; --chip-ink:#2E5461;
+  --good:#2E5461; --good-soft:#C7E0D0; --bad:#8A4A33; --bad-soft:#F3DFD6; --flat:#333333; --flat-soft:#F5F1E8;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Space Grotesk",system-ui,sans-serif;
+  --font-label:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;padding:0 0 48px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;display:grid;gap:16px;padding:20px 16px 0}
+header.top{background:var(--teal);color:var(--cream);padding:28px 16px 24px}
+header.top .in{max-width:728px;margin:0 auto}
+header.top h1{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;font-size:2.2rem;line-height:1.05;margin:0 0 8px}
+header.top p{margin:0;color:#E2F1E9;font-size:.95rem;font-weight:300}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.find label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:2px}
+.find input,.filters select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.btn{min-height:48px;padding:8px 18px;border:1px solid var(--teal);background:var(--surface);color:var(--teal-deep);border-radius:100px;cursor:pointer;font-weight:500}
+.btn:hover{background:rgba(61,107,122,.08)}
+.btn[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:10px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.filters label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:2px}
+.count{font-size:.82rem;color:var(--muted);margin:0}
+ul.cos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.cos li{border-bottom:1px solid var(--line)}
+ul.cos button{width:100%;min-height:52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;text-align:left;background:none;border:0;padding:8px 6px;cursor:pointer;border-radius:8px}
+ul.cos button:hover{background:var(--accent-soft)}
+ul.cos .nm{font-weight:500;overflow-wrap:anywhere}
+ul.cos .sub{grid-column:1;font-size:.85rem;color:var(--muted)}
+ul.cos .sc{grid-row:1/3;grid-column:2;font-family:var(--font-display);font-weight:500;font-size:1.15rem;min-width:3em;text-align:right}
+.pos{color:var(--good)} .neg{color:var(--bad)} .zero{color:var(--flat)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:16px;min-width:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+.head h2{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;font-size:2rem;line-height:1.15;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:.85rem;font-weight:500;padding:3px 10px;border-radius:100px;background:var(--mint);color:var(--teal-deep)}
+.tag.warn{background:var(--cream);color:var(--teal-deep);border:1px dashed var(--teal)}
+.big{text-align:right}
+.big .n{font-family:var(--font-display);font-weight:500;letter-spacing:-.03em;font-size:3.4rem;line-height:1}
+.big .cap{font-size:.8rem;color:var(--muted)}
+.note{margin:0;color:var(--ink);max-width:64ch}
+.strip svg{display:block;width:100%;height:34px}
+.strip .lab{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:var(--muted)}
+.callout{background:var(--cream);color:var(--ink);padding:12px 14px;border-left:4px solid var(--teal);border-radius:0 4px 4px 0;font-size:.92rem}
+.callout p{margin:0 0 8px} .callout p:last-child{margin:0}
+.callout .btn{min-height:44px;color:var(--ink)}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--ink)}
+.tabs button{min-height:48px;padding:10px 18px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;cursor:pointer;font-weight:500;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
+h3{font-family:var(--font-label);font-size:.82rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin:0 0 10px;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.tile{min-height:64px;display:grid;gap:4px;align-content:space-between;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer}
+.tile:hover{border-color:var(--accent)}
+.tile .tl{font-size:.88rem;font-weight:500;line-height:1.2}
+.tile .tv{font-family:var(--font-display);font-weight:500;font-size:1.2rem}
+.tile.p{background:var(--good-soft);border-color:transparent} .tile.n{background:var(--bad-soft);border-color:transparent}
+.tile.z{background:var(--flat-soft);border-color:transparent}
+.tile.b{border:1px dashed var(--teal);background:var(--surface)} .tile.b .tv{font-family:var(--font-body);font-weight:500;font-size:.85rem;color:var(--teal-deep)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.split{margin-top:40px;padding-top:32px;border-top:1px solid var(--line,#d9d4c7)}
+.lede{margin:4px 0 0;font-size:.92rem;max-width:62ch}
+.legend.top{margin:10px 0 16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.why .col{border-radius:4px;padding:12px;display:grid;gap:8px;align-content:start}
+.why .col.n{background:var(--bad-soft)} .why .col.p{background:var(--good-soft)}
+.why h4{margin:0;font-size:.9rem}
+.why ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.why li{font-size:.9rem;line-height:1.4}
+.why li b{display:block}
+.why .none{margin:0;font-size:.9rem;color:var(--muted)}
+.cats{display:grid;gap:8px}
+.cat{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.cat>button{width:100%;min-height:56px;display:grid;grid-template-columns:6px minmax(0,1fr) auto 1em;gap:10px;align-items:center;background:none;border:0;padding:8px 12px 8px 0;text-align:left;cursor:pointer}
+.cat>button:hover{background:var(--accent-soft)}
+.cat .bar{align-self:stretch;border-radius:0 4px 4px 0;background:var(--flat-soft)}
+.cat.p .bar{background:var(--good)} .cat.n .bar{background:var(--bad)} .cat.b .bar{background:repeating-linear-gradient(180deg,var(--teal) 0 4px,transparent 4px 8px)}
+.cat .cn{font-weight:500;font-size:1rem}
+.cat .st{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+.cat .pt{font-family:var(--font-display);font-weight:500;font-size:1.1rem;text-align:right;min-width:2.6em}
+.cat .chev{color:var(--muted)}
+.cat[data-open="1"] .chev{transform:rotate(90deg)}
+.body{padding:4px 14px 14px 16px;display:grid;gap:10px;font-size:.93rem;border-top:1px solid var(--line)}
+.body p{margin:10px 0 0;overflow-wrap:anywhere;max-width:66ch}
+.body .headline{margin-top:10px}
+.body .headline b{font-weight:500}
+.body details.full{margin-top:2px}
+.body details.full summary{cursor:pointer;font-size:.85rem;color:var(--accent,#2d627f);width:max-content}
+.body details.full p{max-width:66ch;color:var(--muted)}
+.body .calc{font-size:.8rem;color:var(--muted);margin:0}
+.body ul{margin:0;padding-left:18px;font-size:.85rem;display:grid;gap:4px}
+a{color:var(--accent);overflow-wrap:anywhere}
+.notes{display:grid;gap:14px;font-size:.93rem}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:4px;max-width:66ch}
+.notes p{margin:0;max-width:66ch}
+.wts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px}
+.wts label{display:grid;grid-template-columns:minmax(0,1fr) 1.5em;gap:0 8px;font-size:.85rem}
+.wts input{grid-column:1/-1;width:100%;min-height:36px;accent-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat{background:var(--teal);color:var(--cream);border-radius:4px;padding:14px}
+.stat .v{font-family:var(--font-display);font-weight:500;letter-spacing:-.03em;font-size:2.2rem;line-height:1}
+.stat .k{font-size:.88rem;color:#E2F1E9;margin-top:4px}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.board{border:1px solid var(--line);border-radius:4px;padding:12px;min-width:0;display:flex;flex-direction:column}
+.board ul.cos{border-top:0}
+.board ul.cos li:last-child{border-bottom:0}
+.board .more{margin-top:auto;padding-top:6px;min-height:44px;width:100%}
+.catbars{display:grid;gap:6px}
+.catbars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:.85rem}
+.catbars span.tr{height:12px;background:var(--flat-soft);border-radius:6px;overflow:hidden}
+.catbars span.tr i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.catbars.two div{grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.6em}
+.catbars .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.catbars .pair .tr{display:block;height:12px;background:var(--flat-soft);border-radius:0 6px 6px 0;overflow:hidden}
+.catbars .pair .tr.l{border-radius:6px 0 0 6px;display:flex;justify-content:flex-end}
+.catbars .pair i{display:block;height:100%;border-radius:0}
+.catbars .pair i.n{background:var(--bad)} .catbars .pair i.p{background:var(--good)}
+.hist{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:18px}
+.hb{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.hb i{display:block;width:100%;min-height:1px;border-radius:3px 3px 0 0}
+.hb i.n{background:var(--bad)} .hb i.p{background:var(--good)} .hb i.z{background:var(--teal)}
+.hb .hn{font-size:.72rem;color:var(--muted)} .hb .hl{font-size:.68rem;color:var(--muted);white-space:nowrap}
+@media (max-width:480px){.hb:nth-child(even) .hl{visibility:hidden}}
+.backrow{display:flex}
+.load{padding:24px 0;color:var(--muted);margin:0}
+[hidden]{display:none!important}
+@media (max-width:480px){.head h2{font-size:1.4rem}.big .n{font-size:2.4rem}.card{padding:14px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+    <h1>Company Values Record</h1>
+    <p id="asof">Documented findings on employers, scored across 13 categories.</p>
+</div></header>
+<div class="wrap">
+
+  <div class="find">
+    <div>
+      <label for="q">Find a company</label>
+      <input type="search" id="q" placeholder="Type a name, such as Rivian" autocomplete="off">
+    </div>
+    <button type="button" class="btn" id="browse" aria-pressed="false" aria-controls="listpanel">Browse all</button>
+  </div>
+
+  <section class="panel" id="listpanel" hidden aria-label="Company list">
+    <div class="filters" id="filters">
+      <div><label for="jump">Go to a company</label>
+        <select id="jump">
+          <option value="">Choose a company…</option>
+        </select></div>
+      <div><label for="show">Show</label>
+        <select id="show">
+          <option value="all">All companies</option>
+          <option value="confirm">Company identity to confirm</option>
+        </select></div>
+      <div><label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="name">Name</option>
+          <option value="high">Score, highest first</option>
+          <option value="low">Score, lowest first</option>
+          <option value="cov">Fewest categories documented</option>
+        </select></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="cos" id="cos"></ul>
+  </section>
+
+  <main class="card" id="rec"><p class="load">Loading the record…</p></main>
+</div>
+
+<script>
+const CATS=["Diversity & inclusion policy changes","Labor relations history","Environmental commitments","Political spending transparency","Voting rights positions","Data security history","Layoff history & frequency","Executive pay vs. workforce reductions","AI-driven workforce changes","Community / philanthropic engagement","Government / military contract human rights impact","Reproductive rights & women's health policy","Product / public safety incidents"];
+const SHORT=["Diversity & inclusion","Labor relations","Environment","Political spending","Voting rights","Data security","Layoffs","Executive pay","AI and jobs","Community giving","Government contracts","Reproductive rights","Product safety"];
+let DATA=[], W=Array(13).fill(3), cur=null, useAlt=false, open=new Set(), tab='sum', browsing=false;
+try{localStorage.removeItem('cvr-weights');}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=n=>'c-'+n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmt=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const cls=n=>n>0?'pos':n<0?'neg':'zero';
+const kind=p=>p==null?'b':p>0?'p':p<0?'n':'z';
+const pts=(c,i)=>c.s==null?null:c.s*(c.d||0)*W[i];
+const total=cats=>cats.reduce((a,c,i)=>a+(pts(c,i)||0),0);
+const scored=cats=>cats.filter(c=>c.s!=null).length;
+const documented=cats=>cats.filter(c=>c.s!=null&&c.s>=2).length;
+function status(c){
+  if(c.s==null) return 'Not yet verified';
+  if(c.f.toUpperCase().startsWith('MIXED')||(c.s>=2&&c.d===0)) return 'Documented, mixed or neutral';
+  if(c.s<=1) return 'Nothing documented';
+  return c.d>0?'Documented, favorable':'Documented, concerning';
+}
+function gist(f){
+  let t=f.replace(/^(CONFIRMED(\s*\+\s*ALLEGATION)?|MIXED|NO CONFIRMED[A-Z \/-]*FINDING[^:]*)[^:]{0,90}:\s*/i,'');
+  if(t.length>150){const cut=t.slice(0,150);const p=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('; '));t=(p>70?cut.slice(0,p+1):cut.replace(/\s+\S*$/,'')+'…');}
+  return t;
+}
+function visible(){
+  const q=$('q').value.trim().toLowerCase(), show=browsing?$('show').value:'all', sort=browsing?$('sort').value:'name';
+  let L=DATA.filter(c=>{
+    if(q&&!c.name.toLowerCase().includes(q)) return false;
+    if(show==='thin') return c._n<=8;
+    if(show==='gaps') return c._n<13;
+    if(show==='confirm') return !!c.confirm;
+    return true;
+  });
+  const by={name:(a,b)=>a.name.localeCompare(b.name),high:(a,b)=>b._t-a._t||a.name.localeCompare(b.name),low:(a,b)=>a._t-b._t||a.name.localeCompare(b.name),cov:(a,b)=>a._d-b._d||a.name.localeCompare(b.name)};
+  return L.sort(by[sort]);
+}
+function drawList(){
+  DATA.forEach(c=>{c._t=total(c.cats);c._n=scored(c.cats);c._d=documented(c.cats);});
+  const q=$('q').value.trim(), showPanel=browsing||q.length>0;
+  $('listpanel').hidden=!showPanel; $('filters').hidden=!browsing; $('browse').setAttribute('aria-pressed',browsing);
+  $('browse').textContent=browsing?'Close list':'Browse all';
+  if(!showPanel) return;
+  let L=visible(); const all=L.length; if(!browsing) L=L.slice(0,8);
+  $('count').textContent=browsing?all+' of '+DATA.length+' companies':(all?(all>8?'Showing 8 of '+all+' matches. Keep typing to narrow it.':all+' match'+(all===1?'':'es')):'');
+  $('cos').innerHTML=L.map(c=>`<li><button type="button" data-n="${esc(c.name)}">
+    <span class="nm">${esc(c.name)}</span><span class="sc num ${cls(c._t)}">${fmt(c._t)}</span>
+    <span class="sub">${c._d} of 13 documented${c.confirm?' · identity to confirm':''}</span></button></li>`).join('')||'<li style="padding:12px 6px;color:var(--muted)">No company matches. Check the spelling, or select Browse all.</li>';
+}
+function strip(t){
+  const all=DATA.map(c=>c._t), lo=Math.min(...all), hi=Math.max(...all), x=v=>4+(v-lo)/(hi-lo||1)*592;
+  const below=all.filter(v=>v<t).length;
+  return `<div class="strip"><svg viewBox="0 0 600 34" preserveAspectRatio="none" role="img" aria-label="This total is higher than ${below} of the ${all.length} companies. Totals range from ${lo} to ${hi}.">
+  <line x1="4" x2="596" y1="17" y2="17" stroke="var(--line)"/>${all.map(v=>`<line x1="${x(v).toFixed(1)}" x2="${x(v).toFixed(1)}" y1="10" y2="24" stroke="var(--flat)" stroke-opacity=".4"/>`).join('')}
+  <rect x="${(x(t)-3).toFixed(1)}" y="2" width="6" height="30" rx="3" fill="var(--accent)"/></svg>
+  <div class="lab"><span class="num">${fmt(lo)}</span><span>Higher than ${below} of ${all.length} companies</span><span class="num">${fmt(hi)}</span></div></div>`;
+}
+function drawRec(){
+  const c=cur; if(!c){drawDash();return;}
+  const cats=useAlt&&c.alt?c.alt.cats:c.cats, src=(useAlt&&c.alt?c.alt.src:c.src)||{};
+  const t=total(cats), n=scored(cats), d=documented(cats);
+  const rows=cats.map((x,i)=>({x,i,p:pts(x,i)}));
+  const neg=rows.filter(r=>r.p<0).sort((a,b)=>a.p-b.p).slice(0,3), pos=rows.filter(r=>r.p>0).sort((a,b)=>b.p-a.p).slice(0,3);
+  const why=(L,empty)=>L.length?`<ol>${L.map(r=>`<li><b>${esc(SHORT[r.i])} <span class="num">${fmt(r.p)}</span></b>${esc(gist(r.x.f))}</li>`).join('')}</ol>`:`<p class="none">${empty}</p>`;
+  let h=`<div class="backrow"><button type="button" class="btn" id="home">← Dashboard</button></div><section class="head"><div><h2 tabindex="-1" id="cname">${esc(c.name)}</h2>
+    <div class="tags">${d<13?`<span class="tag warn">${13-d} of 13 nothing documented</span>`:'<span class="tag">All 13 documented</span>'}${c.confirm?'<span class="tag warn">Identity to confirm</span>':''}${c.alt?'<span class="tag warn">Two passes disagree</span>':''}</div></div>
+    <div class="big"><div class="n num ${cls(t)}">${fmt(t)}</div><div class="cap">total · <span class="num">${d}</span> of 13 documented</div></div></section>
+    ${strip(t)}`;
+  if(c.alt) h+=`<div class="callout"><p><strong>Two research passes disagree.</strong> Showing the ${useAlt?'Oct 14 lighter pass':'fuller pass'}. The other totals <span class="num">${fmt(total(useAlt?c.cats:c.alt.cats))}</span>.</p><p><button type="button" class="btn" id="swap">Show the ${useAlt?'fuller pass':'Oct 14 lighter pass'}</button></p></div>`;
+  if(d<=3) h+=`<div class="callout"><p><strong>Mostly undocumented.</strong> Only ${d} of 13 categories have an actual finding; the rest show nothing documented, which counts as neutral, not favorable. Treat this total as thin.</p></div>`;
+  h+=`<div class="tabs" role="tablist" aria-label="Sections for ${esc(c.name)}">${[['sum','Summary'],['cat','Categories']].map(([k,l])=>`<button type="button" role="tab" id="tab-${k}" aria-selected="${tab===k}" aria-controls="pane" data-tab="${k}" tabindex="${tab===k?0:-1}">${l}</button>`).join('')}</div><div id="pane" role="tabpanel" aria-labelledby="tab-${tab}" style="display:grid;gap:16px">`;
+  if(tab==='sum'){
+    if(c.note) h+=`<p class="note">${esc(c.note)}</p>`;
+    h+=`<section><h3>The 13 categories at a glance</h3><div class="tiles">${rows.map(({i,p})=>`<button type="button" class="tile ${kind(p)}" data-jump="${i}" aria-label="${esc(SHORT[i])}: ${p==null?'not yet verified':fmt(p)+' points'}. Open the finding."><span class="tl">${esc(SHORT[i])}</span><span class="tv num">${p==null?'Not verified':fmt(p)}</span></button>`).join('')}</div>
+      <p class="legend"><span><i style="background:var(--good-soft);border:1px solid var(--good)"></i>Raises the score</span><span><i style="background:var(--bad-soft);border:1px solid var(--bad)"></i>Lowers the score</span><span><i style="background:var(--flat-soft)"></i>Neutral or nothing documented</span><span><i style="border:1px dashed var(--muted)"></i>Not yet verified</span></p></section>
+      <section><h3>Why the score is ${fmt(t)}</h3><div class="why"><div class="col n"><h4>Lowers it most</h4>${why(neg,'No category lowers this score.')}</div><div class="col p"><h4>Raises it most</h4>${why(pos,'No category raises this score.')}</div></div></section>
+      <section><h3>About this record</h3><p>${esc(c.wave)}.${c.entity?' '+esc(c.entity):''}</p></section>
+      ${c.unv&&c.unv.length&&!(c.alt&&!useAlt)?`<section><h3>Seen but not verified</h3><ul>${c.unv.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></section>`:''}`;
+  } else if(tab==='cat'){
+    h+=`<div class="cats">`+rows.map(({x,i,p})=>{
+      const o=open.has(i), s=src[i]||[];
+      return `<div class="cat ${kind(p)}" data-open="${o?1:0}" id="cat${i}"><button type="button" aria-expanded="${o}" aria-controls="cb${i}" data-i="${i}">
+        <span class="bar" aria-hidden="true"></span><span class="cn">${esc(CATS[i])}<span class="st">${status(x)}</span></span>
+        <span class="pt num ${p==null?'zero':cls(p)}">${p==null?'—':fmt(p)}</span><span class="chev" aria-hidden="true">›</span></button>
+        <div class="body" id="cb${i}" ${o?'':'hidden'}><p class="headline"><b>${esc(gist(x.f||'No finding text recorded.'))}</b></p>
+        <details class="full"><summary>Show full details</summary><p>${esc(x.f||'No finding text recorded.')}</p></details>
+        <p class="calc num">${x.s==null?'Not scored. Counts as 0 until verified.':`severity ${x.s} × direction ${fmt(x.d||0)} × weight ${W[i]} = ${fmt(p)}`}</p>
+        ${s.length?`<ul>${s.map(([u,d])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>${d?' · '+esc(d):''}`:esc(d)}</li>`).join('')}</ul>`:''}</div></div>`;
+    }).join('')+`</div>`;
+  }
+  h+=`</div>`;
+  $('rec').innerHTML=h;
+}
+function mini(L){return `<ul class="cos">${L.map(c=>`<li><button type="button" data-n="${esc(c.name)}"><span class="nm">${esc(c.name)}</span><span class="sc num ${cls(c._t)}">${fmt(c._t)}</span><span class="sub">${c._d} of 13 documented</span></button></li>`).join('')}</ul>`;}
+function drawDash(){
+  const by=(f)=>[...DATA].sort(f), nm=(a,b)=>a.name.localeCompare(b.name);
+  const tots=DATA.map(c=>c._t).sort((x,y)=>x-y), med=tots[Math.floor(tots.length/2)];
+  const above=DATA.filter(c=>c._t>0).length, below=DATA.filter(c=>c._t<0).length, blank=DATA.reduce((a,c)=>a+13-c._n,0);
+  const lo=tots[0], hi=tots[tots.length-1], step=12, start=Math.floor(lo/step)*step, bins=[];
+  for(let v=start; v<=hi; v+=step) bins.push({v,n:DATA.filter(c=>c._t>=v&&c._t<v+step).length});
+  const bmx=Math.max(...bins.map(x=>x.n));
+  const neg=CATS.map((_,i)=>DATA.filter(c=>(pts(c.cats[i],i)||0)<0).length), pos=CATS.map((_,i)=>DATA.filter(c=>(pts(c.cats[i],i)||0)>0).length), cmx=Math.max(...neg,...pos,1);
+  const board=(title,L,sort)=>`<section class="board"><h3>${title}</h3>${mini(L)}<button type="button" class="btn more" data-show="all" data-sort="${sort}">See the full list</button></section>`;
+  $('rec').innerHTML=`<section><h3>The record at a glance</h3><div class="stats">
+    <div class="stat"><div class="v num">${DATA.length}</div><div class="k">companies</div></div>
+    <div class="stat"><div class="v num">${above}</div><div class="k">score above zero</div></div>
+    <div class="stat"><div class="v num">${below}</div><div class="k">score below zero</div></div>
+    <div class="stat"><div class="v num">${fmt(med)}</div><div class="k">middle score</div></div></div>
+    ${blank?`<p class="count" style="margin-top:8px">${blank} category scores are still blank.</p>`:''}</section>
+  <section><h3>How the score works</h3><p>Each of the 13 categories is scored favorable, concerning or neutral, weighted by how much is documented, and the total adds all 13. Every category counts the same for every company. Findings have not been re-checked against their sources.</p></section>
+  <div class="boards">
+    ${board('Most favorable',by((a,b)=>b._t-a._t||nm(a,b)).slice(0,5),'high')}
+    ${board('Most concerning',by((a,b)=>a._t-b._t||nm(a,b)).slice(0,5),'low')}
+  </div>
+  <section><h3>How the scores spread</h3>
+    <p class="lede">Each bar is a 12-point score range. The number on top is how many companies fall in it, and the label underneath is where that range starts.</p>
+    <div class="hist" role="img" aria-label="Number of companies in each score range, from ${lo} to ${hi}. The middle score is ${med}.">${bins.map(x=>`<div class="hb"><span class="hn num">${x.n||''}</span><i class="${x.v+step<=0?'n':x.v>=0?'p':'z'}" style="height:${(x.n/bmx*100).toFixed(0)}%"></i><span class="hl num">${fmt(x.v)}</span></div>`).join('')}</div></section>
+  <section class="split"><h3>What moves scores, by category</h3>
+    <p class="lede">For each category, the left bar counts the companies whose score it lowers and the right bar counts the companies whose score it raises.</p>
+    <p class="legend top"><span><i style="background:var(--bad)"></i>Companies it lowers</span><span><i style="background:var(--good)"></i>Companies it raises</span><span>Numbers at the end of each row read lowers / raises.</span></p>
+    <div class="catbars two">${SHORT.map((k,i)=>`<div><span>${esc(k)}</span><span class="pair" aria-hidden="true"><span class="tr l"><i class="n" style="width:${(neg[i]/cmx*100).toFixed(0)}%"></i></span><span class="tr"><i class="p" style="width:${(pos[i]/cmx*100).toFixed(0)}%"></i></span></span><span class="num">${neg[i]} / ${pos[i]}</span></div>`).join('')}</div></section>`;
+}
+function goHome(){cur=null; try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} drawRec(); window.scrollTo(0,0);}
+function pick(name,focus){
+  const c=DATA.find(d=>d.name===name); if(!c) return;
+  cur=c; useAlt=false; open=new Set(); tab='sum'; browsing=false; $('q').value='';
+  drawList(); drawRec();
+  if(location.hash!=='#'+slug(name)){try{history.replaceState(null,'','#'+slug(name));}catch(e){}}
+  if(focus){const h=$('cname'); if(h){h.focus({preventScroll:true}); h.scrollIntoView({block:'start'});}}
+}
+function fromHash(){const h=location.hash.slice(1); const c=DATA.find(d=>slug(d.name)===h); if(c){pick(c.name,false);return true;} return false;}
+$('cos').addEventListener('click',e=>{const b=e.target.closest('button[data-n]'); if(b) pick(b.dataset.n,true);});
+['q','show','sort'].forEach(id=>$(id).addEventListener('input',drawList));
+$('browse').addEventListener('click',()=>{browsing=!browsing; drawList();});
+$('jump').addEventListener('change',e=>{if(e.target.value) pick(e.target.value,true);});
+$('rec').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.n){pick(b.dataset.n,true); return;}
+  if(b.id==='home'){goHome(); return;}
+  if(b.dataset.show){browsing=true; $('show').value=b.dataset.show; $('sort').value=b.dataset.sort; $('q').value=''; drawList(); $('listpanel').scrollIntoView({block:'start'}); return;}
+  if(b.id==='swap'){useAlt=!useAlt; drawRec(); return;}
+  if(b.id==='wreset'){W=Array(13).fill(3); saveW(); DATA.forEach(c=>{c._t=total(c.cats);}); drawList(); drawRec(); return;}
+  if(b.dataset.tab){tab=b.dataset.tab; drawRec(); $('tab-'+tab).focus(); return;}
+  if(b.dataset.jump!=null){const i=+b.dataset.jump; tab='cat'; open=new Set([i]); drawRec(); const el=$('cat'+i); if(el){el.scrollIntoView({block:'center'}); el.querySelector('button').focus({preventScroll:true});} return;}
+  if(b.dataset.i!=null){const i=+b.dataset.i; open.has(i)?open.delete(i):open.add(i); const cat=b.parentElement, o=open.has(i); cat.dataset.open=o?1:0; b.setAttribute('aria-expanded',o); cat.querySelector('.body').hidden=!o;}
+});
+$('rec').addEventListener('keydown',e=>{
+  const b=e.target.closest('[role=tab]'); if(!b||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')) return;
+  const ks=['sum','cat']; tab=ks[(ks.indexOf(tab)+(e.key==='ArrowRight'?1:2))%2]; drawRec(); $('tab-'+tab).focus();
+});
+function saveW(){try{localStorage.setItem('cvr-weights',JSON.stringify(W));}catch(e){}}
+$('rec').addEventListener('input',e=>{const i=e.target.dataset.w; if(i==null) return; W[+i]=+e.target.value; $('wv'+i).textContent=W[+i]; saveW();});
+$('rec').addEventListener('change',e=>{if(e.target.dataset.w==null) return; const id=e.target.id; DATA.forEach(c=>{c._t=total(c.cats);}); drawList(); drawRec(); const el=$(id); if(el) el.focus();});
+window.addEventListener('hashchange',fromHash);
+fetch('companies.json').then(r=>{if(!r.ok) throw new Error(r.status); return r.json();}).then(d=>{
+  DATA=d; DATA.forEach(c=>{c._t=total(c.cats);c._n=scored(c.cats);c._d=documented(c.cats);});
+  const names=[...DATA].map(c=>c.name).sort((a,b)=>a.localeCompare(b));
+  $('jump').insertAdjacentHTML('beforeend',names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''));
+  const blank=DATA.reduce((a,c)=>a+13-c._n,0);
+  $('asof').textContent=DATA.length+' employers, each scored on 13 categories of documented findings.'+(blank?' '+blank+' category scores are still blank.':'');
+  if(!fromHash()){cur=null; drawList(); drawRec();}
+}).catch(e=>{$('rec').innerHTML='<p class="load">The company data did not load. Reload the page to try again.</p>';});
+</script>
+</body>
+</html>
