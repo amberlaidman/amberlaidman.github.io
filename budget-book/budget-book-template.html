@@ -165,7 +165,7 @@ button.cal-d{cursor:pointer}
 <div class="wrap">
   <header class="top">
     <div class="bar">
-      <div class="brand" style="min-width:0"><h1 style="white-space:nowrap">Budget Book</h1><small><span title="Page version" id="build">v38 · Nov 23, 2026</span> · <span id="savedState">Private to you</span></small></div>
+      <div class="brand" style="min-width:0"><h1 style="white-space:nowrap">Budget Book</h1><small><span title="Page version" id="build">v39 · Nov 30, 2026</span> · <span id="savedState">Private to you</span></small></div>
       <div class="row">
         <button type="button" class="iconbtn" id="helpBtn" aria-label="Help"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
         <button type="button" class="iconbtn" id="themeBtn" aria-label="Theme: Auto. Tap to change"></button>
@@ -353,6 +353,30 @@ function rMoneyIn(){const st=ST();const list=logIn(curMonth).slice().sort((a,b)=
   <div class="ln"><span>${started?"Money out (from your check-in)":"Planned out this month"}</span><span>− ${money(out)}</span></div>
   <div class="ln tot"><span>${diff<0?"Short by":"Ahead by"}</span><span style="color:var(${diff<0?"--bad":"--good"})">${money(Math.abs(diff))}</span></div></div>
   ${started?"":`<p class="tiny faint" style="margin:6px 0 0">Planned out = your share of bills, card minimums and everyday plan. Start this month's check-in to compare with what actually went out.</p>`}</div>`}
+function rSavTotal(){const st=ST(),sv=st.savings,p=st.savingsPlan||{};const saved=sv.reduce((a,g)=>a+(g.saved||0),0),T=p.target;
+  if(!(T>0))return `<div class="card"><div class="between"><h2>Total savings goal</h2><button class="btn sm" data-act="svt-edit">Set a total goal</button></div><p class="small muted" style="margin:6px 0 0">One number for everything you're saving toward. It adds up all your goals below, so you can merge or change them without losing track.</p></div>`;
+  const left=Math.max(0,T-saved),pc=Math.min(100,saved/T*100),mo=p.monthly>0?p.monthly:null;
+  let step=p.step>0?p.step:Math.round(T/4);if(T/step>24)step=Math.ceil(T/24);
+  const ms=[];for(let m=step;m<T-0.5;m+=step)ms.push(m);ms.push(T);
+  const eta=(r,a)=>{const n=Math.ceil(r/a);return n>600?"over 50 years":n+" month"+(n===1?"":"s")+" · "+monthLabel(addMonths(curMonth,n))};
+  const rows=ms.map(m=>{const done=saved>=m;return `<div class="ln"><span>${done?"✓ ":""}${money0(m)}${m===T?" (goal)":""}</span><span class="${done?"up":"small muted"}">${done?"Reached":mo?esc(eta(m-saved,mo)):money0(m-saved)+" to go"}</span></div>`}).join("");
+  const kf=m=>m>=1000&&m%1000===0?"$"+m/1000+"K":money0(m);
+  const bar=`<div style="position:relative;margin:14px 10px ${ms.length<=6?"30":"12"}px"><span class="prog" style="display:block" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pc)}" aria-label="Total savings progress"><span style="width:${pc.toFixed(1)}%"></span></span>${ms.map(m=>{const x=m/T*100,dn=saved>=m;return `<span aria-hidden="true" style="position:absolute;left:${x}%;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-sizing:border-box;border:2px solid ${dn?"var(--good)":"var(--ink-3)"};background:${dn?"var(--good)":"var(--surface)"}"></span>${ms.length<=6?`<span class="tiny ${dn?"up":"faint"}" aria-hidden="true" style="position:absolute;left:${x}%;top:16px;transform:translateX(${x>=99?"-100%":"-50%"});white-space:nowrap">${kf(m)}${dn?" ✓":""}</span>`:""}`}).join("")}<span class="sr-only">Milestones: ${ms.map(m=>money0(m)+(saved>=m?" reached":"")).join(", ")}</span></div>`;
+  const ex=!mo&&left>0?`<div class="note" style="margin-top:10px"><b>If you saved the same amount each month</b> <span class="tiny">(examples, not your numbers)</span><div class="ledger" style="margin-top:6px">${[1000,2000,3000].map(a=>`<div class="ln"><span>${money0(a)}/mo</span><span>${esc(eta(left,a))}</span></div>`).join("")}</div></div>`:"";
+  return `<div class="card"><div class="between"><h2>Total savings goal</h2><button class="btn ghost sm" data-act="svt-edit">Edit</button></div>
+  <div class="num" style="font-family:var(--display);font-size:26px;font-weight:650;margin-top:4px">${money0(saved)} <span class="small muted" style="font-family:var(--body);font-weight:400">of ${money0(T)}</span></div>
+  ${bar}
+  <div class="tiny faint" style="margin-top:4px">${left>0?money0(left)+" to go":"Goal reached"} · all ${sv.length} goal${sv.length===1?"":"s"} added up</div>
+  ${mo?`<div class="ledger" style="margin-top:10px">${rows}</div>`:""}
+  <div class="field" style="margin-top:10px"><label for="svMonthly">Amount you'd save each month (optional)</label><input id="svMonthly" class="inp" inputmode="decimal" data-act="sv-monthly" value="${mo??""}" placeholder="Enter an amount to see dates"><span class="help">Change it any time, like once you have a job offer.</span></div>
+  ${ex}<p class="tiny faint" style="margin:8px 0 0">[Inference] Dates are my math: the same amount every month, no interest and nothing taken out. They are not a forecast.</p></div>`}
+function editSavTotal(){const st=ST();const p=st.savingsPlan||{};
+  openSheet({title:"Total savings goal",values:{target:p.target,step:p.step,monthly:p.monthly},fields:[
+    {k:"target",label:"Total goal",type:"number",req:true,full:true,help:"Everything you're saving toward, all goals together"},
+    {k:"step",label:"Milestone size",type:"number",help:"A stop every this much. Blank = 4 equal steps"},
+    {k:"monthly",label:"Amount you'd save each month",type:"number",help:"For estimated dates. Blank shows examples"}],
+   onSave:v=>{st.savingsPlan={target:v.target,step:v.step,monthly:v.monthly};save("settings");toast("Total goal saved")},
+   onDelete:p.target?()=>{delete st.savingsPlan;save("settings");toast("Total goal removed")}:null})}
 function rSavings(){const sv=ST().savings;
   return `<div class="card"><div class="between"><h2>Savings goals</h2><button class="btn ${sv.length?"ghost ":""}sm" data-act="sav-add">Add goal</button></div>
   ${sv.length?`<div class="ledger" style="margin-top:6px">${sv.map(g=>{const p=g.target>0?Math.min(100,(g.saved||0)/g.target*100):0;const left=g.target!=null?Math.max(0,g.target-(g.saved||0)):null;
@@ -464,8 +488,9 @@ function rTrends(){
   if(!has)return `<div class="stack">${ciSwitch()}<div class="card"><h2>No spending history yet</h2><p class="small muted" style="margin:4px 0 0">Add a file from your card below. Trends shows what you spend by category each month.</p></div>${rUpload()}</div>`;
   const by=histMonths();const all=Object.keys(by).sort();const last=all[all.length-1];
   const yrs=[...new Set(all.map(m=>m.slice(0,4)))].sort().reverse();const thisY=String(today.getFullYear());
-  const ranges=[...yrs.slice(0,3).map(y=>[y,y===thisY?y+" so far":y]),["last3","Last 3 months"]];
+  const ranges=[...yrs.slice(0,3).map(y=>[y,y===thisY?y+" so far":y]),["last3","Last 3 months"],["yoy","Year over year"]];
   if(!ranges.some(r=>r[0]===trRange))trRange=ranges[0][0];
+  if(trRange==="yoy")return rYoY(by,ranges);
   let ms=trRange==="last3"?all.slice(-3):all.filter(m=>m.startsWith(trRange));
   const citi=(H.sources||[]).find(x=>x.ytd&&String(x.ytd.year)===trRange);
   const tot={};TB.forEach(t=>tot[t[0]]=ms.reduce((a,m)=>a+(by[m][t[0]]||0),0));
@@ -481,7 +506,7 @@ function rTrends(){
   const places=placesFor(ms).slice(0,10);
   const srcNames=(H.sources||[]).filter(x=>x.byMonth&&Object.keys(x.byMonth).some(m=>ms.includes(m))).map(x=>x.name).join(" + ");
   return `<div class="stack">${ciSwitch()}
-  <div class="pills" role="group" aria-label="Range">${ranges.map(r=>`<button type="button" data-act="tr-range" data-r="${r[0]}" aria-pressed="${trRange===r[0]}">${r[1]}</button>`).join("")}</div>
+  ${rangeSel(ranges)}
   <div class="hero"><div class="lab">Everyday spending on your cards${trRange==="last3"&&ms.length?", "+monthLabel(ms[0]).slice(0,3)+"–"+monthLabel(last).slice(0,3):""}</div><div class="big num">${money0(everyday/n)}<span class="small muted" style="font-family:var(--body);font-weight:500"> /mo average</span></div><div class="small muted">${money0(everyday)} over ${ms.length} month${ms.length===1?"":"s"}${citi?" · includes year-to-date totals":""}${(H.sources||[]).some(x=>x.estimated&&Object.keys(x.byMonth||{}).some(m=>ms.includes(m)))?" · some months are estimates":""}</div></div>
   ${ms.length?`<div class="card"><div class="between"><h2>By month</h2><span class="tiny faint">${esc(srcNames)}</span></div><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Everyday spending by month and category">${grid}${bars}</svg></div>`:""}
   <div class="card"><h2>By category</h2><div class="ledger" style="margin-top:6px">${rows||`<div class="ln"><span class="faint">No spending in this range</span><span></span></div>`}</div><p class="tiny faint" style="margin:8px 0 0">Monthly average = total ÷ ${ms.length} month${ms.length===1?"":"s"}.${citi?" "+esc(citi.ytd.note):""}</p></div>
@@ -492,6 +517,51 @@ function rTrends(){
    <div class="ln"><span>Education <span class="tiny faint">already in Expenses</span></span><span>${money(edu)}</span></div></div></div>
   ${rUpload()}
   <details class="card" style="padding:4px 14px"><summary>Your cards in Trends (${(H.sources||[]).length})</summary><div class="ledger" style="margin-bottom:8px">${(H.sources||[]).map(x=>`<div class="ln" style="align-items:center"><span class="grow small">${esc(x.name)}<span class="tiny faint" style="display:block">${esc(x.coverage||"")}${x.estimated?" · estimate":""}</span></span><button class="btn ghost sm" style="color:var(--bad)" data-act="src-del" data-id="${esc(x.id)}">Remove</button></div>`).join("")}</div><p class="tiny faint" style="margin:0 0 12px">${esc(H.note||"")}${H.updated?" Updated "+esc(H.updated)+".":""} Months where you used a card not listed here will look low.</p></details></div>`}
+
+function rangeSel(ranges){return `<div><label class="small muted" for="trRangeSel" style="display:block;margin-bottom:4px">Show</label><select id="trRangeSel" class="fsel" data-act="tr-range-sel">${ranges.map(r=>`<option value="${r[0]}"${trRange===r[0]?" selected":""}>${r[1]}</option>`).join("")}</select></div>`}
+/* ---------- YEAR OVER YEAR ---------- */
+function rYoY(by,ranges){
+  const all=Object.keys(by).sort();
+  const pills=rangeSel(ranges);
+  const yrs=[...new Set(all.map(m=>m.slice(0,4)))].sort().slice(-6);const myrs=yrs.slice(-3);
+  if(yrs.length<2)return `<div class="stack">${ciSwitch()}${pills}<div class="card"><h2>Year over year</h2><p class="small muted" style="margin:4px 0 0">This needs spending from at least two different years. Upload older card files and it will fill in.</p></div></div>`;
+  let last=all[all.length-1];if(last===curMonth&&all.length>1)last=all[all.length-2];
+  const lm=Number(last.slice(5,7));const ly=yrs[yrs.length-1];
+  const KEYS=[...TB.map(t=>t[0]),"bills","education","fees"];
+  const NM={bills:"Bills & subscriptions",education:"Education",fees:"Card interest & fees"};
+  const kn=k=>NM[k]||(TB.find(t=>t[0]===k)||[])[1]||k;
+  const kc=k=>{const t=TB.find(t=>t[0]===k);return t?"var("+t[2]+")":k==="bills"?"var(--ink-2)":k==="education"?"var(--ink-3)":"var(--line)"};
+  const mv=(m,k)=>(by[m]&&by[m][k])||0;
+  const mtot=m=>KEYS.reduce((a,k)=>a+mv(m,k),0);
+  const mk=(y,i)=>y+"-"+String(i).padStart(2,"0");
+  const same=y=>Array.from({length:y===ly?lm:12},(_,i)=>mk(y,i+1));
+  const ytot=y=>same(y).reduce((a,m)=>a+mtot(m),0);
+  const ktot=(y,k)=>same(y).reduce((a,m)=>a+mv(m,k),0);
+  const ch=(a,b)=>b>0.5?(a-b)/b*100:null;
+  const STY=[{c:"var(--c8)"},{c:"var(--c7)"},{c:"var(--c2)"},{c:"var(--c3)"},{c:"var(--c5)"},{c:"var(--ink)"}].slice(-yrs.length);const sm=STY.slice(-myrs.length);
+  const lastIdx=y=>y===ly?lm:12;
+  const pts=myrs.map(y=>Array.from({length:lastIdx(y)},(_,i)=>Math.max(0,mtot(mk(y,i+1)))));
+  const mx=Math.max(500,...pts.flat());const top=Math.ceil(mx/1000)*1000||1000;
+  const W=340,Hh=190,L=40,B=22,T=8,sx=(W-L-8)/12;const Y=v=>T+(1-v/top)*(Hh-T-B);const X=i=>L+4+(i+.5)*sx;
+  const gs=top<=4000?1000:2000;let grid="";for(let v=0;v<=top;v+=gs)grid+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-4}" y="${Y(v)+3.5}" font-size="9.5" text-anchor="end">${v?"$"+(v/1000)+"k":"$0"}</text>`;
+  const xl=MONTHS.map((n,i)=>`<text x="${X(i)}" y="${Hh-7}" font-size="9" text-anchor="middle">${n.slice(0,1)}</text>`).join("");
+  const nb=myrs.length,gw=sx*.8,bw=gw/nb;
+  const bars=myrs.map((y,j)=>pts[j].map((v,i)=>{const h=v/top*(Hh-T-B);const x0=L+4+i*sx+(sx-gw)/2+j*bw;return `<rect x="${x0.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(bw-.6).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" fill="${sm[j].c}"><title>${MONTHS[i]} ${y}: ${money0(v)}</title></rect>`}).join("")).join("");
+  const legend=myrs.map((y,j)=>`<span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:${sm[j].c};flex:none"></i><span class="small">${y}</span></span>`).join("");
+  const n12=y=>y===ly?lm:12;
+  const yt=yrs.map(y=>Array.from({length:n12(y)},(_,i)=>mtot(mk(y,i+1))).reduce((a,b)=>a+b,0));
+  const tmax=Math.max(1000,...yt);const H2=190,bt=26,bb=56,gap=(W-20)/yrs.length,bwid=Math.min(70,gap*.6);
+  const ybars=yt.map((v,j)=>{const cx=10+(j+.5)*gap;const h=Math.max(0,v)/tmax*(H2-bt-bb);const y0=H2-bb-h;const yl=yrs[j]+(yrs[j]===ly&&lm<12?" so far":"");
+    return `<rect x="${(cx-bwid/2).toFixed(1)}" y="${y0.toFixed(1)}" width="${bwid.toFixed(1)}" height="${h.toFixed(1)}" fill="${STY[j].c}"><title>${yl}: ${money0(v)}</title></rect><text x="${cx.toFixed(1)}" y="${(y0-6).toFixed(1)}" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink)">${money0(v)}</text><text x="${cx.toFixed(1)}" y="${H2-38}" font-size="12" text-anchor="middle" style="fill:var(--ink)">${yrs[j]}</text><text x="${cx.toFixed(1)}" y="${H2-22}" font-size="10.5" text-anchor="middle">${money0(v/n12(yrs[j]))}/mo</text>${yl!==yrs[j]?`<text x="${cx.toFixed(1)}" y="${H2-7}" font-size="10.5" text-anchor="middle">so far</text>`:""}`}).join("");
+  const cats=KEYS.filter(k=>yrs.some(y=>Math.abs(ktot(y,k))>0.5)).sort((a,b)=>ktot(ly,b)-ktot(ly,a));
+  const ty=yrs.slice(-4);const gc=`grid-template-columns:minmax(0,1.5fr) repeat(${ty.length},minmax(0,1fr))`;
+  const cell=(t,x)=>`<div style="text-align:right;padding:8px 0;border-top:0.5px solid var(--border${x?"-strong":""});${x?"font-weight:500":""}">${t}</div>`;
+  const tbl=`<div style="display:grid;${gc};font-size:13px;margin-top:12px"><div></div>${ty.map(y=>`<div style="text-align:right;color:var(--text-secondary);padding:4px 0">${y}${y===ly&&lm<12?"*":""}</div>`).join("")}${cats.map(k=>`<div style="display:flex;align-items:center;gap:6px;padding:8px 0;border-top:0.5px solid var(--border);min-width:0"><i style="width:10px;height:10px;border-radius:2px;background:${kc(k)};flex:none"></i><span>${esc(kn(k))}</span></div>`+ty.map(y=>cell(money0(ktot(y,k)),0)).join("")).join("")}<div style="padding:8px 0;border-top:0.5px solid var(--border-strong);font-weight:500">Total</div>${ty.map(y=>cell(money0(yt[yrs.indexOf(y)]),1)).join("")}</div>`;
+  return `<div class="stack">${ciSwitch()}${pills}
+  <div class="card"><div class="between"><h2>Year over year, total</h2><span class="tiny faint">all cards, all spending</span></div><svg viewBox="0 0 ${W} ${H2}" width="100%" role="img" aria-label="Total spending per year, ${yrs.join(", ")}">${ybars}</svg></div>
+  <div class="card"><div class="between"><h2>Year over year, by month</h2><span class="tiny faint">each month's total</span></div><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Total spending by month, ${myrs.join(", ")}">${grid}${bars}${xl}</svg><div class="row" style="gap:14px;flex-wrap:wrap;margin-top:6px">${legend}</div></div>
+  <div class="card"><div class="between"><h2>By category</h2><span class="tiny faint">what the money went to</span></div>${tbl}<p class="tiny faint" style="margin:8px 0 0">Full calendar years.${lm<12?` * ${ly} is through ${MONTHS[lm-1]}.`:""}${yrs.length>4?" The table shows the latest 4 years.":""}</p></div>
+  </div>`}
 
 /* ---------- upload card files ---------- */
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", PDFW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -680,7 +750,7 @@ function monthPayload(m){
   const lines=[...CATS.map(c=>[c[1],(m.planned[c[0]]||0),m.actual[c[0]]]),...FLEX.map(f=>[f[1],(m.planned[f[0]]||0)+(m.carry&&m.carry[f[0]]||0),m.actual[f[0]]])].map(r=>({category:r[0],planned:Math.round(r[1]*100)/100,actual:r[2]==null?"not entered":r[2]}));
   const prev=Object.values(S.months).filter(x=>x.started&&x.id<m.id).sort((a,b)=>b.id.localeCompare(a.id)).slice(0,3).map(x=>({month:monthLabel(x.id),plannedTotal:Math.round([...CATS,...FLEX].reduce((a,c)=>a+(x.planned[c[0]]||0),0)),actualTotal:Math.round([...CATS,...FLEX].reduce((a,c)=>a+(x.actual[c[0]]||0),0))}));
   return{month:monthLabel(m.id),goals:{situation:g.situation||"",goals:g.goals||"",mustKeep:g.keep||"",monthlySavingsTarget:g.target??"not set",debtApproach:g.debt||"",tone:g.tone||""},
-    income:ST().income.map(i=>({source:i.name,amount:i.amount==null?"unknown":i.amount,how:(INCADS.find(x=>x[0]===i.cad)||[0,"?"])[1]})),moneyInLoggedThisMonth:logIn(m.id).map(x=>({date:x.date,source:x.source,amount:x.amount})),savingsGoals:ST().savings.map(g=>({name:g.name,target:g.target??"not set",saved:g.saved||0,by:g.by||""})),cashOnHand:ST().cash??"not entered",
+    income:ST().income.map(i=>({source:i.name,amount:i.amount==null?"unknown":i.amount,how:(INCADS.find(x=>x[0]===i.cad)||[0,"?"])[1]})),moneyInLoggedThisMonth:logIn(m.id).map(x=>({date:x.date,source:x.source,amount:x.amount})),savingsGoals:ST().savings.map(g=>({name:g.name,target:g.target??"not set",saved:g.saved||0,by:g.by||""})),savingsTotalGoal:(ST().savingsPlan&&ST().savingsPlan.target)||"not set",cashOnHand:ST().cash??"not entered",
     yourMonthlyShareOfExpenses:Math.round(t.mine*100)/100,plannedVsActual:lines,notes:m.notes||"",
     expenses:E().filter(i=>!["cancelled"].includes(i.status)).map(i=>({name:i.name,category:catName(i.cat),status:STATUS[i.status][0],yourMonthly:i.amount==null?"unknown":Math.round(mineM(i)*100)/100,note:i.note||""})),
     debt:D().filter(c=>c.balance>0||c.balance==null).map(c=>({card:c.name,balance:c.balance??"not entered",apr:c.apr,minimum:c.min??"not entered",paysFullStatementMonthly:!!c.payInFull,asOf:c.asof,note:c.note||""})),
@@ -772,7 +842,7 @@ function rOffers(lat){const os=O();if(!os.length)return `<div class="card small 
 function moneyParts(){return [["income","Income"],["debt","Debt"],["savings","Savings"],...(ST().salaryOff?[]:[["salary","Salary"]])]}
 function rMoney(){const parts=moneyParts();if(!parts.some(p=>p[0]===moneyView))moneyView="income";
   const sw=`<div class="seg" role="group" aria-label="Money section" style="align-self:flex-start">${parts.map(p=>`<button type="button" data-act="money-view" data-v="${p[0]}" aria-pressed="${moneyView===p[0]}">${p[1]}</button>`).join("")}</div>`;
-  const inner={income:rIncome,debt:rDebt,savings:()=>`<div class="stack">${rSavings()}<p class="tiny faint">Goals are tracked by hand: tap one and use "Add money" when you put some away. Suggestions in Check-in read these too.</p></div>`,salary:rSalary}[moneyView]();
+  const inner={income:rIncome,debt:rDebt,savings:()=>`<div class="stack">${rSavTotal()}${rSavings()}<p class="tiny faint">Goals are tracked by hand: tap one and use "Add money" when you put some away. Suggestions in Check-in read these too.</p></div>`,salary:rSalary}[moneyView]();
   return inner.replace('<div class="stack">','<div class="stack">'+sw)}
 function rIncome(){const st=ST();const inc=incomeMonthly();const months=[...new Set(st.incomeLog.map(x=>String(x.date).slice(0,7)))].sort().reverse();
   return `<div class="stack">
@@ -981,6 +1051,7 @@ V.addEventListener("click",e=>{
     case"gs-hide":ST().gsHidden=true;save("settings");render();toastUndo("Getting started hidden",()=>{delete ST().gsHidden;save("settings");render()});break;
     case"sav-add":editSaving(null);break;
     case"sav-edit":editSaving(ST().savings.find(x=>x.id===id));break;
+    case"svt-edit":editSavTotal();break;
     case"pay-add":editPayment(null);break;
     case"pay-edit":editPayment(ST().incomeLog.find(x=>x.id===id));break;
     case"cal-view":calView=el.dataset.v;calDay=null;render();break;
@@ -1043,6 +1114,7 @@ V.addEventListener("change",async e=>{
   const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act,id=el.dataset.id;
   switch(a){
     case"exp-filter-sel":expFilter=el.value;render();break;
+    case"tr-range-sel":trRange=el.value;render();break;
     case"exp-status":{const it=E().find(x=>x.id===id);if(!it||!STATUS[el.value])break;it.status=el.value;delete it._was;save("expenses");render();toast(it.name+": "+STATUS[it.status][0]);break}
     case"exp-toggle":{const it=E().find(x=>x.id===id);if(!it)break;if(!el.checked){it._was=it.status;it.status="paused"}else{it.status=it._was&&it._was!=="paused"?it._was:"active";delete it._was}save("expenses");render();toast(el.checked?it.name+" counted again":it.name+" paused");break}
     case"adj-toggle":{const it=adjust.items.find(x=>x.id===id);it.status=el.checked?"active":"paused";render();break}
@@ -1072,6 +1144,7 @@ V.addEventListener("change",async e=>{
         else toast("Upload a CSV, PDF or image file.")}catch(err){uplFail(err)}break}
     case"ci-upload":{const f=el.files&&el.files[0];if(!f)break;try{const t=await f.text();pendingStatement=analyze(t,f.name);render()}catch(err){toast(err.message==="cols"?"Couldn't find amount and description columns in that file.":"Couldn't read that file. Upload a CSV export from your card.")}break}
     case"thr":{const v=num(el.value);if(el.value.trim()!==""&&(v==null||v<=0||v>100)){toast("Enter a % between 1 and 100");break}ST().takeHome=v;save("settings");break}
+    case"sv-monthly":{const v=num(el.value);if(el.value.trim()!==""&&(v==null||v<=0)){toast("Enter an amount, like 2000");el.blur();render();break}const st=ST();st.savingsPlan={...(st.savingsPlan||{}),monthly:v};save("settings");el.blur();render();break}
     case"cash":{const v=num(el.value);if(el.value.trim()!==""&&v==null){toast("Enter a number");break}ST().cash=v;save("settings");break}
     case"goal":{const k=el.dataset.k;ST().goals[k]=k==="target"?num(el.value):el.value;save("settings");break}
     case"restore":{const f=el.files&&el.files[0];if(!f)break;try{const j=JSON.parse(await f.text());if(!j||typeof j!=="object"||!("expenses"in j))throw 0;restoreData=j;render()}catch(err){toast("That file isn't a Budget Book backup.")}break}
@@ -1115,7 +1188,7 @@ const HELP=[
  ["Money","Income, debt, savings and salary.",[
    "Income: add regular income (a paycheck, unemployment) and log payments as they arrive.",
    "Debt: cards you carry a balance on, in payoff order. Tap a card to record a payment or mark it paid off.",
-   "Savings: goals with a target and an optional date; the page works out how much a month gets you there.",
+   "Savings: a total savings goal with milestones (type a monthly amount to see estimated dates), plus goals with a target and an optional date.",
    "Salary: pay by year with a chart, plus job offers compared with your latest pay."]],
  ["Settings","The sliders icon at the top.",[
    "Splitting bills: turn it on if you share bills with someone. Each bill can then be yours, theirs, 50/50 or a custom %.",
@@ -1190,16 +1263,16 @@ function demoData(kind){
   s.incomeLog=[{id:"p1",date:dt(1),amount:1850,source:"Paycheck",note:""},...(today.getDate()>=15?[{id:"p2",date:dt(15),amount:1850,source:"Paycheck",note:""}]:[])];
   s.flexPlan={food:250,groceries:380,shopping:150,gas:140,travel:50,health:60,fun:60,other:40};
   s.goals={situation:"Sample: steady job, paid every two weeks.",goals:"Pay off the store card; build a 3-month emergency fund.",keep:"Gym, music streaming",target:300,debt:"avalanche",tone:"direct"};
-  s.savings=[{id:"s1",name:"Emergency fund",target:5000,saved:2150,by:mid(new Date(y+1,5,1))},{id:"s2",name:"Trip",target:1200,saved:300,by:""}];
+  s.savings=[{id:"s1",name:"Emergency fund",target:5000,saved:2150,by:mid(new Date(y+1,5,1))},{id:"s2",name:"Trip",target:1200,saved:300,by:""}];s.savingsPlan={target:20000,step:5000,monthly:null};
   const fut=n=>{const x=new Date(today.getFullYear(),today.getMonth(),today.getDate()+n);return{sort:x.toISOString().slice(0,10),when:x.toLocaleDateString("en-US",{month:"short",day:"numeric"})}};
   s.dates=[{id:"d1",label:"Car registration renewal",note:"Sample reminder",...fut(9),done:false},{id:"d2",label:"Review the second streaming service",note:"Keep or cancel",...fut(16),done:false},{id:"d3",label:"Open enrollment for benefits",note:"",...fut(40),done:false},{id:"d4",label:"Dentist cleaning",note:"",...fut(70),done:false}];
   s.rules=[{id:"r1",match:"coffee",bucket:"food"}];
-  /* card history: 10 months of made-up spending */
+  /* card history: 22 months of made-up spending */
   const PL={food:[["Corner Cafe",60],["Pizza Place",45],["Taco Spot",38]],groceries:[["Grocery Market",290],["Bulk Club",95]],shopping:[["Online Store",105],["Home Goods",40]],gas:[["Fuel Stop",120],["Car Wash",20]],travel:[["Airline",0],["Hotel",0]],health:[["Pharmacy",35],["Salon",40]],fun:[["Movie Theater",28],["Concert Tickets",0]],other:[["Post Office",12]]};
   const H={sources:[{id:"demo",name:"Card A (sample)",byMonth:{}}],note:"Made-up sample data.",updated:"Sample"};
-  let mm=curMonth;const ids=[];for(let k=0;k<10;k++){ids.unshift(mm);mm=prevMonth(mm)}
+  let mm=curMonth;const ids=[];for(let k=0;k<22;k++){ids.unshift(mm);mm=prevMonth(mm)}
   ids.forEach((m,ix)=>{let seed=ix*7+3;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};const bb={},rows=[];
-    for(const [b,list] of Object.entries(PL))for(const [n,base] of list){let v=base?base*(0.75+rnd()*0.6):0;if(n==="Airline"&&ix===4)v=340;if(n==="Hotel"&&ix===4)v=410;if(n==="Concert Tickets"&&ix===7)v=120;if(m===cm)v*=Math.min(1,today.getDate()/30);v=Math.round(v*100)/100;if(v>0){bb[b]=Math.round(((bb[b]||0)+v)*100)/100;rows.push([n,b,v])}}
+    for(const [b,list] of Object.entries(PL))for(const [n,base] of list){let v=base?base*(0.75+rnd()*0.6):0;if(n==="Airline"&&(ix===4||ix===17))v=340;if(n==="Hotel"&&(ix===4||ix===17))v=410;if(n==="Concert Tickets"&&(ix===7||ix===20))v=120;if(m===cm)v*=Math.min(1,today.getDate()/30);v=Math.round(v*100)/100;if(v>0){bb[b]=Math.round(((bb[b]||0)+v)*100)/100;rows.push([n,b,v])}}
     bb.bills=Math.round((11.99+15.49+9.99)*100)/100;H.sources[0].byMonth[m]=bb;
     const did="demo_"+m.slice(0,4);(d.hm[did]=d.hm[did]||{source:"demo",year:Number(m.slice(0,4)),byMonth:{}}).byMonth[m]=rows.sort((a,b)=>b[2]-a[2])});
   H.sources[0].coverage=monthLabel(ids[0])+" – "+monthLabel(ids[ids.length-1]);d.history=H;
