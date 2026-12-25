@@ -369,7 +369,7 @@
     .scene .view{display:contents}
     .scene .topbar{grid-column:2;grid-row:1;align-self:start;padding:1rem 2.5rem 0 2rem;max-width:30rem;width:100%}
     .scenepic{grid-column:1;grid-row:1/-1}
-    .scenepic img{object-fit:contain}.cover .scenepic .shot{object-fit:cover}
+    .scenepic img{object-fit:contain}.cover .scenepic .shot{object-fit:cover}.scenepic .shot[src*="photo-"]{object-fit:cover}
     .car .scenepic{display:flex;align-items:center;background:#0b0c0e}
     .scenepic .fill{display:block;inset:-3rem;width:calc(100% + 6rem);height:calc(100% + 6rem);object-fit:cover;filter:blur(24px) brightness(.45)}
     .scenetext{grid-column:2;grid-row:2;max-height:74vh;padding:1.5rem 2.5rem .5rem;border-top:0}
@@ -473,7 +473,7 @@ const T = {
   driveNarr: "It is 5:30 AM, and you are driving. Your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
   driveNarrInland: "It is 5:30 AM, and you are driving. You chose the inland route, and the snow is heavier here in the hills. Your directions took you off I-84 to get around the traffic. Jordan's family is still more than three hours away, and the road is dark.",
   driveNarrAlt: "If you had gone, this could have happened. It is 5:30 AM, and your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
-  driveAlt: "A car drives away from you on a dark, snowy road between pine trees.",
+  driveAlt: "A dark, snowy road between tall pine trees. The lights of another vehicle are far ahead.",
   slideNarr: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
   slideNarrAlt: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
   slideAlt: "A dark road curves through falling snow. A pale patch of ice lies on the curve, and the back of the car has swung to one side.",
@@ -1049,14 +1049,14 @@ function showSteps(w,from){
 }
 function sMap(){
   at(3,.88);
-  const map=el('div',{class:'mapbox',role:'img','aria-label':T.mapAlt}), seen=new Set(), detail=el('div',{class:'way',role:'status'}); map.innerHTML=MAP;
+  const map=el('div',{class:'mapbox',role:'img','aria-label':T.mapAlt}), detail=el('div',{class:'way',role:'status'}); map.innerHTML=MAP;
   const lab=(x,y,text,cls)=>el('span',{class:'maplabel'+(cls?' '+cls:''),style:'left:'+x+'%;top:'+y+'%',text});
   map.append(lab(24,82,'Baltimore'), lab(9,47,'New York'), lab(45,20,'Providence','oncoast'), lab(26,17,'Hartford','oninland'), lab(74,42,'Cape Cod'), lab(44,49,'Slow traffic','slow oncoast'), lab(48,9,'Heavier snow','slow oninland'));
   let picked;
   const btns=WAYS.map(w=>{ const b=el('button',{type:'button',class:'waybtn','aria-pressed':'false',onclick:()=>{
-      picked=w; btns.forEach(o=>o.setAttribute('aria-pressed',String(o===b))); map.className='mapbox '+w.id; seen.add(w.id);
+      picked=w; btns.forEach(o=>o.setAttribute('aria-pressed',String(o===b))); map.className='mapbox '+w.id;
       detail.replaceChildren(el('p',{class:'mapwarn'},el('b',{text:w.arrive+' '}),w.warn), el('p',{class:'chargenote',text:by(T.gasStops,T.charge)}), el('button',{type:'button',class:'stepsbtn',text:'See the steps',onclick:e=>showSteps(w,e.currentTarget)}));
-      if(seen.size===2) dock.replaceChildren(btn('Take this route',take));
+      dock.replaceChildren(btn('Take this route',take));
     }}, el('b',{class:'eta',text:w.time}), el('span',{text:w.name})); return b; });
   /* The inland route is a poor choice tonight, but it is theirs to make. The drive changes to match. */
   const leave=()=>{ way=picked.id; go(sStop); };
@@ -1069,10 +1069,10 @@ const SLIDE=/^(.*?to one side\.) (If the back.*?skid\.) (The car straightens out
 const slideParts=a=>cut(a?T.slideNarrAlt:T.slideNarr,SLIDE), strandParts=a=>cut(a?T.strandNarrAlt:T.strandNarr,STRAND);
 /* Every step has its own picture. pos is the part of the picture to keep when it is cropped. */
 const PIC={
-  drive:['drive','50% 55%',T.driveAlt], slide:['slide','50% 42%',T.slideAlt],
+  drive:['photo-drive','54% 60%',T.driveAlt], slide:['slide','50% 42%',T.slideAlt],
   gap2:['follow-2','50% 78%','A dark, snowy road. Your car is close behind another car.'], gap3:['follow-3','50% 78%','There is a little more space between your car and the car ahead.'], gap5:['follow-5','50% 78%','There is a lot of space between your car and the car ahead.'], brakes:['follow-brake','50% 78%','The brake lights of the car ahead are on.'],
-  foot:['pedals','50% 60%',''], wheel:['wheel','50% 88%',''], straight:['straight','50% 45%',''], turn:['turn','50% 12%','A windshield view of a level road in heavy snow. The mirror shows the lights of a town behind you.'],
-  stuck:['stuck','50% 60%','A car is stopped with its front end stuck in deep snow, on an empty road between pine trees, with its hazard lights on.']
+  foot:['pedals','50% 60%',''], wheel:['wheel','50% 88%',''], straight:['straight','50% 45%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
+  stuck:['photo-stuck','70% 45%','A dark car at night. Its front wheel is buried in deep snow.']
 };
 /* The story in order: heading, picture and words for each screen. */
 const SCENES={
