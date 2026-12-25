@@ -172,12 +172,14 @@
   .tips{margin:0 1rem 1.2rem}.tips h2,.help h2{font-size:1.6rem;margin:0 0 .5rem}
   .tips details{border:1px solid #c4c4c9;border-radius:.8rem;margin:0 0 .5rem;overflow:hidden}.tips summary{display:flex;align-items:center;gap:.8rem;min-height:56px;cursor:pointer;font-weight:700;list-style:none;padding-right:.9rem}.tips summary::-webkit-details-marker{display:none}
   .tips summary img{flex:none;width:56px;height:56px;object-fit:cover}.tips summary span{flex:1}.tips summary::after{content:"+";font-size:1.4rem}.tips details[open] summary::after{content:"\2212"}.tips details p{margin:0;padding:.7rem .9rem}.web .tips :focus-visible{outline-offset:-3px}
-  .help{background:#E7E7E5;padding:1.1rem 1rem .6rem}
+  .help{background:#E7E7E5;padding:1.1rem 1rem calc(3rem + env(safe-area-inset-bottom))}
   .ad{display:grid;grid-template-columns:36% 1fr;margin:0 1rem 1.3rem;border-radius:1rem;overflow:hidden;background:#0F2945;color:#fff}
   .ad{position:relative}.ad img{position:absolute;left:0;top:0;width:36%;height:100%;object-fit:cover;object-position:4% 50%}.ad div{grid-column:2}
   .ad div{padding:.8rem .9rem .9rem}.ad h2{margin:0 0 .2rem;font-size:1.45rem;line-height:1.1}.ad p{margin:0 0 .6rem;font-size:.95rem;line-height:1.35}.web .ad :focus-visible{outline-color:#fff}
   .shop{margin:0 1rem 1.3rem}.shop h2{font-size:1.6rem;margin:0 0 .5rem}.goods{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
   .good{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 0 .6rem;border:1px solid #c4c4c9;border-radius:.8rem;background:#fff;color:#111;overflow:hidden;font-size:1rem;text-align:left;cursor:pointer}.good b,.good>span:last-child{display:block;padding:0 .8rem}
+  .sitehead:has(.gethelp){display:flex;align-items:center;justify-content:space-between;gap:.8rem}.gethelp{min-height:44px;padding:.4rem .9rem;border:2px solid var(--orange);border-radius:.7rem;background:none;color:#fff;font-weight:700;font-size:.95rem;line-height:1.2;cursor:pointer}.web .gethelp:focus-visible{outline-color:#fff}
+  .services{list-style:none;margin:.8rem 0 1rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem .8rem}.services li{display:flex;align-items:center;gap:.6rem;margin:0;font-weight:600;font-size:.95rem;line-height:1.25}.svc{flex:none;width:2.6rem;height:2.6rem;border-radius:.6rem;background:#0F2945;display:flex;align-items:center;justify-content:center}.svc svg{width:1.6rem;height:1.6rem;fill:none;stroke:var(--orange);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.help h2{outline:none}
   .help .call{margin:.9rem 0 .2rem;font-size:1.15rem}.help .call b{white-space:nowrap}.help .callnote{margin:0;font-size:.95rem}
   .goodpic{display:flex;align-items:center;justify-content:center;height:6.5rem;padding:.7rem;margin:0 0 .5rem;background:#0F2945}.goodpic img{max-width:100%;max-height:100%}
   .web{transform:translateZ(0)}.over{position:fixed;z-index:3;left:.6rem;right:.6rem;width:auto;margin:0;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.45)}.over .wicon{flex:none;width:2.1rem;height:2.1rem}
@@ -549,11 +551,19 @@ function shopItem([id,n,cost,about,specs]){
   d.addEventListener('close',()=>d.remove()); d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
   device.append(d); d.showModal(); d.querySelector('h2').focus();
 }
+const SERVICES=[
+  ['<rect x="3" y="8" width="18" height="11" rx="1.5"/><path d="M6 8V5.500h3V8M15 8V5.500h3V8M12.800 10.200l-2.600 3.500h3.600l-2.600 3.500"/>','Battery jumps'],
+  ['<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.600"/><path d="M12 7.400V3M16.400 10.700l4.200-1.400M14.700 15.700l2.600 3.600M9.300 15.700l-2.600 3.600M7.600 10.700L3.400 9.300"/>','Flat tire changes'],
+  ['<path d="M4 20V5.500A1.500 1.500 0 0 1 5.500 4h6A1.500 1.500 0 0 1 13 5.500V20M2.500 20h12M6.500 7h4v4h-4zM13 12h1.500a1.500 1.500 0 0 1 1.500 1.500V16a1.700 1.700 0 0 0 3.400 0V9L16.500 6"/>','Fuel delivery'],
+  ['<circle cx="7.500" cy="12" r="4.500"/><path d="M12 12h9v3.500M17 12v3"/>','Unlocking your car'],
+  ['<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500M4 11l3.400-.9L6.500 6.700M20 13l-3.400.9.900 3.400M4 13l3.400.9-.9 3.400M20 11l-3.400-.9.9-3.400"/>','Pulling your car out of snow'],
+  ['<path d="M4 17H2.500v-4H14M8 17h7M19 17h2.500v-4.500L18.500 8H14v9M12 13L6 4.500M6 4.500v2.500a1.500 1.500 0 1 1-1.500 1.500M17 11h3.500"/><circle cx="6" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/>','Towing']
+];
 function siteMore(){
   return [
       el('section',{class:'shop','aria-labelledby':'shoph'}, el('h2',{id:'shoph',text:'Shop winter kit items'}),
         el('div',{class:'goods'},SHOP.map(x=>el('button',{type:'button',class:'good','aria-haspopup':'dialog',onclick:()=>shopItem(x)}, el('span',{class:'goodpic'},el('img',{src:pic(x[0]),alt:''})), el('b',{text:x[1]}), el('span',{text:x[2]}))))),
-      el('section',{class:'help','aria-labelledby':'helph'}, el('h2',{id:'helph',text:'Roadside help'}), el('p',{text:'Help for drivers nationwide.'}), el('ul',{class:'list'},['Battery jumps','Flat tire changes','Fuel delivery','Unlocking your car','Pulling your car out of snow','Towing'].map(x=>el('li',{text:x}))),
+      el('section',{class:'help','aria-labelledby':'helph'}, el('h2',{id:'helph',tabindex:'-1',text:'Roadside help'}), el('p',{text:'Help for drivers nationwide.'}), el('ul',{class:'services'},SERVICES.map(([d,x])=>{ const c=el('span',{class:'svc','aria-hidden':'true'}); c.innerHTML='<svg viewBox="0 0 24 24">'+d+'</svg>'; return el('li',{},c,el('span',{text:x})); })),
         /* 800-555-0199 is in the 555-0100 to 0199 range that NANPA reserves as non-working. Plain text, so it cannot be dialed by a tap. */
         el('p',{class:'call'},'Call for help: ',el('b',{text:'800-555-0199'})), el('p',{class:'callnote',text:'This number is part of the story and does not work. In a real emergency, call 911.'}))
   ];
@@ -563,7 +573,7 @@ function sSite(){
   show('light web',[
     urlBar(),
     el('div',{class:'page'},
-      el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'})),
+      el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'}), el('button',{type:'button',class:'gethelp',text:'Get roadside help',onclick:()=>{ const t=$('helph'); t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); t.focus({preventScroll:true}); }})),
       el('div',{class:'sitehero'}, h1('Winter Emergency Kit Essentials')),
       el('p',{class:'siteline',text:'What you keep in the car matters most when you cannot drive any farther.'}),
       el('section',{class:'tips','aria-labelledby':'tipsh'}, el('h2',{id:'tipsh',text:'Winter driving tips'}),
