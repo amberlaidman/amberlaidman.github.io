@@ -458,7 +458,7 @@ const T = {
   leave: "You and Jordan get in the car. Jordan drives first so you can sleep. Before you leave, you look up the directions.",
   /* Tank: NHTSA winter driving tips. Battery: Tesla Model 3 owner's manual, Cold Weather Best Practices. */
   tank: "The tank is full. NHTSA says to keep it close to full whenever possible.",
-  battery: "Jordan's Tesla is charged. The owner's manual says cold weather can increase how much energy the car uses, so you will stop to charge on the way.",
+  battery: "Jordan's Tesla is charged. It is a long drive, so you will stop to charge along the way. The owner's manual says cold weather can increase how much energy the car uses, so you may need to charge more often.",
   charge: "Charging stops add time. Tesla's Trip Planner picks them for you.",
   gasStops: "Stops for gas, food and rest add time.",
   stopEv: "You stop at a charging station in Connecticut. While the car charges, you trade places with Jordan, who has been driving while you slept. You open the weather app again.",
@@ -923,7 +923,7 @@ function sPacked(missed){
   at(2,.62);
   const n=KIT.length-missed.length; trunkDone=!missed.length; packedCount=n;
   sResults(!missed.length?'Great work':n?'Good start':'No kit items yet','You packed '+(missed.length?n+' of the':'all')+' 10 kit items.',
-    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Some states suggest keeping your kit inside the car, in case the trunk jams or freezes shut.',img:'stills/packing.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null);
+    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Wisconsin\'s transportation department suggests keeping your kit in the back seat, in case the trunk jams or freezes shut.',img:'stills/packing.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null);
 }
 /* Send the packing list to Jordan, who writes back about the shovel. Nothing is really sent. */
 const THANKS='Thanks for doing that! ';
