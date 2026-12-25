@@ -174,7 +174,7 @@
   .device.map .dock{background:#fff;border-top:0}
   .notice .from{display:flex;justify-content:space-between;font-size:.9rem;color:#4a4a4f}.notice .src{margin-top:.25rem;font-size:.9rem;color:#4a4a4f}
   /* Home screen */
-  .device.home{color:#fff;background:linear-gradient(rgba(10,24,42,.5),rgba(10,24,42,.72)),url(stills/title.jpg) 60% 100%/cover #0F2945}
+  .device.home{color:#fff;background:linear-gradient(rgba(10,24,42,.62) 0,rgba(10,24,42,.62) 42%,rgba(10,24,42,.05) 66%),url(stills/photo-cabin.jpg) 30% 100%/cover #0F2945}
   .home h1{font-size:2.4rem;margin:.6rem 0 .3rem}
   .widgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.8rem),1fr));gap:.8rem;align-items:start}
   .widget{background:#fff;color:#111;border-radius:1.3rem;overflow:hidden}
@@ -428,6 +428,7 @@ const T = {
   jordanPack: "Thanks for doing that! Why do we need a snow shovel?",
   jordanCharge: "Thanks for doing that! I raised the charge limit for our long drive, and the car is charging now. ", /* Tesla Model 3 manual, High Voltage Battery Information: save a 100% charge for long drives */
   jordanAsk: "Thanks for doing that! Do we need a snow shovel too?",
+  jordanThanks: "Good to know. The party is soon, so let's get ready.",
   schedule: ["Holiday party, 5:30 PM","Tonight: leave, 11:30 PM","Tonight: drive to Cape Cod, about 9 hours"],
   rainHome: "Rain tonight",
   routeWeather: "You should pass New York around 3 AM and Providence around 7 AM, then arrive around 9 AM. Open each place to check the weather.",
@@ -861,7 +862,7 @@ function sSite(){
       el('div',{class:'sitehero promo'}, h1('Winter Emergency Kit Essentials'), badge()),
       el('p',{class:'siteline',text:'Keep these items in your car in case you get stuck in the snow.'}),
       el('section',{class:'tips','aria-labelledby':'tipsh'}, el('h2',{id:'tipsh',text:'Winter driving tips'}),
-        TIPS.map(([p,t,d])=>el('details',{name:'tips'},el('summary',{},el('img',{src:'stills/tip-'+p+'.jpg',alt:'',width:56,height:56}),el('span',{text:t})),el('p',{text:d})))),
+        TIPS.map(([p,t,d])=>el('details',{name:'tips'},el('summary',{},el('img',{src:'stills/photo-tip-'+p+'.jpg',alt:'',width:56,height:56}),el('span',{text:t})),el('p',{text:d})))),
       el('section',{class:'ad','aria-labelledby':'adh'}, el('img',{src:'stills/ad.jpg',alt:'A garage shelf of winter items beside an open car trunk.'}),
         el('div',{}, el('h2',{id:'adh',text:'Can you pack the trunk?'}), el('p',{text:'You have room for '+ROOM+' items. What belongs in your car?'}), btn('Start packing',()=>go(sPacking)))),
       ...siteMore())
@@ -923,7 +924,7 @@ function sPacked(missed){
   at(2,.62);
   const n=KIT.length-missed.length; trunkDone=!missed.length; packedCount=n;
   sResults(!missed.length?'Great work':n?'Good start':'No kit items yet','You packed '+(missed.length?n+' of the':'all')+' 10 kit items.',
-    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Wisconsin\'s transportation department suggests keeping your kit in the back seat, in case the trunk jams or freezes shut.',img:'stills/packing.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null);
+    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Wisconsin\'s transportation department suggests keeping your kit in the back seat, in case the trunk jams or freezes shut.',img:'stills/back-seat.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null);
 }
 /* Send the packing list to Jordan, who writes back about the shovel. Nothing is really sent. */
 const THANKS='Thanks for doing that! ';
@@ -960,25 +961,24 @@ function sWhy(){
   const says=el('p',{class:'whysays',role:'status'}), opts=el('div',{role:'group','aria-label':'Reasons'});
   by(WHYGAS,WHYEV).forEach(w=>{ const b=el('button',{type:'button',class:'act',text:w.t,onclick:()=>{
     says.textContent=w.f; b.disabled=true;
-    if(w.ok){ opts.querySelectorAll('button').forEach(o=>{ if(o!==b&&!o.disabled) o.remove(); }); b.prepend('\u2713 '); dock.replaceChildren(btn('Back to the website',()=>go(sBack))); }
+    if(w.ok){ opts.querySelectorAll('button').forEach(o=>{ if(o!==b&&!o.disabled) o.remove(); }); b.prepend('\u2713 '); dock.replaceChildren(btn('Text Jordan back',()=>go(sBack))); }
     else { b.classList.add('no'); b.prepend(el('span',{class:'nolabel',text:'\u2715 Not this one'})); }
     focusOn(says);
   }}); opts.append(b); });
   show('dark',[ h1('Why the snow shovel?'), el('p',{text:'Snow is expected at Cape Cod until 1 AM Friday, and your drive is about 9 hours. If you get stuck on the way, why would you need the shovel?'}), el('div',{class:'why1'},el('img',{src:pic('shovel'),alt:''})), says, opts ]);
 }
-/* The game ends back on the website, then a calendar reminder brings the learner back to the phone. */
+/* Jordan asked a question, so the learner answers it. A calendar reminder then moves the day along. */
 function sBack(){
   at(2,.92);
-  const said=el('p',{class:'sronly',role:'status'}), slot=el('div');
-  show('light web',[ urlBar(),
-    el('div',{class:'page'}, siteHead(),
-      el('div',{class:'played'}, el('img',{src:'stills/ad.jpg',alt:''}), h1('You finished the packing game'), el('p',{text:trunkDone?'Your trunk is ready for the trip.':'You packed '+packedCount+' of the 10 kit items.'}))),
-    slot, said, el('div',{class:'page'}, ...siteMore()) ]);
-  setTimeout(()=>{
-    if(!slot.isConnected) return;
-    slot.append(el('button',{type:'button',class:'banner drop over',style:'top:'+(view.getBoundingClientRect().top-device.getBoundingClientRect().top+2)+'px',onclick:()=>go(sParty)}, calIcon(), el('span',{class:'grow'}, el('span',{class:'from'},'Calendar ',el('span',{text:'now'})), el('b',{text:T.schedule[0]}), el('span',{class:'body',text:'Starts in 30 minutes'}))));
+  const said=el('p',{class:'sronly',role:'status'}), log=el('div');
+  const mine=(kit.has('shovel')?'':'Yes. ')+by('If we get stuck, we need it to clear snow from the exhaust pipe.','If we get stuck, we need it to clear snow from around the tires.');
+  const me=el('p',{class:'bubble me',text:mine}); log.append(me);
+  show('light',[ h1('Jordan','msg-head'), el('p',{class:'bubble',text:kit.has('shovel')?'Why do we need a snow shovel?':'Do we need a snow shovel?'}), log, said ]);
+  setTimeout(()=>{ if(!me.isConnected) return; log.append(el('p',{class:'bubble',text:T.jordanThanks})); said.textContent='Jordan: '+T.jordanThanks; },2200);
+  setTimeout(()=>{ if(!me.isConnected) return;
+    dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sParty)}, calIcon(), el('span',{class:'grow'}, el('span',{class:'from'},'Calendar ',el('span',{text:'now'})), el('b',{text:T.schedule[0]}), el('span',{class:'body',text:'Starts in 30 minutes'}))));
     said.textContent='Calendar reminder. '+T.schedule[0]+'. Starts in 30 minutes.';
-  },1500);
+  },4600);
 }
 /* Marks the time between packing and leaving. */
 function sParty(){
