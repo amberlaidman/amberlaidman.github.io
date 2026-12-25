@@ -6,7 +6,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#171717">
-<title>Are We Still Going? | Waymark Roadside (draft)</title>
+<title>Are We Still Going? | Waymark Roadside</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Are We Still Going?">
+<meta property="og:description" content="A winter driving story for Waymark Roadside. Pack the trunk, decide whether to go, and practice what to do if you get stuck.">
+<meta property="og:url" content="https://amberlaidman.com/are-we-still-going/">
+<meta property="og:image" content="https://amberlaidman.com/are-we-still-going/stills/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The title Are We Still Going? beside a drawing of a car parked in front of a snowy house.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script data-goatcounter="https://opensky.goatcounter.com/count"
@@ -308,10 +317,11 @@
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.nsc.org/community-safety/safety-topics/seasonal-safety/winter-safety/driving" target="_blank" rel="noopener">National Safety Council, winter driving<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/" target="_blank" rel="noopener">Consumer Reports, winter driving tips<span class="sronly"> (opens in a new tab)</span></a></li>
-        <li><a href="https://magazine.northeast.aaa.com/daily/life/cars-trucks/what-to-do-if-your-car-start-to-skid/" target="_blank" rel="noopener">AAA Northeast, what to do if your car starts to skid<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.dot.state.mn.us/winter/blackice.html" target="_blank" rel="noopener">Minnesota Department of Transportation, black ice<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Charcoal" target="_blank" rel="noopener">Consumer Product Safety Commission, charcoal<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.redcross.org/about-us/news-and-events/news/2021/winter-is-here-how-to-stay-safe-on-the-road-or-at-home.html" target="_blank" rel="noopener">American Red Cross, winter storm safety steps<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.weather.gov/media/notification/ref/All_Advisory_Examples.pdf" target="_blank" rel="noopener">National Weather Service, sample advisories<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.weather.gov/ffc/exampleWSWwwa" target="_blank" rel="noopener">National Weather Service, what a winter weather advisory means<span class="sronly"> (opens in a new tab)</span></a></li>
       </ul></details>
       <details class="why"><summary>About the author</summary>
         <div class="who"><img src="stills/author.svg" alt="Drawing of Amber Laidman with long wavy brown hair, an orange winter hat and a red coat." width="84" height="84"><b>Amber Laidman, M.S. LDT</b></div>
@@ -356,11 +366,11 @@ const T = {
   slideNarr: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still a long way from Jordan's family, and the snow is still falling.",
   slideNarrAlt: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still a long way from Jordan's family, and the snow is still falling.",
   slideAlt: "A dark road curves through falling snow. A pale patch of ice lies on the curve, and the back of the car has swung to one side.",
-  /* Why each move works: AAA Northeast and Georgia DDS (accelerator), National Safety Council (steering, register row C11) */
-  skidPress: "The wheels spin, and the back keeps sliding to the left. AAA says extra gas on a snowy road just starts your wheels spinning. Easing off lets the wheels roll and grip the road again. Try again.",
-  skidEase: "You ease off the accelerator so the wheels can roll and grip the road again. The car slows, but the back is still sliding to the left.",
-  skidRight: "The back keeps sliding to the left. The National Safety Council says to steer in the direction of a skid, so you do not have to overcorrect when your wheels grip again. The back is sliding left, so steering right works against you. Try again.",
-  skidLeft: "The National Safety Council says to steer in the direction of a skid. When your wheels grip again, you do not have to overcorrect to stay in your lane.",
+  /* Both moves: Consumer Reports, 'Steer into a slide' (register row C11, page read Dec 25, 2026) */
+  skidPress: "The wheels spin, and the back keeps sliding to the left. Consumer Reports says to gently let up on the accelerator when the back of the car starts to slide. Try again.",
+  skidEase: "You ease off the accelerator. The car slows, but the back is still sliding to the left.",
+  skidRight: "The back keeps sliding to the left. Consumer Reports says to steer in the direction the car is sliding, so steering right works against you. Try again.",
+  skidLeft: "Consumer Reports says that when the back of the car slides in a turn, letting up on the accelerator and steering in the direction it is sliding will help you straighten out.",
   q3: "You are still a long way from Jordan's family, and the snow is still falling.",
   strandNarr: "A few miles on, the tires spin and the car will not move. It is stuck in deep snow on a stretch of road you do not know. The road behind you is empty, no building is in sight, and your phone still shows a signal, with Jordan next to you.",
   strandNarrAlt: "You made the safer choice tonight. A drive can still go wrong another day, so practice what to do. Imagine your car is stuck in deep snow on a stretch of road you do not know. The road behind you is empty, no building is in sight, and your phone still shows a signal, with Jordan next to you.",
@@ -380,7 +390,7 @@ const KIT = [
   {id:"cables",label:"Jumper cables",why:"NHTSA lists jumper cables under safety, and Consumer Reports lists them in its roadside kit. Pack them.",need:"jumper cables"},
   {id:"blanket",label:"Blanket",why:"NHTSA lists blankets for cold protection, and Consumer Reports lists a blanket in its roadside kit. Pack it.",need:"blanket"},
   {id:"warm",label:"Warm clothing such as gloves and a hat",why:"The Red Cross suggests warm clothing in a vehicle kit, and Consumer Reports lists gloves and, for places where it snows a lot, an extra winter hat and extra clothing layers. Pack it.",need:"warm clothing"},
-  {id:"food",label:"Water and non-perishable food",why:"NHTSA lists bottled water and non-perishable food under comfort and survival, and the challenge brief names food and water as kit items. Pack them.",need:"water and non-perishable food"},
+  {id:"food",label:"Water and non-perishable food",why:"NHTSA lists bottled water and non-perishable food under comfort and survival. Pack them.",need:"water and non-perishable food"},
   {id:"charger",label:"Phone charger",why:"NHTSA lists a cell phone and a car charger under communication, and Consumer Reports lists a cell phone charger. Pack it.",need:"phone charger"}
 ];
 const CHARCOAL = {id:"charcoal",label:"Bag of charcoal for heat"};
@@ -527,6 +537,8 @@ const SHELF=[
 ];
 /* Extras compete with the kit for space. They are not unsafe, so they only cost room. */
 const EXTRAS=[ ['suitcase','Suitcase',[64,22,56,0]], ['gifts','Wrapped gifts',[26,22,48,0]], ['sled','Sled',[42,44,36,0]], ['chairs','Folding chair',[4,24,54,0]], ['games','Board games',[50,8,34,0]] ];
+/* Already in the car, so nobody has to pack it. It is on the card and in the own-car list. */
+const CARKIT=[...KIT.map(k=>[k.id,SHELF.find(x=>x[0]===k.id)[1]]),['firstaid','First aid kit']];
 const ROOM=10; /* exactly the 10 kit items, so every extra pushes one out */
 const GARAGE=['warm','suitcase','flash','food','gifts','cables','scraper','sled','blanket','flares','charcoal','chairs','shovel','games','sand','charger'].map(id=>SHELF.concat(EXTRAS).find(x=>x[0]===id));
 const pic=id=>'stills/kit/'+id+'.png';
@@ -569,11 +581,12 @@ function siteMore(){
   ];
 }
 const urlBar=()=>el('div',{class:'urlbar'}, el('span',{class:'sronly',text:'Web address: '}), el('span',{text:'waymarkroadside.example'}), el('i',{'aria-hidden':'true'}));
+const siteHead=()=>el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'}), el('button',{type:'button',class:'gethelp',text:'Get roadside help',onclick:()=>{ const t=$('helph'); t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); t.focus({preventScroll:true}); }}));
 function sSite(){
   show('light web',[
     urlBar(),
     el('div',{class:'page'},
-      el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'}), el('button',{type:'button',class:'gethelp',text:'Get roadside help',onclick:()=>{ const t=$('helph'); t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); t.focus({preventScroll:true}); }})),
+      siteHead(),
       el('div',{class:'sitehero'}, h1('Winter Emergency Kit Essentials')),
       el('p',{class:'siteline',text:'What you keep in the car matters most when you cannot drive any farther.'}),
       el('section',{class:'tips','aria-labelledby':'tipsh'}, el('h2',{id:'tipsh',text:'Winter driving tips'}),
@@ -604,7 +617,7 @@ function sPacking(again){
     const missed=KIT.filter(k=>!kit.has(k.id)), coal=kit.has('charcoal');
     const extras=EXTRAS.filter(x=>kit.has(x[0])); go(()=>sPacked(missed,coal,extras));
   });
-  show('dark kit',[ el('div',{class:'kithead'}, h1('Winter trip kit'), el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'})), el('p',{text:'Tap the items you would pack in your trunk. '+T.packNarr+' There is room for '+ROOM+' items.'}), shelf, said ],[ trunk, count, pack ]);
+  show('dark kit',[ el('div',{class:'kithead'}, h1('Winter trip kit'), el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'})), el('p',{text:'Select the items you would pack in your trunk. '+T.packNarr+' There is room for '+ROOM+' items. A first aid kit is already in the car.'}), shelf, said ],[ trunk, count, pack ]);
 }
 /* Results: the score with the first card, then one short card at a time so each reason gets read. */
 function sResults(title,sum,cards,next,redo){
@@ -618,10 +631,12 @@ function sResults(title,sum,cards,next,redo){
   show('dark',[ ...top, box ],[ btn('Continue',()=>go(next)) ]);
   if(cards.length) card();
 }
+let trunkDone=false, packedCount=0; /* the last trunk result, shown when the learner is back on the website */
 const listed=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 function sPacked(missed,coal,extras){
   const n=KIT.length-missed.length, names=extras.map(x=>x[1].toLowerCase());
-  const wrong=(coal?1:0)+extras.length, one=extras.length===1&&!/s$/.test(names[0]);
+  const wrong=(coal?1:0)+extras.length; trunkDone=!missed.length&&!wrong; packedCount=n;
+  const one=extras.length===1&&!/s$/.test(names[0]);
   sResults(wrong?'Not quite':missed.length?'Good start':'Great work',
     'You packed '+(missed.length?n+' of the':'all')+' 10 kit items'+(wrong?', and '+wrong+(wrong===1?' item that does':' items that do')+' not belong in the kit.':'.'),
     [...(coal?[{tag:'Not safe',head:'Leave out the charcoal',why:CHARCOAL_FB,img:pic('charcoal')}]:[]),
@@ -648,8 +663,8 @@ function sWhy(){
 function sBack(){
   const said=el('p',{class:'sronly',role:'status'}), slot=el('div');
   show('light web',[ urlBar(),
-    el('div',{class:'page'}, el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'})),
-      el('div',{class:'played'}, el('img',{src:'stills/ad.jpg',alt:''}), h1('You finished the packing game'), el('p',{text:'Your trunk is ready for the trip.'}))),
+    el('div',{class:'page'}, siteHead(),
+      el('div',{class:'played'}, el('img',{src:'stills/ad.jpg',alt:''}), h1('You finished the packing game'), el('p',{text:trunkDone?'Your trunk is ready for the trip.':'You packed '+packedCount+' of the 10 kit items.'}))),
     slot, said, el('div',{class:'page'}, ...siteMore()) ]);
   setTimeout(()=>{
     if(!slot.isConnected) return;
@@ -800,7 +815,7 @@ const CARD='card/snow-kit-and-safety-steps';
 let cardFile=null;
 fetch(CARD+'.png').then(r=>r.ok?r.blob():null).then(b=>{ if(b) cardFile=new File([b],'snow-kit-and-safety-steps.png',{type:'image/png'}); }).catch(()=>{});
 /* The same words as the card, so the text message works with no link to open. */
-const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+ownNames().map(x=>'- '+x).join('\n')+'\n\n':'')+'If you are stranded:\n'+T.close2.map(x=>'- '+x).join('\n')+'\n\nKeep in the car:\n'+SHELF.filter(x=>x[0]!=='charcoal').map(x=>'- '+(x[0]==='flares'?'Flares or bright markers':x[1])).join('\n')+'\n\nBefore you leave: Check the local weather and traffic reports.';
+const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+ownNames().map(x=>'- '+x).join('\n')+'\n\n':'')+'If you are stranded:\n'+T.close2.map(x=>'- '+x).join('\n')+'\n\nKeep in the car:\n'+CARKIT.map(x=>'- '+(x[0]==='flares'?'Flares or bright markers':x[1])).join('\n')+'\n\nBefore you leave: Check the local weather and traffic reports.';
 function shareCard(){
   const said=el('p',{class:'said',role:'status'}), text=cardText();
   const d=el('dialog',{class:'pop','aria-labelledby':'poph'});
@@ -825,14 +840,14 @@ function keepCard(){
 }
 /* The learner's own car. Nothing is saved; the list only goes into the text they can send themselves. */
 let own=new Set();
-const ownNames=()=>KIT.filter(k=>own.has(k.id)).map(k=>SHELF.find(x=>x[0]===k.id)[1]);
+const ownNames=()=>CARKIT.filter(k=>own.has(k[0])).map(k=>k[1]);
 function sClose1(){
   const said=el('p',{class:'owncount',role:'status'});
   const tell=()=>{ said.textContent=own.size?(own.size===1?'1 item':own.size+' items')+' to pack. Your list goes in the text you can send yourself.':''; };
   tell();
   show('dark',[ logo(), h1('Before your own trip'), el('ul',{class:'list'},T.close1.filter(t=>!/winter kit/.test(t)).map(t=>el('li',{text:t}))),
-    el('h2',{id:'ownh',text:'What is your car missing?'}), el('p',{text:'Tap each item you do not have in your car yet.'}),
-    el('div',{class:'own',role:'group','aria-labelledby':'ownh'},KIT.map(k=>{ const b=el('button',{type:'button',class:'ownbtn','aria-pressed':String(own.has(k.id)),onclick:()=>{ own.has(k.id)?own.delete(k.id):own.add(k.id); b.setAttribute('aria-pressed',String(own.has(k.id))); tell(); }}, el('img',{src:pic(k.id),alt:''}), el('span',{text:SHELF.find(x=>x[0]===k.id)[1]})); return b; })), said ],
+    el('h2',{id:'ownh',text:'What is your car missing?'}), el('p',{text:'Select each item you do not have in your car yet.'}),
+    el('div',{class:'own',role:'group','aria-labelledby':'ownh'},CARKIT.map(([id,name])=>{ const b=el('button',{type:'button',class:'ownbtn','aria-pressed':String(own.has(id)),onclick:()=>{ own.has(id)?own.delete(id):own.add(id); b.setAttribute('aria-pressed',String(own.has(id))); tell(); }}, el('img',{src:pic(id),alt:''}), el('span',{text:name})); return b; })), said ],
     [ btn('Next',()=>go(sClose2)) ]);
 }
 function sClose2(){
@@ -853,7 +868,7 @@ function rateRow([id,q,low,high]){
   paint();
   return el('section',{class:'rating'}, el('h2',{id:'q-'+id,text:q}), row, el('div',{class:'ends','aria-hidden':'true'},el('span',{text:'1 '+low}),el('span',{text:'5 '+high})), said);
 }
-function sExit(){ show('dark',[ logo(), h1('You are all done'), el('p',{text:'If you have a moment, tap a number for each question. Ratings are optional and anonymous.'}), ...RATE.map(rateRow), el('p',{class:'bye',text:'You can close this page now.'}) ]); }
+function sExit(){ show('dark',[ logo(), h1('You are all done'), el('p',{text:'If you have a moment, select a number for each question. Ratings are optional and anonymous.'}), ...RATE.map(rateRow), el('p',{class:'bye',text:'You can close this page now.'}) ]); }
 go(sStart);
 </script>
 </body>
