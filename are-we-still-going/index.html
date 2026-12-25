@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://amberlaidman.com/are-we-still-going/stills/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The title Are We Still Going? beside a drawing of a car parked in front of a snowy house.">
+<meta property="og:image:alt" content="The title Are We Still Going? beside a photo from above of a car driving through a snowy forest.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -122,13 +122,14 @@
   .error{margin:.6rem 0 0;font-weight:700;color:var(--orange)}.error:empty{display:none}
   .title .topbar{display:none}
   .dark .beforepic{height:clamp(5.5rem,17vh,9rem);object-fit:cover;object-position:50% 72%}
-  .title .view{padding-top:1.3rem;background:linear-gradient(#0c1c33 0,rgba(12,28,51,.67) 26%,rgba(12,28,51,0) 42%),url(stills/cover.jpg) 50% 100%/cover no-repeat #0c1c33}
+  .title .view{padding-top:1.3rem;background:linear-gradient(#0c1c33 0,rgba(12,28,51,.9) 33%,rgba(12,28,51,0) 56%),url(stills/photo-title-close.jpg) 50% 100%/cover no-repeat #0c1c33}
   #extras .why p a{color:#fff;font-weight:700}
   #extras .who{display:flex;align-items:center;gap:1rem;font-size:1.15rem;margin:.2rem 0 .8rem}.who img{flex:none;width:84px;height:84px}
   #extras .facts{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem .55rem}#extras .facts li{display:flex;align-items:center;gap:.45rem;margin:0;padding:.3rem .7rem .3rem .5rem;border-radius:.6rem;background:var(--navy);font-size:.9rem;font-weight:600;line-height:1.25}
   .facts svg{flex:none;width:1.5rem;height:1.5rem;fill:none;stroke:var(--orange);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .pair .dock{grid-template-columns:1fr 1fr}
   .title h1{font-size:clamp(2.4rem,6.5vh,3.3rem);line-height:1;margin:.7rem 0 0;text-shadow:0 2px 12px #0c1c33}
+  .title .titlesub{font-size:1.15rem;font-weight:600;line-height:1.35;color:#E7E7E5;margin:.5rem 0 0;text-shadow:0 1px 8px #0c1c33}
   .plist li.done{color:#4a4a4f}.done .circle{background:#0F2945;border-color:#0F2945;color:#fff;font:700 .875rem/1.1rem 'Manrope',sans-serif;text-align:center}
   .kitlist{columns:2 8rem;column-gap:1.5rem;margin:.4rem 0 0;padding-left:1.1rem}.kitlist li{break-inside:avoid;margin:.3rem 0}
 
@@ -357,7 +358,7 @@
   @media (max-height:480px){
     .device{height:auto;min-height:100vh;overflow:visible}
     .view,.scene .view{overflow:visible}.scenepic{flex:none;height:60vh}.scenetext{max-height:none}
-    .title .view{background:linear-gradient(#0c1c33 0,rgba(12,28,51,.9) 9rem,rgba(12,28,51,0) 13rem),url(stills/cover.jpg) 50% 100%/cover no-repeat #0c1c33}
+    .title .view{background:linear-gradient(#0c1c33 0,rgba(12,28,51,.92) 9rem,rgba(12,28,51,0) 14rem),url(stills/photo-title.jpg) 55% 45%/cover no-repeat #0c1c33}
   }
   @media (min-width:700px) and (min-height:481px){
     body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#2a2a2a}
@@ -648,7 +649,7 @@ function show(theme, nodes, actions){
 const TITLE="Are We Still Going?";
 function sStart(){
   kit=new Set(); been.clear(); car='gas'; way='coast';
-  show('dark title',[ el('img',{class:'logo snowlogo',src:'brand/logo-snow-black.png',alt:'Waymark Roadside'}), h1(TITLE) ],[ btn('Start',()=>go(place.get()?sResume:sSetup)) ]);
+  show('dark title',[ el('img',{class:'logo snowlogo',src:'brand/logo-snow-black.png',alt:'Waymark Roadside'}), h1(TITLE), el('p',{class:'titlesub',text:'A winter driving story'}) ],[ btn('Start',()=>go(place.get()?sResume:sSetup)) ]);
 }
 /* The parked check, asked before the story starts or continues. */
 function parked(){
