@@ -667,7 +667,7 @@ function sResume(){
 /* The setup and the parked check, kept off the title page. */
 function sSetup(){
   const [ask,err,check]=parked();
-  show('dark',[ logo(), h1('Before you start'), el('img',{class:'beforepic',src:'stills/before.jpg',width:1080,height:620,alt:'A suburban street on a rainy night. The houses have holiday lights, and a black car is parked in front.'}), el('p',{text:T.scene}), el('p',{text:T.practice}), el('p',{class:'inspired',text:T.inspired}), el('p',{class:'safety',text:T.opening}), ask, err ],
+  show('dark',[ logo(), h1('Before you start'), el('img',{class:'beforepic',src:'stills/photo-before.jpg',width:1440,height:587,alt:'A house at night, with holiday lights along the roof and the front path.'}), el('p',{text:T.scene}), el('p',{text:T.practice}), el('p',{class:'inspired',text:T.inspired}), el('p',{class:'safety',text:T.opening}), ask, err ],
     [ btn('Start the story',()=>check(()=>go(sCar))) ]);
 }
 /* Choose the car. Both cars are drawn here, so they stay sharp at any size and can drive off. */
@@ -864,7 +864,7 @@ function sSite(){
       el('p',{class:'siteline',text:'Keep these items in your car in case you get stuck in the snow.'}),
       el('section',{class:'tips','aria-labelledby':'tipsh'}, el('h2',{id:'tipsh',text:'Winter driving tips'}),
         TIPS.map(([p,t,d])=>el('details',{name:'tips'},el('summary',{},el('img',{src:'stills/photo-tip-'+p+'.jpg',alt:'',width:56,height:56}),el('span',{text:t})),el('p',{text:d})))),
-      el('section',{class:'ad','aria-labelledby':'adh'}, el('img',{src:'stills/ad.jpg',alt:'A garage shelf of winter items beside an open car trunk.'}),
+      el('section',{class:'ad','aria-labelledby':'adh'}, el('img',{src:'stills/photo-trunk.jpg',alt:'An empty car trunk, open and ready to pack.'}),
         el('div',{}, el('h2',{id:'adh',text:'Can you pack the trunk?'}), el('p',{text:'You have room for '+ROOM+' items. What belongs in your car?'}), btn('Start packing',()=>go(sPacking)))),
       ...siteMore())
   ]);
@@ -1072,7 +1072,7 @@ const slideParts=a=>cut(a?T.slideNarrAlt:T.slideNarr,SLIDE), strandParts=a=>cut(
 const PIC={
   drive:['photo-drive','54% 60%',T.driveAlt], slide:['slide','50% 42%',T.slideAlt],
   gap2:['follow-2','50% 78%','A dark, snowy road. Your car is close behind another car.'], gap3:['follow-3','50% 78%','There is a little more space between your car and the car ahead.'], gap5:['follow-5','50% 78%','There is a lot of space between your car and the car ahead.'], brakes:['follow-brake','50% 78%','The brake lights of the car ahead are on.'],
-  foot:['pedals','50% 60%',''], wheel:['wheel','50% 88%',''], straight:['straight','50% 45%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
+  foot:['photo-pedals','50% 50%',''], wheel:['photo-wheel','45% 100%',''], straight:['straight','50% 45%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
   stuck:['photo-stuck','70% 45%','A dark car at night. Its front wheel is buried in deep snow.']
 };
 /* The story in order: heading, picture and words for each screen. */
