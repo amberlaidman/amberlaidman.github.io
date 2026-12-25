@@ -130,6 +130,32 @@
   .kitlist{columns:2 8rem;column-gap:1.5rem;margin:.4rem 0 0;padding-left:1.1rem}.kitlist li{break-inside:avoid;margin:.3rem 0}
 
   .lock .plist{color:#111}
+  /* Choose your car */
+  .cars .view>p{margin-bottom:.7rem}
+  .bay{position:relative;margin:0 0 .8rem;border:2px solid #CFE8F5;border-radius:1rem;overflow:hidden;background:#071525}
+  .stage svg{display:block;width:100%;height:auto}
+  .plate{position:absolute;left:0;top:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:.5rem .8rem;pointer-events:none}
+  .pname{font:700 1.9rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000}
+  .pkind{font-weight:700;font-size:.95rem;line-height:1.2;padding:.3rem .7rem;background:#fff;color:#111;border-radius:.4rem}
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0 0 .8rem}
+  .carpick{display:flex;flex-direction:column;align-items:center;min-height:48px;padding:.4rem .5rem .55rem;border:3px solid #8a8a8a;border-radius:.8rem;background:#0F2945;color:#fff;font-size:1rem;line-height:1.3;cursor:pointer}
+  .carpick .mini{width:100%;max-width:8.5rem}.carpick svg{display:block;width:100%;height:auto}
+  .carpick[aria-pressed="true"]{background:var(--orange);border-color:#fff;color:#111}.carpick[aria-pressed="true"] b::before{content:"\2713  "}
+  .carfacts{margin:0;border-top:1px solid var(--line)}.carfacts div{display:grid;grid-template-columns:7.2rem 1fr;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--line)}.carfacts dt{color:#CFE8F5}.carfacts dd{margin:0;font-weight:700}
+  .chargenote{margin:0 0 .6rem;padding:.5rem .7rem;border-left:.3rem solid #22658f;background:#e4f1f8;color:#111;font-size:.95rem}
+  @media (prefers-reduced-motion:no-preference){
+    .stage .ride{animation:arrive .7s cubic-bezier(.15,.8,.3,1) both}.stage .spin{animation:roll .7s cubic-bezier(.15,.8,.3,1) both}
+    .stage .beam{animation:lampon .35s .65s ease both}.stage .ring{animation:pulse 1s .3s ease-in-out 2 both}.stage .puff{animation:puff 1.2s .6s ease-out 2 both}
+    .stage.off .ride{animation:leave .85s cubic-bezier(.6,0,.9,.5) forwards}.stage.off .spin{animation:roll2 .85s cubic-bezier(.6,0,.9,.5) forwards}.stage.off .beam{animation:leave .85s cubic-bezier(.6,0,.9,.5) forwards}
+    @keyframes arrive{from{transform:translateX(-390px)}to{transform:none}}
+    @keyframes leave{from{transform:none}to{transform:translateX(420px)}}
+    @keyframes roll{from{transform:rotate(-720deg)}to{transform:none}}
+    @keyframes roll2{from{transform:none}to{transform:rotate(900deg)}}
+    @keyframes lampon{from{opacity:0}to{opacity:1}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    @keyframes puff{from{opacity:.8;transform:none}to{opacity:0;transform:translate(-14px,-12px)}}
+  }
+
   /* Map directions */
   .map .view{padding:0;display:flex;flex-direction:column}
   .mapbox{position:relative;flex:1 0 9.5rem;overflow:hidden}.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
@@ -309,6 +335,8 @@
   .spot{position:absolute;min-width:48px;min-height:48px;padding:0;border:3px dashed #fff;border-radius:.9rem;background:rgba(15,41,69,.18);cursor:pointer;box-shadow:0 0 0 2px rgba(15,41,69,.75)}
   .spot span{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#111;border-radius:.5rem;padding:.12rem .5rem;font-weight:700;font-size:.9rem;line-height:1.35;box-shadow:0 0 0 2px rgba(15,41,69,.75)}
   .spot.ok{border-style:solid;border-color:var(--orange)}.spot.ok span,.spot[aria-pressed="true"] span{background:var(--orange)}.spot[aria-pressed="true"]{border-style:solid;border-color:var(--orange)}
+  .spot.egg{border-color:transparent;background:none;box-shadow:none}.spot.egg:focus-visible{border-color:#fff}
+  @media (prefers-reduced-motion:no-preference){.keycard rect:nth-child(3){animation:pulse 1.4s 1s ease-in-out 3 both}}
   .askh{font-size:1.25rem;margin:0 0 .7rem}.askh:focus{outline:none}.car .count{margin:.6rem 0 0;text-align:left}
   @media (prefers-reduced-motion:reduce){.cabin g,.scenepic .shot,.fx,.load{transition:none}}
   /* Screens with choices on a phone: small picture on top, choices right under it, and the whole screen scrolls. */
@@ -357,7 +385,7 @@
 </main>
 <div id="park" hidden>
   <div id="extras">
-    <footer><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, products, phone number, weather and traffic are made up.</p>
+    <footer><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p>
       <details class="why"><summary>Sources for the safety advice</summary><ul class="sources">
         <li><a href="https://www.nhtsa.gov/winter-driving-tips" target="_blank" rel="noopener">National Highway Traffic Safety Administration (NHTSA), Winter Driving Tips<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -371,6 +399,9 @@
         <li><a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Charcoal" target="_blank" rel="noopener">Consumer Product Safety Commission, charcoal<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.redcross.org/about-us/news-and-events/news/2021/winter-is-here-how-to-stay-safe-on-the-road-or-at-home.html" target="_blank" rel="noopener">American Red Cross, winter storm safety steps<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.consumerreports.org/cars/winter-driving/winter-car-emergency-kit-review-winter-driving-safety-a9935578560/" target="_blank" rel="noopener">Consumer Reports, winter car emergency kit<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.tesla.com/ownersmanual/model3/en_us/" target="_blank" rel="noopener">Tesla, Model 3 owner's manual, 2024 and newer<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow" target="_blank" rel="noopener">AAA, getting unstuck from snow<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.fueleconomy.gov/feg/evtech.shtml" target="_blank" rel="noopener">fueleconomy.gov, electric cars<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include" target="_blank" rel="noopener">American Red Cross, car emergency kit<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.nhtsa.gov/risky-driving/drowsy-driving" target="_blank" rel="noopener">NHTSA, Drowsy Driving<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.weather.gov/media/notification/ref/All_Advisory_Examples.pdf" target="_blank" rel="noopener">National Weather Service, sample advisories<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -389,6 +420,7 @@
 const T = {
   todo: ["Buy cookies at the store","Pack the car","Supplies for the snow","Buy gift wrap and cards"],
   jordanPack: "Thanks for doing that! Why do we need a snow shovel?",
+  jordanCharge: "Thanks for doing that! I raised the charge limit for our long drive, and the car is charging now. ", /* Tesla Model 3 manual, High Voltage Battery Information: save a 100% charge for long drives */
   jordanAsk: "Thanks for doing that! Do we need a snow shovel too?",
   schedule: ["Holiday party, 5:30 PM","Tonight: leave, 11:30 PM","Tonight: drive to Cape Cod, about 9 hours"],
   rainHome: "Rain tonight",
@@ -417,6 +449,11 @@ const T = {
   advisory: "There is no advisory at home, but there is one where you are going. The National Weather Service says an advisory like this means periods of snow will cause travel difficulties. Be prepared for slippery roads and limited visibility.",
   traffic: "Snow covers the main roads in Connecticut and Rhode Island, with icy spots. Traffic is slow on I-95 in Connecticut, so allow extra time.",
   leave: "You and Jordan get in the car. Jordan drives first so you can sleep. Before you leave, you look up the directions.",
+  /* Tank: NHTSA winter driving tips. Battery: Tesla Model 3 owner's manual, Cold Weather Best Practices. */
+  tank: "The tank is full. NHTSA says to keep it close to full whenever possible.",
+  battery: "Jordan's Tesla is charged. The owner's manual says cold weather can increase how much energy the car uses, so you will stop to charge on the way.",
+  charge: "Charging stops add time. Tesla's Trip Planner picks them for you.",
+  stopEv: "You stop at a charging station in Connecticut. While the car charges, you trade places with Jordan, who has been driving while you slept. You open the weather app again.",
   mapAlt: "A map with two routes from Baltimore to Cape Cod. One follows the coast past New York and Providence. The other goes inland through Hartford.",
   compare: "Compare both routes, then choose one.",
   inland: "This route is longer and the snow is heavier. Choose the other one tonight.",
@@ -434,6 +471,8 @@ const T = {
   /* Both moves: Consumer Reports, 'Steer into a slide' (register row C11, page read Dec 25, 2026) */
   skidPress: "The wheels spin instead of rolling, so they have even less grip, and the back keeps sliding to the left. Try again.",
   skidEase: "You ease off the accelerator, as Consumer Reports advises. The engine stops spinning the wheels, which gives them a chance to grip. The back is still sliding to the left.",
+  /* Tesla Model 3 owner's manual, Braking and Stopping */
+  skidEaseEv: "You ease off the accelerator, as Consumer Reports advises, and the wheels get a chance to grip. In a Tesla, lifting your foot also slows the car. Tesla says that can make the tires lose traction on snow or ice, so lift it smoothly. The back is still sliding to the left.",
   skidRight: "The back keeps sliding to the left. That slide has already turned the front of the car to the right. Steering right turns it even farther from where the car is going, so the wheels keep sliding. Try again.",
   skidLeft: "When the back slides left, the front of the car turns right. Steering left points the front wheels the way the car is moving, so they can roll instead of slide and have more grip. Consumer Reports gives the same steering advice for a slide in a turn.",
   /* Space: National Safety Council winter driving page, '3 seconds, plus 1 second for every adverse condition'. Braking: Consumer Reports. Both read Dec 25, 2026. */
@@ -452,9 +491,10 @@ const T = {
   q4: "Select a part of the car in the picture and choose what to do.",
   cabinAlt: "The view from the driver's seat of a parked car. Snow covers the road ahead. The hazard lights are on.",
   backAlt: "The back of your car, stuck in deep snow, with its hazard lights on.",
-  closeNarr: "Before a trip, check your local weather and traffic reports and pack a winter kit. If your roads are not in good shape, consider postponing non-essential travel until they are cleared. If you ever end up stranded, stay with your car, put bright markers on the antenna or windows, and keep the dome light on. Clear the snow from the exhaust pipe and run the engine only now and then. Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you. Waymark Roadside is here if you need a hand.",
   close1: ["Check your local weather and traffic reports.","Pack a winter kit.","Postpone non-essential travel if your roads are not in good shape."],
-  close2: ["Stay with your car.","Put bright markers on the antenna or windows and keep the dome light on.","Clear the snow from the exhaust pipe.","Run the engine only now and then.","Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you."]
+  close2: ["Stay with your car.","Put bright markers on the windows and keep the dome light on.","Clear the snow from the exhaust pipe.","Run the engine only now and then.","Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you."],
+  close2Card: ["Stay with your car.","Put bright markers on the windows and keep the dome light on.","Gas car: Clear the snow from the exhaust pipe, and run the engine only now and then.","Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.","Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you."],
+  close2Ev: ["Stay with your car.","Put bright markers on the windows and keep the dome light on.","Clear the snow from around the tires.","Use the seat heaters and keep the cabin heat low.","Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you."]
 };
 
 const KIT = [
@@ -463,11 +503,14 @@ const KIT = [
   {id:"sand",label:"Sand or kitty litter",why:"Sand can give your tires traction when you are stuck on a slippery road, the American Red Cross says. NHTSA says kitty litter works for this too.",need:"sand or kitty litter"},
   {id:"flash",label:"Flashlight",why:"If you are stuck beside the road at night, a flashlight helps you see and helps you signal for help, the American Red Cross says.",need:"flashlight"},
   {id:"flares",label:"Flares or bright markers",why:"If your car is stopped beside the road, other drivers need to see it. The American Red Cross says road flares can alert them and lower the risk of a crash.",need:"flares or bright markers"},
-  {id:"cables",label:"Jumper cables",why:"NHTSA says battery power drops when the temperature drops. Jumper cables can get you going again if another driver can give you a jump start.",need:"jumper cables"},
+  {id:"cables",label:"Jumper cables",why:"NHTSA says battery power drops when the temperature drops. Jumper cables can get you going again if another driver can give you a jump start.",need:"jumper cables",
+   /* Tesla Model 3 owner's manual, jump starting */
+   ev:"NHTSA says battery power drops when the temperature drops. An electric car still has a small battery that can need a jump start. Tesla says never to use the car to jump start another one."},
   {id:"blanket",label:"Blanket",why:"If you are stuck in the car for a long time in the cold, a blanket helps you keep your body heat, the American Red Cross says.",need:"blanket"},
   {id:"warm",label:"Warm clothing such as gloves and a hat",why:"If you are stuck in the car for a long time in the cold, extra clothing helps you keep your body heat, the American Red Cross says.",need:"warm clothing"},
   {id:"food",label:"Water and non-perishable food",why:"If you are stranded for a long time, you might need water and food. The American Red Cross says to pack snacks that do not spoil, such as granola bars.",need:"water and non-perishable food"},
-  {id:"charger",label:"Phone charger",why:"You need a charged phone to call for help, the American Red Cross says. NHTSA lists a car charger for your kit.",need:"phone charger"}
+  {id:"charger",label:"Phone charger",why:"You need a charged phone to call for help, the American Red Cross says. NHTSA lists a car charger for your kit.",need:"phone charger",
+   ev:"You need a charged phone to call for help, the American Red Cross says. NHTSA lists a car charger for your kit. Jordan's phone is also the car key."}
 ];
 const CHARCOAL = {id:"charcoal",label:"Bag of charcoal for heat"};
 const CHARCOAL_FB = "Burning charcoal to stay warm gives off carbon monoxide, a gas you cannot see or smell. It can build up inside a car and kill you. Pack a blanket and warm clothing instead.";
@@ -480,11 +523,22 @@ const PARTS=[
     yes:'NHTSA says to run it just long enough to stay warm.',no:'Fumes from the engine can build up inside the car. NHTSA says to run it only now and then, just long enough to stay warm. Try again.'},
   {id:'call',place:'inside',name:'Phone',box:[71,59,20,40],q:'Who do you contact first?',right:'Call 911 or a roadside service',wrong:'Text Riley that you are stuck',
     yes:'Michigan State Police say to tell them you are stranded and ask how long they will take to reach you.',no:'Riley is more than three hours away. Michigan State Police say to call 911 or a roadside service first. Try again.'},
-  {id:'markers',place:'outside',name:'Antenna',box:[47,3,26,27],q:'How do you help people find you?',right:'Tie on a bright marker and keep the dome light on',wrong:'Leave it bare and keep the dome light off',
-    yes:'NHTSA says to put bright markers on the antenna or windows and keep the dome light on.',no:'A dark car in the snow is hard to find. NHTSA says to use bright markers and keep the dome light on. Try again.'},
+  {id:'markers',place:'outside',name:'Window',box:[33,28,31,20],q:'How do you help people find you?',right:'Hang a bright marker from the window and keep the dome light on',wrong:'Leave it bare and keep the dome light off',
+    yes:'NHTSA says to put bright markers on the windows and keep the dome light on.',no:'A dark car in the snow is hard to find. NHTSA says to use bright markers and keep the dome light on. Try again.'},
   {id:'exhaust',place:'outside',name:'Exhaust pipe',box:[50,58,30,27],q:'Snow covers the exhaust pipe. What do you do?',right:'Clear the snow away',wrong:'Wait until the snow stops',
     yes:'NHTSA says to clear the snow from it to help prevent carbon monoxide poisoning.',no:'With the pipe blocked, running the engine can put carbon monoxide in the car. NHTSA says to clear any snow from it. Try again.'}
 ];
+
+/* The electric car trades the engine and the exhaust pipe for the heat and the tires. */
+/* A hidden extra: the key card on the dashboard. Tesla Model 3 owner's manual (2024 and newer), Keys. */
+const KEYART='<g class="keycard" transform="translate(958 446) rotate(-9)"><rect x="-52" y="-32" width="104" height="66" rx="9" fill="#050608" opacity=".55"/><rect x="-54" y="-37" width="104" height="66" rx="9" fill="#f3f6f8"/><rect x="-54" y="-37" width="104" height="66" rx="9" fill="none" stroke="#7CC4EA" stroke-width="4"/><circle cx="-26" cy="-4" r="13" fill="none" stroke="#171717" stroke-width="6"/><path d="M-13 -4H30M14 -4V9M27 -4V9" stroke="#171717" stroke-width="6" stroke-linecap="round" fill="none"/></g>';
+const EVPARTS={
+  sporadic:{name:'Heat',q:'How do you stay warm?',right:'Use the seat heaters and keep the cabin heat low',wrong:'Turn the cabin heat all the way up',
+    yes:'Tesla says seat heaters use less energy than the cabin heater. That leaves more in the battery while you wait.',no:'The heat runs on the same battery that moves the car. Tesla says seat heaters use less energy than the cabin heater. Try again.'},
+  exhaust:{name:'Tires',box:[53,61,30,24],q:'Snow is packed around the tires. What do you do?',right:'Clear the snow away',wrong:'Press hard on the accelerator',
+    yes:'AAA says to remove ice and snow from around your tires. An electric car has no exhaust pipe, so there is none to clear.',no:'AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'}
+};
+const partsNow=()=>PARTS.map(x=>car==='ev'&&EVPARTS[x.id]?{...x,...EVPARTS[x.id]}:x);
 
 const FB = {
   wait: "You decided to wait and check the reports again, which is what NHTSA recommends doing before you head out.",
@@ -505,8 +559,12 @@ const USE = {
   markers:['flares','You put out the bright markers you packed.','You did not pack bright markers, so you have only the dome light.'],
   exhaust:['shovel','You use the snow shovel you packed.','You did not pack a snow shovel, so you clear the snow with your hands.'],
   sporadic:['blanket','You share the blanket you packed while the engine is off.','You did not pack a blanket, so it gets cold fast while the engine is off.'],
+  heat:['blanket','You share the blanket you packed, so you need less heat from the battery.','You did not pack a blanket, so you need more heat from the battery.'],
   call:['charger','You packed the phone charger, so your phone stays charged while you wait.','You did not pack the phone charger, so you watch your battery while you wait.']
 };
+/* Two cars, one story. Your car runs on gas. Jordan's is electric, and its facts come from the Tesla Model 3 owner's manual, 2024 and newer. The car in the drawings is made up. */
+let car='gas';
+const by=(gas,electric)=>car==='ev'?electric:gas;
 let kit = new Set(); /* what the learner packed; shown again when they are stranded */
 const TURN = ['Stop at a hotel and finish the drive when the roads are cleared.','Keep going.'];
 
@@ -554,7 +612,7 @@ function lights(){
 /* Screens are functions. The trail lets Back return to the one before. */
 const trail=[];
 /* A phone can open the PDF over this page. If it reloads on the way back, return to the card, not the title. */
-const HOLD='card-place', hold={ set(){ try{ sessionStorage.setItem(HOLD,JSON.stringify([...own])); }catch(e){} }, drop(){ try{ sessionStorage.removeItem(HOLD); }catch(e){} }, get(){ try{ return JSON.parse(sessionStorage.getItem(HOLD)); }catch(e){ return null; } } };
+const HOLD='card-place', hold={ set(){ try{ sessionStorage.setItem(HOLD,JSON.stringify({own:[...own],car})); }catch(e){} }, drop(){ try{ sessionStorage.removeItem(HOLD); }catch(e){} }, get(){ try{ return JSON.parse(sessionStorage.getItem(HOLD)); }catch(e){ return null; } } };
 function go(fn){ hold.drop(); trail.push(fn); draw(); }
 function draw(){ here=null; $('park').append($('extras')); trail[trail.length-1](); backBtn.hidden = trail.length<2; }
 backBtn.addEventListener('click',()=>{ hold.drop(); if(trail.length>1){ trail.pop(); draw(); } });
@@ -568,7 +626,7 @@ function show(theme, nodes, actions){
 /* ---------- Screens ---------- */
 const TITLE="Are We Still Going?";
 function sStart(){
-  kit=new Set(); been.clear();
+  kit=new Set(); been.clear(); car='gas';
   show('dark title',[ el('img',{class:'logo snowlogo',src:'brand/logo-snow-black.png',alt:'Waymark Roadside'}), h1(TITLE) ],[ btn('Start',()=>go(sSetup)) ]);
 }
 /* The setup and the parked check, kept off the title page. */
@@ -576,13 +634,46 @@ function sSetup(){
   const box=el('input',{type:'checkbox',id:'parked','aria-describedby':'parked-error',onchange:()=>{ if(box.checked){ err.textContent=''; box.removeAttribute('aria-invalid'); } }});
   const err=el('p',{id:'parked-error',class:'error',role:'alert'});
   show('dark',[ logo(), h1('Before you start'), el('img',{class:'beforepic',src:'stills/before.jpg',width:1080,height:620,alt:'A suburban street on a rainy night. The houses have holiday lights, and a black car is parked in front.'}), el('p',{text:T.scene}), el('p',{class:'inspired',text:T.inspired}), el('p',{class:'safety',text:T.opening}), el('label',{class:'confirm',for:'parked'},box,el('span',{text:T.confirm})), err ],
-    [ btn('Start the story',()=>{ if(box.checked) return go(sTodo); err.textContent=T.confirmError; box.setAttribute('aria-invalid','true'); box.focus(); err.scrollIntoView({block:'nearest'}); }) ]);
+    [ btn('Start the story',()=>{ if(box.checked) return go(sCar); err.textContent=T.confirmError; box.setAttribute('aria-invalid','true'); box.focus(); err.scrollIntoView({block:'nearest'}); }) ]);
+}
+/* Choose the car. Both cars are drawn here, so they stay sharp at any size and can drive off. */
+const wheelArt=(x,ev)=>'<g transform="translate('+x+' 168)"><circle r="28" fill="#0a0b0c"/><circle r="26" fill="none" stroke="#2b2f34" stroke-width="2"/><g class="spin">'+(ev
+  ?'<circle r="19" fill="#aab6c0"/><circle r="19" fill="none" stroke="#eef4f8" stroke-width="1.500"/>'+[0,72,144,216,288].map(a=>'<path transform="rotate('+a+')" d="M-3 -5 L-7 -17.500 A19 19 0 0 1 5 -18.300 L4 -5Z" fill="#1c2733"/>').join('')+'<circle r="4" fill="#eef4f8"/>'
+  :'<circle r="19" fill="#17191c"/><circle r="19" fill="none" stroke="#d9dde0" stroke-width="2"/>'+[0,36,72,108,144,180,216,252,288,324].map(a=>'<path transform="rotate('+a+')" d="M-1.700 -4 L-1.500 -18.500 H1.500 L1.700 -4Z" fill="#d9dde0"/>').join('')+'<circle r="4.500" fill="#E13F24"/>')+'</g></g>';
+const CARART={
+  gas:'<g class="puff" fill="#cfd6dd"><circle cx="22" cy="164" r="6"/><circle cx="12" cy="158" r="8"/></g><path d="M38 156 L39 128 Q41 116 56 114 L100 109 Q126 82 156 76 Q188 70 220 76 Q244 82 272 109 L326 117 Q350 121 354 142 L356 158 Q355 168 344 168 H324 A33 33 0 0 0 258 168 H131 A33 33 0 0 0 65 168 H48 Q38 167 38 156Z" fill="url(#gasbody)"/><path d="M39 128 Q41 116 56 114 L100 109 H272 L326 117 Q342 120 349 129 Q300 121 196 121 T39 128Z" fill="#fff" opacity=".2"/><path d="M112 109 Q134 87 158 83 L182 81 V109Z M190 81 L216 83 Q236 88 258 109 H190Z" fill="#16283c"/><path d="M128 109 L152 85 L164 83 L140 109Z M204 109 L212 83 L222 85 L220 109Z" fill="#fff" opacity=".16"/><path d="M100 109 Q126 82 156 76 Q188 70 220 76 Q244 82 272 109" fill="none" stroke="#e9edf0" stroke-width="2.200"/><path d="M186 82V163M112 111Q116 140 128 158M262 111Q262 138 254 152" stroke="#5a6067" stroke-width="1.400" fill="none"/><path d="M42 146 H62 M134 146 H255 M327 146 H354" stroke="#E13F24" stroke-width="5"/><path d="M132 163H257" stroke="#cfd4d8" stroke-width="3"/><path d="M160 122h14M232 122h14" stroke="#e9edf0" stroke-width="3" stroke-linecap="round"/><path d="M39 126 L58 124 V136 L38 138Z" fill="#ff5a3c"/><path d="M350 130 L330 126 Q328 135 334 139 L354 141Z" fill="#ffe3b0"/><path d="M350 146h6v12h-7Z" fill="#3a3f45"/><rect x="26" y="161" width="18" height="6" rx="3" fill="#aeb5bb"/>',
+  /* An invented sedan, not a real model: two-tone, squared trunk, block lamps, white sill stripe. */
+  ev:'<path d="M32 152 Q31 122 36 110 Q38 105 46 104 L92 102 L128 75 Q134 70 146 70 L206 70 Q218 70 228 77 L266 104 Q320 107 346 117 Q356 121 357 132 L358 152 Q357 168 344 168 H324 A33 33 0 0 0 258 168 H131 A33 33 0 0 0 65 168 H46 Q33 166 32 152Z" fill="url(#evbody)"/><path d="M34 122 Q35 106 46 104 L266 104 Q320 107 346 117 L350 122 Q300 113 200 113 Q90 112 34 122Z" fill="#fff" opacity=".22"/><path d="M92 102 L128 75 Q134 70 146 70 L206 70 Q218 70 228 77 L266 104Z" fill="#1b2a35"/><path d="M104 101 L133 79 Q137 76 145 76 H178 V102Z M185 76 H205 Q215 76 223 82 L253 102.500 H185Z" fill="#7fa9c0"/><path d="M130 101 L150 76 H164 L144 101Z M200 102 L212 77 L222 82 L213 102Z" fill="#fff" opacity=".35"/><path d="M182 103V160M112 103Q116 132 129 150M262 104Q260 134 250 150" stroke="#1a567d" stroke-width="1.400" fill="none"/><path d="M36 134 L350 130" stroke="#1a567d" stroke-width="1.600" opacity=".7"/><path d="M134 112h20M194 112h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M134 154H254" stroke="#fff" stroke-width="4"/><path d="M132 164H257" stroke="#0d2434" stroke-width="7"/><path d="M34 113 H72 L68 120 H33.500Z" fill="#ff5a3c"/><path d="M62 113 H72 L68 120 H62Z" fill="#E89651"/><path d="M316 115 H342 Q352 118 355 124 H320Z" fill="#0d2434"/><path d="M322 117.500 H334 V121.500 H324Z M337 117.500 H342 Q347 119 350 121.500 H337Z" fill="#fbfeff"/><path d="M334 150 H358 L357 160 H333Z" fill="#0d2434"/><g class="port"><circle cx="294" cy="121" r="7" fill="#0c1a29" stroke="#CFE8F5" stroke-width="1.800"/><path d="M295.500 116.500 L291.500 122 H294 L293 125.500 L297 120 H294.500Z" fill="#CFE8F5"/></g>'
+};
+const carSvg=id=>'<g class="ride"><circle cx="98" cy="168" r="33.500" fill="#06090d"/><circle cx="291" cy="168" r="33.500" fill="#06090d"/><g transform="translate(0 16.800) scale(1 .9)">'+CARART[id]+'</g>'+wheelArt(98,id==='ev')+wheelArt(291,id==='ev')+'</g>';
+const STAGE=id=>{ const c=id==='ev'?'#7CC4EA':'#E13F24', lamp=id==='ev'?'#dff3ff':'#ffdc9c';
+  return '<svg viewBox="0 0 390 232" aria-hidden="true"><defs><linearGradient id="gasbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f55"/><stop offset=".45" stop-color="#1d1f22"/><stop offset="1" stop-color="#0d0e10"/></linearGradient><linearGradient id="evbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ea"/><stop offset=".5" stop-color="#3A8DC0"/><stop offset="1" stop-color="#1d5f8c"/></linearGradient><linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#15385c"/></linearGradient><linearGradient id="spot1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+lamp+'" stop-opacity=".85"/><stop offset="1" stop-color="'+lamp+'" stop-opacity="0"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity=".12"/></radialGradient></defs>'
+  +'<rect width="390" height="232" fill="url(#bay)"/><path d="M0 150H390M0 168H390M0 192H390M0 222H390M195 150V232M150 150L70 232M240 150L320 232M105 150L-50 232M285 150L440 232M60 150L-170 232M330 150L560 232" stroke="'+c+'" stroke-width="1" opacity=".35"/><path d="M84 0H140L250 190H20Z M250 0H306L370 190H140Z" fill="url(#spot1)"/>'
+  +'<ellipse cx="195" cy="203" rx="186" ry="23" fill="#050c15"/><ellipse cx="195" cy="197" rx="186" ry="23" fill="#0c1826"/><ellipse cx="195" cy="197" rx="184" ry="22" fill="url(#disc)"/><ellipse class="ring" cx="195" cy="197" rx="184" ry="22" fill="none" stroke="'+c+'" stroke-width="4"/><ellipse cx="195" cy="196" rx="158" ry="9" fill="#000" opacity=".6"/>'
+  +'<g class="flakes" fill="#fff"><circle cx="14" cy="66" r="2.500"/><circle cx="72" cy="88" r="1.800"/><circle cx="170" cy="28" r="2.200"/><circle cx="222" cy="50" r="1.600"/><circle cx="330" cy="34" r="2.600"/><circle cx="366" cy="82" r="1.900"/><circle cx="292" cy="62" r="1.500"/><circle cx="18" cy="118" r="2"/></g>'
+  +'<path class="beam" d="M350 128 L420 112 V176 L352 142Z" fill="url(#lamp)"/>'+carSvg(id)+'</svg>'; };
+/* Facts on the cards: NHTSA winter driving tips. */
+const CARS={
+  gas:{name:'Your car',kind:'Gas',take:'Take your car',alt:'A black car with an orange stripe on a glowing round platform.',facts:[['Runs on','Gas'],['Before you go','Fill the gas tank'],['In cold weather','It can be harder to start']]},
+  ev:{name:'Jordan\'s car',kind:'Electric',take:'Take Jordan\'s car',alt:'A blue electric car on a glowing round platform.',facts:[['Runs on','Electricity'],['Before you go','Charge the battery'],['In cold weather','You may need to charge more often']]}
+};
+function sCar(){
+  at(1,.04);
+  const stage=el('div',{class:'stage',role:'img'}), plate=el('div',{class:'plate'}), facts=el('dl',{class:'carfacts'}), said=el('p',{class:'sronly',role:'status'});
+  const picks=Object.entries(CARS).map(([id,c])=>{ const b=el('button',{type:'button',class:'carpick '+id,onclick:()=>{ if(car===id) return; car=id; paint(); said.textContent=c.name+', '+c.kind.toLowerCase()+'. '+c.facts.map(f=>f.join(': ')).join('. ')+'.'; }}), i=el('span',{class:'mini','aria-hidden':'true'}); i.innerHTML='<svg viewBox="20 56 350 146">'+carSvg(id)+'</svg>'; b.append(i,el('b',{text:c.name}),el('span',{text:c.kind})); return b; });
+  const take=btn('',()=>{ if(calm.matches) return go(sTodo); take.disabled=true; stage.classList.add('off'); setTimeout(()=>{ if(stage.isConnected) go(sTodo); },900); });
+  const paint=()=>{ const c=CARS[car]; stage.className='stage '+car; stage.innerHTML=STAGE(car); stage.setAttribute('aria-label',c.alt);
+    plate.replaceChildren(el('span',{class:'pname',text:c.name}),el('span',{class:'pkind',text:c.kind}));
+    facts.replaceChildren(...c.facts.map(([k,v])=>el('div',{},el('dt',{text:k}),el('dd',{text:v}))));
+    Object.keys(CARS).forEach((id,i)=>picks[i].setAttribute('aria-pressed',String(id===car))); take.textContent=c.take; };
+  show('dark cars',[ h1('Choose your car'), el('p',{text:'Select each car to compare them. Your choice changes parts of the story.'}), el('div',{class:'bay'},stage,plate), el('div',{class:'picks',role:'group','aria-label':'Cars'},picks), facts, said ],[ take ]);
+  paint();
 }
 /* A phone home screen. Reminders and Calendar open in place. Weather carries the alert and moves the story on. */
 const calIcon=()=>{ const i=el('span',{class:'wicon c','aria-hidden':'true'}); i.innerHTML='<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M8 14h2M14 14h2M8 17h2" stroke="#fff" stroke-width="2"/></svg>'; return i; };
 function sTodo(){
   at(1,.12);
-  const done=[0,3]; /* already finished, so the list points at what is left */
+  const done=by([0,3,4],[0,3]); /* already finished, so the list points at what is left */
   const widget=(name,ic,big,small,list)=>{
     const st=el('span',{class:'state',text:'Open'}), sum=el('span',{class:'wsum'},el('b',{text:big}),el('span',{text:small}));
     list.hidden=true;
@@ -593,8 +684,8 @@ function sTodo(){
   show('home',[
     h1('Wednesday afternoon'), el('p',{class:'context',text:'December 23'}), el('p',{class:'context',text:T.listIntro}),
     el('div',{class:'widgets'},
-      widget('Reminders',el('span',{class:'wicon r','aria-hidden':'true',text:'\u2713'}),'2','things left to do',
-        el('ul',{class:'plist'},T.todo.map((x,i)=>done.includes(i)
+      widget('Reminders',el('span',{class:'wicon r','aria-hidden':'true',text:'\u2713'}),by('2','3'),'things left to do',
+        el('ul',{class:'plist'},[...T.todo,by('Fill the gas tank','Charge Jordan\'s car')].map((x,i)=>done.includes(i)
           ? el('li',{class:'done'},el('span',{class:'circle','aria-hidden':'true',text:'\u2713'}),el('span',{},x,el('span',{class:'sronly',text:', done'})))
           : el('li',{},el('span',{class:'circle','aria-hidden':'true'}),x)))),
       widget('Calendar',calIcon(),'3','plans coming up',
@@ -800,7 +891,7 @@ function sPacked(missed){
   at(2,.62);
   const n=KIT.length-missed.length; trunkDone=!missed.length; packedCount=n;
   sResults(missed.length?'Good start':'Great work','You packed '+(missed.length?n+' of the':'all')+' 10 kit items.',
-    missed.map(k=>({head:k.label,why:k.why,img:pic(k.id)})), n?sShow:sWhy, missed.length?()=>go(()=>sPacking(true)):null,
+    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})), n?sShow:sWhy, missed.length?()=>go(()=>sPacking(true)):null,
     'Some states suggest keeping your kit inside the car, in case the trunk jams or freezes shut.');
 }
 /* Send the packing list to Jordan, who writes back about the shovel. Nothing is really sent. */
@@ -812,7 +903,7 @@ function sShow(){
     box.replaceChildren(me); dock.replaceChildren(); focusOn(me);
     setTimeout(()=>{
       if(!me.isConnected) return;
-      dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sWhy)}, el('span',{class:'icon green','aria-hidden':'true'}), el('span',{class:'grow'}, el('span',{class:'from'},'Messages ',el('span',{text:'now'})), el('b',{text:'Jordan'}), el('span',{class:'body',text:kit.has('shovel')?T.jordanPack:T.jordanAsk}))));
+      dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sWhy)}, el('span',{class:'icon green','aria-hidden':'true'}), el('span',{class:'grow'}, el('span',{class:'from'},'Messages ',el('span',{text:'now'})), el('b',{text:'Jordan'}), el('span',{class:'body',text:by('',T.jordanCharge)+(kit.has('shovel')?T.jordanPack:T.jordanAsk).replace(by('','Thanks for doing that! '),'')}))));
       said.textContent='New message from Jordan.';
     },1500);
   });
@@ -820,15 +911,20 @@ function sShow(){
   show('light',[ h1('Show Jordan what you packed'), box, said ],[ send, btn('Skip',()=>go(sWhy),true) ]);
 }
 /* One item, one reason: the learner says what it is for before the drive. */
-const WHY=[
+const WHYGAS=[
   {t:'To clear the exhaust pipe before you run the engine.',ok:true,f:'Yes. NHTSA lists a snow shovel for snow removal. It also says to clear any snow from your exhaust pipe if you are stuck, to help prevent carbon monoxide poisoning.'},
   {t:'To dig a path so you can walk to the nearest house.',f:'Not this one. The National Safety Council says that in an area you do not know, \'do not leave your car.\' Try another reason.'},
   {t:'To pile snow around the car and block the wind.',f:'Not this one. Snow around the car can cover the exhaust pipe, and NHTSA says to keep that clear. Try another reason.'}
 ];
+const WHYEV=[
+  {t:'To clear the snow from around the tires.',ok:true,f:'Yes. AAA says to use a shovel to remove ice and snow from around your tires.'},
+  WHYGAS[1],
+  {t:'To clear the exhaust pipe before you turn on the heat.',f:'Not in this car. An electric car has no exhaust pipe. In a gas car, NHTSA says to clear any snow from it to help prevent carbon monoxide poisoning. Try another reason.'}
+];
 function sWhy(){
   at(2,.78);
   const says=el('p',{class:'whysays',role:'status'}), opts=el('div',{role:'group','aria-label':'Reasons'});
-  WHY.forEach(w=>{ const b=el('button',{type:'button',class:'act',text:w.t,onclick:()=>{
+  by(WHYGAS,WHYEV).forEach(w=>{ const b=el('button',{type:'button',class:'act',text:w.t,onclick:()=>{
     says.textContent=w.f; b.disabled=true;
     if(w.ok){ opts.querySelectorAll('button').forEach(o=>{ if(o!==b&&!o.disabled) o.remove(); }); b.prepend('\u2713 '); dock.replaceChildren(btn('Back to the website',()=>go(sBack))); }
     else { b.classList.add('no'); b.prepend(el('span',{class:'nolabel',text:'\u2715 Not this one'})); }
@@ -886,7 +982,7 @@ function sThread(){
 }
 function sLeave(){
   at(3,.7);
-  show('lock',[ el('p',{class:'clock',text:'11:30 PM'}), h1('Time to go'), el('p',{text:T.leave}) ],[ btn('Open the directions',()=>go(sMap)) ]);
+  show('lock',[ el('p',{class:'clock',text:'11:30 PM'}), h1('Time to go'), el('p',{text:T.leave}), el('p',{text:by(T.tank,T.battery)}) ],[ btn('Open the directions',()=>go(sMap)) ]);
 }
 /* Directions, checked while still parked. The map is a simple drawing, not to scale. */
 const MAP='<svg viewBox="0 0 390 400" preserveAspectRatio="none" aria-hidden="true"><rect width="390" height="400" fill="#a9cfe4"/><path d="M0 0H390V60L318 70 308 104 322 128 352 132 366 112 356 92 376 96 384 124 366 150 322 150 296 142 268 150 250 160 210 166 176 178 160 196 142 232 132 268 112 292 96 330 78 356 66 400H0Z" fill="#e3e8ea"/><path d="M0 0H190V70Q110 130 0 110Z" fill="#cbdcc9"/><path d="M0 200L60 260 90 330M40 400L70 250 30 120 90 0M60 270L130 200 100 60M146 190L120 90 220 0M200 160L190 60 260 0M250 150L240 60 390 30M0 300L78 320" stroke="#fff" stroke-width="8" fill="none"/><g class="r-inland"><path d="M66 332L92 288 110 250 112 200 130 158 172 122 222 98 262 88 292 106 312 128 336 140" stroke="#fff" stroke-width="15" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path class="line" d="M66 332L92 288 110 250 112 200 130 158 172 122 222 98 262 88 292 106 312 128 336 140" stroke="#22658f" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="172" cy="122" r="6" fill="#fff" stroke="#0F2945" stroke-width="3"/></g><g class="r-coast"><path d="M66 332L92 288 118 250 134 206 158 176 200 158 246 146 274 128 306 132 336 140" stroke="#fff" stroke-width="15" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M66 332L92 288 118 250 134 206 158 176M246 146L274 128 306 132 336 140" stroke="#22658f" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M158 176L200 158 246 146" stroke="#C23319" stroke-width="9" fill="none" stroke-dasharray="2 13" stroke-linejoin="round" stroke-linecap="round"/></g><circle cx="66" cy="332" r="11" fill="#0F2945" stroke="#fff" stroke-width="4"/><circle cx="147" cy="187" r="6" fill="#fff" stroke="#0F2945" stroke-width="3"/><circle cx="274" cy="128" r="6" fill="#fff" stroke="#0F2945" stroke-width="3"/><path d="M336 144Q314 118 314 104A22 22 0 0 1 358 104Q358 118 336 144Z" fill="#C23319"/><circle cx="336" cy="104" r="8" fill="#fff"/></svg>';
@@ -908,7 +1004,7 @@ function sStop(){
   at(4,.12);
   const upd=el('div',{role:'status'}), seen=new Set();
   const opened=name=>{ if(seen.size<2 && seen.add(name).size===2){ upd.append(el('p',{text:T.stopWhy})); dock.append(btn('Continue the drive',()=>go(()=>sScene('drive',false,0)))); } };
-  show('lock alert',[ el('p',{class:'clock',text:'4:30 AM'}), h1('Check again on the way'), el('p',{text:T.stop}), el('p',{text:'Open both places.'}), el('ol',{class:'route'},STOPPLACES.map(p=>placeRow(p,STOPHOURS,opened))), upd ]);
+  show('lock alert',[ el('p',{class:'clock',text:'4:30 AM'}), h1('Check again on the way'), el('p',{text:by(T.stop,T.stopEv)}), el('p',{text:'Open both places.'}), el('ol',{class:'route'},STOPPLACES.map(p=>placeRow(p,STOPHOURS,opened))), upd ]);
 }
 /* The steps open in a pop-up, so they are never cut off under the map. */
 function showSteps(w,from){
@@ -925,7 +1021,7 @@ function sMap(){
   let picked;
   const btns=WAYS.map(w=>{ const b=el('button',{type:'button',class:'waybtn','aria-pressed':'false',onclick:()=>{
       picked=w; btns.forEach(o=>o.setAttribute('aria-pressed',String(o===b))); map.className='mapbox '+w.id; seen.add(w.id);
-      detail.replaceChildren(el('p',{class:'mapwarn'},el('b',{text:w.arrive+', without stops. '}),w.warn), el('button',{type:'button',class:'stepsbtn',text:'See the steps',onclick:e=>showSteps(w,e.currentTarget)}));
+      detail.replaceChildren(el('p',{class:'mapwarn'},el('b',{text:w.arrive+', without stops. '}),w.warn), car==='ev'?el('p',{class:'chargenote',text:T.charge}):'', el('button',{type:'button',class:'stepsbtn',text:'See the steps',onclick:e=>showSteps(w,e.currentTarget)}));
       if(seen.size===2 && !dock.children.length) dock.append(btn('Take this route',take));
     }}, el('b',{class:'eta',text:w.time}), el('span',{text:w.name})); return b; });
   const take=()=>{ if(picked.id==='coast') return go(sStop); detail.prepend(el('p',{class:'pick',text:T.inland})); };
@@ -947,11 +1043,13 @@ const SCENES={
   drive:{title:'On the road',list:a=>[['drive',a?T.driveNarrAlt:T.driveNarr],['slide',slideParts(a)[0]]],next:a=>go(()=>sSkid(a))},
   strand:{title:'Stranded',list:a=>[['stuck',strandParts(a)[0]]],next:a=>go(()=>sSteps(a))}
 };
+/* The electric car has its own copy of every picture that shows the car. */
+const EVPICS=/^(drive|slide|straight|stuck|follow-|outside-)/, still=img=>'stills/'+(car==='ev'&&EVPICS.test(img)?'ev-':'')+img+'.jpg';
 function sceneShell(key,panel,actions,opt={}){
-  const [img,pos,alt]=PIC[key], src='stills/'+img+'.jpg';
+  const [img,pos,alt]=PIC[key], src=still(img);
   show('scene'+(opt.choose?' choose':'')+(opt.cover?' cover':''),[ el('div',{class:'scenepic'}, el('img',{class:'fill',src,alt:''}), el('img',{src,alt,style:'object-position:'+pos,class:'shot '+(opt.shot||'')}), opt.fx||[]), el('div',{class:'scenetext'},panel) ],actions);
 }
-function setPic(key,cls){ const [img,pos,alt]=PIC[key]; view.querySelectorAll('.scenepic img').forEach(i=>{ i.src='stills/'+img+'.jpg'; }); const s=view.querySelector('.shot'); s.style.objectPosition=pos; s.alt=alt; s.className='shot '+(cls||''); }
+function setPic(key,cls){ const [img,pos,alt]=PIC[key]; view.querySelectorAll('.scenepic img').forEach(i=>{ i.src=still(img); }); const s=view.querySelector('.shot'); s.style.objectPosition=pos; s.alt=alt; s.className='shot '+(cls||''); }
 function sScene(key,alt,i){
   key==='drive'?at(4,i?.54:.28):at(5,.15);
   const s=SCENES[key], parts=s.list(alt), [pic,text]=parts[i], first=key==='drive'||key==='strand';
@@ -962,7 +1060,7 @@ function sTurn(alt){
   at(4,.86);
   const box=el('div'), opts=el('div',{role:'group','aria-label':'Your choices'});
   opts.append(
-    el('button',{type:'button',class:'reply',text:TURN[0],onclick:()=>{ const f=el('p',{text:FB.back}); box.replaceChildren(f);
+    el('button',{type:'button',class:'reply',text:TURN[0],onclick:()=>{ const f=el('p',{text:by(FB.back,FB.back.replace('Your car','Jordan\'s car'))}); box.replaceChildren(f);
       dock.replaceChildren(btn('Continue',REPLIES_NEXT.safe)); focusOn(f); }}),
     el('button',{type:'button',class:'reply',text:TURN[1],onclick:()=>{ const f=el('p',{text:FB.on}); box.replaceChildren(f); dock.replaceChildren(btn('Continue',()=>go(()=>sScene('strand',false,0)))); focusOn(f); }}));
   box.append(el('p',{text:T.q3}),opts);
@@ -995,10 +1093,10 @@ function sSkid(alt){
   at(4,.65);
   const says=el('p',{class:'says',role:'status'}), box=el('div');
   sceneShell('foot',[ h1('The car is sliding'), says, box ],[],{shot:'sliding',choose:true,cover:true});
-  ['wheel','straight'].forEach(k=>{ new Image().src='stills/'+PIC[k][0]+'.jpg'; });
+  ['wheel','straight'].forEach(k=>{ new Image().src=still(PIC[k][0]); });
   const shot=view.querySelector('.shot'), wrong=why=>()=>{ shot.className='shot worse'; says.textContent=why; };
   const ask=(q,opts,cls)=>{ const t=el('p',{class:'prompt',text:q}); box.replaceChildren(t,el('div',{class:cls,role:'group','aria-label':q},opts.map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn})))); return t; };
-  const steer=()=>{ setPic('wheel','sliding'); says.textContent=T.skidEase;
+  const steer=()=>{ setPic('wheel','sliding'); says.textContent=by(T.skidEase,T.skidEaseEv);
     focusOn(ask('Which way do you steer?',[['Steer left',done],['Steer right',wrong(T.skidRight)]],'wheel')); };
   const done=()=>{ setPic('straight'); says.textContent='You steer to the left, in the direction of the skid, and the car straightens out.'; const f=el('p',{text:T.skidLeft}); box.replaceChildren(f);
     dock.replaceChildren(btn('Continue',()=>go(()=>sTurn(alt)))); focusOn(f); };
@@ -1007,20 +1105,27 @@ function sSkid(alt){
 /* Stranded: the learner moves between inside and outside the car, and the outside picture changes with each step. */
 /* The inside of the car, drawn 6 by 5 like the crop of the outside pictures, so the parts line up on every screen size. */
 const CABIN='<svg viewBox="0 0 1080 900" aria-hidden="true"><defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2945"/><stop offset="1" stop-color="#2c4766"/></linearGradient><linearGradient id="isnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f1"/><stop offset="1" stop-color="#bcc8d2"/></linearGradient><clipPath id="iglass"><path d="M150 40Q540 10 930 40L1010 420H70Z"/></clipPath><radialGradient id="iwarm"><stop offset="0" stop-color="#E89651" stop-opacity=".75"/><stop offset="1" stop-color="#E13F24" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="900" fill="#111214"/><g clip-path="url(#iglass)"><rect width="1080" height="440" fill="url(#isky)"/><path d="M0 236Q270 214 540 232T1080 222V300H0Z" fill="#294058"/><path d="M0 262q30-46 70-22 26-44 74-16 40-34 78 0 36-22 66 8 40-14 62 18 30-8 48 14H0ZM1080 262q-24-52-66-24-30-40-74-10-42-32-76 4-40-20-64 10-38-12-58 16-28-6-44 8h382Z" fill="#0b1826"/><path d="M0 264H1080V440H0Z" fill="url(#isnow)"/><path d="M500 264h70l150 180H330Z" fill="#d5dce2"/><path d="M536 268l-60 160M548 268l66 160" stroke="#c2ccd5" stroke-width="5" fill="none"/><path d="M210 420Q540 340 870 420V440H210Z" fill="#171717"/><path d="M40 440Q60 366 180 380 250 340 340 384 430 356 520 386 640 350 720 384 820 344 900 380 1010 366 1050 440Z" fill="#f4f5f5"/><g fill="#fff"><circle cx="220" cy="90" r="6"/><circle cx="330" cy="160" r="4"/><circle cx="420" cy="76" r="5"/><circle cx="520" cy="190" r="6"/><circle cx="610" cy="110" r="4"/><circle cx="700" cy="64" r="6"/><circle cx="760" cy="180" r="5"/><circle cx="860" cy="110" r="6"/><circle cx="920" cy="220" r="4"/><circle cx="160" cy="210" r="5"/><circle cx="460" cy="250" r="4"/><circle cx="650" cy="230" r="5"/></g></g><path d="M150 40Q540 10 930 40L1010 420H70Z" fill="none" stroke="#25272c" stroke-width="16"/><path d="M0 450Q540 380 1080 450V900H0Z" fill="#23262c"/><path d="M0 450Q540 380 1080 450V486Q540 416 0 486Z" fill="#31353d"/><path d="M0 420L120 470 150 900H0Z" fill="#16181c"/><path d="M0 560L118 575 126 720 0 730Z" fill="#23262c"/><rect x="22" y="600" width="92" height="30" rx="15" fill="#c9cccf"/><rect x="22" y="600" width="34" height="30" rx="15" fill="#8d9298"/><g fill="#0c0d0f"><rect x="560" y="482" width="96" height="44" rx="10"/><rect x="664" y="482" width="96" height="44" rx="10"/><rect x="945" y="500" width="110" height="44" rx="10"/></g><path d="M572 497h72M572 511h72M676 497h72M676 511h72M957 515h86M957 529h86" stroke="#3c414a" stroke-width="5"/><g class="warm"><circle cx="660" cy="504" r="130" fill="url(#iwarm)"/><circle cx="1000" cy="522" r="110" fill="url(#iwarm)"/><path d="M590 470q-14-20 0-38t0-38M660 466q-14-20 0-38t0-38M730 470q-14-20 0-38t0-38" stroke="#E89651" stroke-width="8" fill="none" stroke-linecap="round"/></g><rect x="560" y="548" width="200" height="118" rx="14" fill="#0b0c0e" stroke="#3c414a" stroke-width="5"/><text x="614" y="628" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="64" fill="#E89651">P</text><path d="M702 578l36 62h-72Z" fill="none" stroke="#ff5a3c" stroke-width="7" stroke-linejoin="round"/><path d="M702 598l18 32h-36Z" fill="none" stroke="#ff5a3c" stroke-width="5"/><circle cx="332" cy="680" r="186" fill="none" stroke="#0a0b0c" stroke-width="54"/><circle cx="332" cy="680" r="186" fill="none" stroke="#474d57" stroke-width="38"/><path d="M160 660q172-46 344 0l-8 52-96 22-40 128h-56l-40-128-96-22Z" fill="#2c3038"/><rect x="272" y="636" width="120" height="86" rx="26" fill="#474d57"/><circle cx="640" cy="762" r="58" fill="#0b0c0e" stroke="#6a717c" stroke-width="8"/><path d="M640 728v32M618 742a30 30 0 1 0 44 0" stroke="#E89651" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M850 730h40v110h-40Z" fill="#0b0c0e"/><rect x="786" y="548" width="168" height="250" rx="24" fill="#0a0b0c" stroke="#8d9298" stroke-width="7"/><rect x="802" y="568" width="136" height="210" rx="10" fill="#CFE8F5"/><g class="idle"><rect x="818" y="590" width="104" height="18" rx="9" fill="#0F2945"/><rect x="818" y="620" width="72" height="14" rx="7" fill="#3A8DC0"/><rect x="818" y="712" width="104" height="44" rx="22" fill="#1f7a3d"/><path d="M858 724l6 1 2 8-4 3a24 24 0 0 0 10 10l3-4 8 2 1 6" fill="none" stroke="#fff" stroke-width="5"/></g><g class="calling"><rect x="802" y="568" width="136" height="210" rx="10" fill="#1f7a3d"/><text x="870" y="664" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="50" fill="#fff">Help</text><path d="M838 706q32 26 64 0M824 726q46 38 92 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg>';
+/* The electric car has a seat heater button where the gas car has a start button. */
+const STARTBTN='<path d="M640 728v32M618 742a30 30 0 1 0 44 0"', SEATBTN='<path d="M618 740q-10-14 0-28M640 740q-10-14 0-28M662 740q-10-14 0-28M614 758h52v26h-52Z"';
 function sSteps(alt){
   at(5,.5);
-  const done=new Set(), slips=new Set(), spots={};
+  const PARTS=partsNow(), done=new Set(), slips=new Set(), spots={};
   const says=el('p',{class:'says',role:'status'}), box=el('div',{},el('p',{text:strandParts(alt)[1]}),el('p',{class:'todo',text:T.q4}));
-  const count=el('p',{class:'count'}), frame=el('div',{class:'carframe'}), cabin=el('div',{class:'cabin',role:'img','aria-label':T.cabinAlt}), back=el('img',{class:'rear',alt:''}); cabin.innerHTML=CABIN;
+  const count=el('p',{class:'count'}), frame=el('div',{class:'carframe'}), cabin=el('div',{class:'cabin',role:'img','aria-label':T.cabinAlt}), back=el('img',{class:'rear',alt:''}); cabin.innerHTML=by(CABIN,CABIN.replace(STARTBTN,SEATBTN).replace('</svg>',KEYART+'</svg>'));
+  const egg=el('button',{type:'button',class:'spot egg',style:'left:82%;top:41%;width:14%;height:17%','aria-label':'Card on the dashboard',onclick:()=>{
+    const d=el('dialog',{class:'pop product','aria-labelledby':'eggh'}, el('h2',{id:'eggh',tabindex:'-1',text:'You found the key card'}), el('p',{text:"Jordan's phone is also the car key. Tesla says to always carry the key card too, in case the phone's battery dies. The card can still unlock and start the car."}), btn('Keep the card with you',()=>d.close()));
+    d.addEventListener('close',()=>{ d.remove(); egg.classList.add('ok'); egg.setAttribute('aria-label','Key card, found'); egg.focus({preventScroll:true}); }); d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
+    device.append(d); d.showModal(); d.querySelector('h2').focus();
+  }});
   let where='inside', now=null;
   /* The outside opens once the inside is done, so there is one thing to do at a time. */
   const outside=btn('Go outside the car',()=>{ where='outside'; now=null; says.textContent=''; dock.replaceChildren(); const ask=el('p',{class:'todo',text:T.q4}); box.replaceChildren(ask); paint(); focusOn(ask); });
   const paint=()=>{
     const mark=done.has('markers')?(kit.has('flares')?2:1):0, dug=done.has('exhaust')?(kit.has('shovel')?2:1):0;
-    back.src='stills/outside-'+mark+dug+'.jpg'; back.alt=T.backAlt+(mark?' A bright marker is tied to the antenna, and the light inside is on.':'')+(dug?' The snow is cleared from the exhaust pipe.':'');
+    back.src=still('outside-'+mark+dug); back.alt=by(T.backAlt,T.backAlt.replace('your car','Jordan\'s blue car'))+(mark?' A bright marker hangs from the window, and the light inside is on.':'')+(dug?by(' The snow is cleared from the exhaust pipe.',' The snow is cleared from around a tire.'):'');
     cabin.classList.toggle('on',done.has('sporadic')); cabin.classList.toggle('called',done.has('call'));
     PARTS.forEach(x=>{ const b=spots[x.id], ok=done.has(x.id); b.classList.toggle('ok',ok); b.setAttribute('aria-pressed',String(now===x)); b.firstChild.textContent=(ok?'\u2713 ':'')+x.name; b.setAttribute('aria-label',x.name+(ok?', done':'')); });
-    frame.replaceChildren(where==='inside'?cabin:back, el('div',{class:'spots',role:'group','aria-label':where==='inside'?'Parts inside the car':'Parts outside the car'},PARTS.filter(x=>x.place===where).map(x=>spots[x.id])));
+    frame.replaceChildren(where==='inside'?cabin:back, el('div',{class:'spots',role:'group','aria-label':where==='inside'?'Parts inside the car':'Parts outside the car'},PARTS.filter(x=>x.place===where).map(x=>spots[x.id]), car==='ev'&&where==='inside'?egg:''));
     const first=PARTS.length-slips.size;
     count.textContent=done.size<PARTS.length?done.size+' of 5 done.':'All 5 done, '+(slips.size?first:'all')+' on the first try.';
   };
@@ -1030,7 +1135,7 @@ function sSteps(alt){
     const q=el('h2',{class:'askh',tabindex:'-1',text:x.q}), opts=[[x.right,true],[x.wrong,false]]; if(x.id==='sporadic'||x.id==='markers'||x.id==='door') opts.reverse();
     box.replaceChildren(q,el('div',{role:'group','aria-label':x.q},opts.map(([text,ok])=>el('button',{type:'button',class:'act',text,onclick:()=>{
       if(!ok){ slips.add(x.id); says.classList.add('bad'); says.replaceChildren(el('strong',{text:x.id==='call'?'Not first.':'Not safe.'}),' '+x.no); focusOn(says); return; }
-      done.add(x.id); now=null; paint(); const u=USE[x.id], left=PARTS.filter(y=>!done.has(y.id)), here=left.some(y=>y.place===where);
+      done.add(x.id); now=null; paint(); const u=USE[car==='ev'&&x.id==='sporadic'?'heat':x.id], left=PARTS.filter(y=>!done.has(y.id)), here=left.some(y=>y.place===where);
       says.classList.remove('bad'); says.textContent=(u?(kit.has(u[0])?u[1]:u[2])+' ':'')+x.yes;
       box.replaceChildren(...(here?[el('p',{class:'todo',text:'Select another part of the car.'})]:[]));
       if(!here) dock.replaceChildren(left.length?outside:finish);
@@ -1047,11 +1152,12 @@ function sSteps(alt){
 const badge=()=>el('img',{class:'badge',src:'brand/winter-driving-safety.png',alt:'Winter Driving Safety, ready for the road ahead. Waymark Roadside.',width:640,height:592});
 const logo=()=>el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'});
 /* The card is made ahead of time in the card folder, the same for everyone. */
+/* One card for both kinds of car, because people share it. */
 const CARD='card/snow-kit-and-safety-steps';
 let cardFile=null;
 fetch(CARD+'.png').then(r=>r.ok?r.blob():null).then(b=>{ if(b) cardFile=new File([b],'snow-kit-and-safety-steps.png',{type:'image/png'}); }).catch(()=>{});
 /* The same words as the card, so the text message works with no link to open. */
-const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+ownNames().map(x=>'- '+x).join('\n')+'\n\n':'')+'If you are stranded:\n'+T.close2.map(x=>'- '+x).join('\n')+'\n\nKeep in the car:\n'+CARKIT.map(x=>'- '+(x[0]==='flares'?'Flares or bright markers':x[1])).join('\n')+'\n\nBefore you leave: Check the local weather and traffic reports.';
+const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+ownNames().map(x=>'- '+x).join('\n')+'\n\n':'')+'If you are stranded:\n'+T.close2Card.map(x=>'- '+x).join('\n')+'\n\nKeep in the car:\n'+CARKIT.map(x=>'- '+(x[0]==='flares'?'Flares or bright markers':x[1])).join('\n')+'\n\nBefore you leave: Check the local weather and traffic reports.';
 function shareCard(){
   const said=el('p',{class:'said',role:'status'}), text=cardText();
   const d=el('dialog',{class:'pop','aria-labelledby':'poph'});
@@ -1091,7 +1197,7 @@ function sClose1(){
     [ btn('Next',()=>go(sClose2)) ]);
 }
 function sClose2(){
-  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},T.close2.map(t=>el('li',{text:t}))), el('p',{text:'Waymark Roadside is here if you need a hand.'}), keepCard(), $('extras') ],
+  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), el('p',{text:'Waymark Roadside is here if you need a hand.'}), keepCard(), $('extras') ],
     [ btn('Start over',()=>{ trail.length=0; own.clear(); go(sStart); },true), btn('Exit',()=>go(sExit)) ]);
 }
 /* Two optional ratings. Each tap is counted once by the site's visit counter, with no name attached.
@@ -1110,7 +1216,7 @@ function rateRow([id,q,low,high]){
 }
 function sExit(){ show('dark end',[ badge(), h1('You are all done'), el('p',{text:'If you have a moment, select a number for each question. Ratings are optional and anonymous.'}), ...RATE.map(rateRow), el('section',{class:'rating tellme'}, el('h2',{text:'Have more to share?'}), el('p',{text:'Feel free to send feedback.'}), el('div',{class:'tellbtns'}, el('a',{class:'btn secondary',href:'mailto:laidman.amber@gmail.com?subject='+encodeURIComponent('Feedback on '+TITLE),text:'Email'}), el('a',{class:'btn secondary',href:'https://www.linkedin.com/in/amber-laidman/',target:'_blank',rel:'noopener'},'LinkedIn',el('span',{class:'sronly',text:' (opens in a new tab)'})))), el('p',{class:'bye',text:'You can close this page now.'}) ]); }
 const held=hold.get();
-if(Array.isArray(held)){ own=new Set(held); trail.push(sStart,sClose1); go(sClose2); hold.set(); } else go(sStart);
+if(held&&Array.isArray(held.own)){ own=new Set(held.own); car=held.car==='ev'?'ev':'gas'; trail.push(sStart,sClose1); go(sClose2); hold.set(); } else go(sStart);
 </script>
 </body>
 </html>
