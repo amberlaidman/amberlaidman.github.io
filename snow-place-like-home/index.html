@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>There's Snow Place Like Home | Waymark Roadside (draft)</title>
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#171717; --red:#E13F24; --orange:#E89651; --gray:#E7E7E5; --navy:#0F2945;
+    --card:#232323; --line:#4a4a4a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--black);color:var(--gray);font-family:'Manrope',system-ui,sans-serif;font-size:1.0625rem;line-height:1.55}
+  .skip{position:absolute;left:-999px;top:0;background:var(--orange);color:var(--black);padding:.75rem 1rem;z-index:10}
+  .skip:focus{left:0}
+  header.site{padding:.9rem 1rem;border-bottom:3px solid var(--red);display:flex;align-items:baseline;gap:.75rem}
+  /* The Waymark logo file is not added yet. This text mark is a stand-in and must be replaced by the supplied logo, uncolored. */
+  .logo{display:block;height:3.4rem;width:auto}
+  .wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gray)}
+  .wordmark span{color:var(--orange)}
+  main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 4rem}
+  h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1.1;margin:0 0 .75rem}
+  h1{font-size:2.1rem} h2{font-size:1.7rem} h3{font-size:1.3rem}
+  h1:focus,h2:focus,h1:focus-visible,h2:focus-visible{outline:none;box-shadow:none}
+  .screen{animation:none}
+  @media (prefers-reduced-motion:no-preference){ .screen{animation:fade .35s ease both} @keyframes fade{from{opacity:0}to{opacity:1}} }
+  p{margin:0 0 1rem}
+  .eyebrow{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);font-weight:600;margin:0 0 .25rem}
+  .btn{display:inline-block;min-height:48px;padding:.7rem 1.2rem;border:2px solid var(--orange);background:var(--orange);color:var(--black);font:700 1rem 'Manrope',sans-serif;border-radius:.5rem;cursor:pointer;margin:.25rem .5rem .25rem 0}
+  .btn.secondary{background:transparent;color:var(--gray);border-color:var(--gray)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  :focus-visible{outline:3px solid var(--gray);outline-offset:3px;box-shadow:0 0 0 6px var(--navy)}
+  .caption{margin:1rem 0;padding:0}
+  .caption p{font-size:1.05rem}
+  .sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .caption .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .caption.spoken p{font-style:italic;border-left:4px solid var(--orange);padding-left:.8rem}
+  .notes-body{background:#fff;border-radius:.8rem;padding:1rem .9rem;margin:0}
+  .picture{margin:0 0 1rem}
+  .picture img{width:100%;height:auto;display:block;border-radius:.5rem;background:var(--card)}
+  .picture .missing{display:none;border:2px dashed var(--orange);border-radius:.5rem;padding:1.2rem 1rem;min-height:11rem}
+  .picture.nofile img{display:none}
+  .picture.nofile .missing{display:block}
+  .picture .missing strong{display:block;color:var(--orange);margin-bottom:.4rem}
+  /* phone frame */
+  .phone{position:relative;background:#050505;border:10px solid #2b2b2b;border-radius:2.6rem;padding:1.6rem .8rem 1.5rem;max-width:20rem;margin:0 auto 1rem;box-shadow:0 0 0 2px #555,0 8px 24px rgba(0,0,0,.5)}
+  .phone::before{content:"";position:absolute;top:.55rem;left:50%;transform:translateX(-50%);width:5.2rem;height:1.2rem;background:#000;border-radius:1rem}
+  .phone::after{content:"";display:block;width:34%;height:5px;background:var(--gray);opacity:.7;border-radius:3px;margin:1.1rem auto 0}
+  .phone .status{display:flex;justify-content:flex-end;align-items:center;gap:.4rem;height:1.2rem;margin:0 .4rem .9rem}
+  .signal{display:inline-flex;align-items:flex-end;gap:2px;height:.8rem}
+  .signal i{display:block;width:3px;background:var(--gray);border-radius:1px}
+  .signal i:nth-child(1){height:30%}.signal i:nth-child(2){height:50%}.signal i:nth-child(3){height:75%}.signal i:nth-child(4){height:100%}
+  .battery{display:inline-block;width:1.4rem;height:.7rem;border:2px solid var(--gray);border-radius:3px;position:relative;padding:1px}
+  .battery::before{content:"";display:block;width:75%;height:100%;background:var(--gray);border-radius:1px}
+  .battery::after{content:"";position:absolute;right:-5px;top:1px;width:3px;height:.3rem;background:var(--gray);border-radius:0 2px 2px 0}
+  .phone{padding:1.1rem .55rem .9rem}
+  .phone::after{margin:.7rem auto 0;background:#bbb}
+  .pscreen{background:#f2f2f7;color:#111;border-radius:1.7rem;padding:2.1rem .8rem 1rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:1rem;line-height:1.35;min-height:30rem}
+  .pscreen .status{margin:-1.5rem .3rem .8rem}
+  .pscreen .signal i{background:#111}
+  .pscreen .battery{border-color:#111}.pscreen .battery::before,.pscreen .battery::after{background:#111}
+  .phone:has(.strand){max-width:12rem}.pscreen.strand{min-height:20rem}
+  .pscreen.lock{background:linear-gradient(170deg,#0F2945,#171717 75%);color:#fff}
+  .pscreen.lock .signal i{background:#fff}.pscreen.lock .battery{border-color:#fff}.pscreen.lock .battery::before,.pscreen.lock .battery::after{background:#fff}
+  .papp{font-size:1.7rem;font-weight:700;margin:.2rem .2rem .5rem;font-family:inherit}
+  .plist{background:#fff;border-radius:.8rem;margin:0 0 .9rem;padding:0;list-style:none;overflow:hidden}
+  .plist li{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;border-bottom:1px solid #e3e3e8}
+  .plist li:last-child{border-bottom:0}
+  .circle{flex:0 0 1.35rem;height:1.35rem;border:2px solid #9a9aa1;border-radius:50%}
+  .dot{flex:0 0 .7rem;height:.7rem;border-radius:50%;background:#3A8DC0}
+  .pgroup{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#555;margin:.2rem .4rem .35rem}
+  .banner{color:#111;background:#fff;border-radius:1rem;padding:.7rem .8rem;margin:0 0 .6rem;display:flex;gap:.7rem;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .banner .icon{flex:0 0 2rem;height:2rem;border-radius:.5rem;background:#E13F24;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .banner .icon.blue{background:#3A8DC0}
+  .banner .b-title{font-weight:700;display:block}
+  .banner .b-time{margin-left:auto;font-size:.8rem;color:#555;white-space:nowrap}
+  .banner p{margin:0}
+  .msg-head{text-align:center;font-size:.85rem;color:#555;margin:.1rem 0 .6rem}
+  .bubble{background:#e5e5ea;color:#111;border-radius:1.1rem 1.1rem 1.1rem .3rem;padding:.6rem .8rem;max-width:88%;margin:0 0 .5rem}
+  .searchbar{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #d1d1d6;border-radius:2rem;padding:.65rem .9rem;margin:0 0 .8rem;font-size:1rem;color:#111}
+  .searchbar svg{flex:0 0 1.1rem}
+  .results{list-style:none;margin:0;padding:0}
+  .results button.result{all:unset;display:block;width:100%;cursor:pointer;min-height:48px;box-sizing:border-box}
+  .results button.result:focus-visible{outline:3px solid #111;outline-offset:4px}
+  .pscreen .results .title,.pscreen .results .snippet{display:block}
+  .pscreen .results .snippet{margin-top:.2rem}
+  .pscreen .results li{background:#fff;color:#111;border-radius:.7rem;padding:.7rem .8rem;margin-bottom:.55rem}
+  .pscreen .results .site{display:block;font-size:.8rem;color:#555}
+  .pscreen .results .title{color:#1a4fb4;font-weight:600}
+  .pscreen .results .snippet{color:#222}
+  .pscreen .results .waymark{border:2px solid var(--orange)}
+  /* choices */
+  fieldset{border:0;margin:0 0 1rem;padding:0}
+  legend{font-weight:700;font-size:1.15rem;margin-bottom:.75rem;padding:0}
+  .shelfwrap{position:relative;margin:0 0 1rem}.shelfwrap .picture{margin:0}
+  .hot{position:absolute;padding:0;margin:0;background:transparent;border:2px solid transparent;border-radius:.4rem;cursor:pointer}
+  .hot[aria-pressed="true"]{border-color:var(--orange);background:rgba(15,41,69,.55)}
+  .hot[aria-pressed="true"]::after{content:"\2713";position:absolute;right:2px;top:0;color:#111;background:var(--orange);border-radius:50%;width:1.2rem;height:1.2rem;font:700 .8rem/1.2rem 'Manrope',sans-serif;text-align:center}
+  .hot:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .hot:hover{border-color:rgba(232,150,81,.6)}.hot:disabled{cursor:default}
+  .trunkline{margin:0 0 .8rem;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+  .chip{min-height:48px;padding:.55rem .9rem;border:2px solid var(--line);background:var(--card);color:var(--gray);font:600 .95rem 'Manrope',sans-serif;border-radius:.5rem;cursor:pointer;text-align:left}
+  .chip[aria-pressed="true"]{border-color:var(--orange);background:var(--navy);color:var(--gray);box-shadow:inset 0 0 0 2px var(--orange)}
+  .chip[aria-pressed="true"]::before{content:"\2713\00a0"}
+  .chip:disabled{cursor:default}
+  .options{display:grid;gap:.6rem;margin-bottom:1rem}
+  .options .chip{width:100%}
+  .feedback{border-top:3px solid var(--red);padding-top:1rem;margin-top:1rem}
+  .feedback p{margin-bottom:.75rem}
+  .summary{font-weight:700;font-size:1.15rem}
+  .list{margin:0 0 1rem;padding-left:1.2rem}
+  .list li{margin:.35rem 0}
+  details.transcript{margin-top:2rem;border:1px solid var(--line);border-radius:.5rem;padding:.75rem 1rem}
+  details.transcript summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+  details.transcript h3{margin-top:1.2rem}
+  .note{font-size:.9rem;color:var(--gray)}
+  footer{max-width:34rem;margin:0 auto;padding:0 1rem 3rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<header class="site">
+  <img class="logo" src="logo-white.png" alt="Waymark Roadside">
+</header>
+<main id="story" aria-live="off">
+  <noscript><p>This story needs JavaScript. The full text is in the transcript below.</p></noscript>
+  <div id="screen" class="screen"></div>
+  <details class="transcript" id="transcript">
+    <summary>Transcript of the whole story</summary>
+    <div id="transcript-body"></div>
+  </details>
+</main>
+<footer>
+  <p>This is a made-up story for a design challenge. Waymark Roadside is a fictional company. The search results in the opening are invented, apart from the Waymark result. The safety advice comes from the National Highway Traffic Safety Administration (NHTSA) and other public safety sources.</p>
+</footer>
+
+<script>
+/* ---------- Story text. Wording copied from the locked script and read-through. ---------- */
+const T = {
+  todo: ["Buy cookies at the store","Pack the car","Supplies for the snow","Buy gift wrap and cards"],
+  schedule: ["Holiday party, 5:30 PM","Leave, 7:00 PM","Drive to Jordan's family, about 3 hours"],
+  alert: "Winter Weather Alert: Snow starting this evening. Roads may become slippery.",
+  reaction: "Oh great, it is supposed to snow tonight, and it looks like it will start when we leave. After the holiday party, Jordan and I are driving on to Jordan's family, so I definitely need to get the supplies and figure out what to bring.",
+  query: "winter kit for the car",
+  results: [
+    {t:"Winter Emergency Kit Essentials | Waymark Roadside", s:"Waymark Roadside's list of what to keep in your car for winter trips, and a short story to check your plan.", go:true},
+    {t:"Winter Car Kit: What to Pack | Frostline Auto Supply"},
+    {t:"Wintertime Driving Prep Checklist | Roadwise Club"},
+    {t:"Build a Car Emergency Kit | Northpath Garage Blog"}
+  ],
+  opening: "This is a made-up story about a winter evening, and it is meant to be watched before you travel or while your car is parked, never while you are driving. The safety advice in this piece comes from the National Highway Traffic Safety Administration (NHTSA) and other public safety sources.",
+  packNarr: "There is room in the trunk for only some of what is on the garage shelf, so you have to choose.",
+  packAlt: "A garage shelf holding an ice scraper, a snow shovel, a bag of sand, a flashlight, flares, jumper cables, a blanket, gloves and a hat, bottled water and a snack, a phone charger and a bag of charcoal, next to an open, empty car trunk with room for only some of them.",
+  gatherNarr: "After the holiday party it is dark outside and the snow is falling harder than when you went in. Your phone shows a winter weather advisory and a traffic report with slow spots downtown. Then a text arrives from Jordan's cousin Riley: 'We really want to see you, but I don't want you getting stuck out there. Tomorrow works for us if tonight is too much.' Jordan says, 'I want us to be safe, so let's decide what's going to be best.'",
+  gatherAlt: "Night on a snowy city street. A hand in an orange glove holds a phone with a glowing screen, and Jordan stands beside you in a hat and coat, seen from behind.",
+  riley: "We really want to see you, but I don't want you getting stuck out there. Tomorrow works for us if tonight is too much.",
+  q2: "A winter weather advisory is in effect and snow is falling harder, and traffic is slow downtown. Riley wants to see you but does not want you stuck out there. Jordan wants to be safe and suggests deciding together what is best. What do you do?",
+  slideNarr: "You decide to go, and Jordan gets in beside you. On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still a long way from your family, and the snow is still falling.",
+  slideNarrAlt: "If you had gone, Jordan would have gotten in beside you. On a long curve the back of the car would have hit black ice, which is almost totally transparent, and slid to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still a long way from your family, and the snow is still falling.",
+  slideAlt: "A dark road curves through falling snow. A pale patch of ice lies on the curve, and the back of the car has swung to one side.",
+  q3: "The car slid, you are still a long way from Jordan's family, and the snow is still falling. Do you turn back or keep going?",
+  q3alt: "Suppose you had gone. The car slid, you are still a long way from Jordan's family, and the snow is still falling. Do you turn back or keep going?",
+  strandNarr: "A few miles on, the tires spin and the car will not move. It is stuck in deep snow on a stretch of road you do not know. The road behind you is empty, no building is in sight, and your phone still shows a signal, with Jordan next to you.",
+  strandNarrAlt: "If you had kept going, a few miles on the tires would have spun and the car would not have moved. It would have been stuck in deep snow on a stretch of road you do not know. The road behind you is empty, no building is in sight, and your phone still shows a signal, with Jordan next to you.",
+  strandAlt: "Inside a stopped car at night, snow falls over an empty road that runs between pine trees. Snow is piled up around the front of the car. On the dashboard the car is in park with the red hazard lights on.",
+  strandPhoneAlt: "Your phone, locked, with all four signal bars showing.",
+  q4: "You and Jordan are stopped in the snow, no building is in sight, and your phone has a signal. Select every step you would take.",
+  closeNarr: "Before a trip, check your local weather and traffic reports and pack a winter kit. If your roads are not in good shape, consider postponing non-essential travel until they are cleared. If you ever end up stranded, stay with your car, put bright markers on the antenna or windows, and keep the dome light on. Clear the snow from the exhaust pipe and run the engine only now and then. Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you. Waymark Roadside is here if you need a hand.",
+  close1: ["Check your local weather and traffic reports.","Pack a winter kit.","Postpone non-essential travel if your roads are not in good shape."],
+  close2: ["Stay with your car.","Put bright markers on the antenna or windows and keep the dome light on.","Clear the snow from the exhaust pipe.","Run the engine only now and then.","Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you."]
+};
+
+const KIT = [
+  {id:"scraper",label:"Ice scraper",why:"NHTSA lists a snow shovel, broom and ice scraper under snow removal. Pack it.",need:"ice scraper"},
+  {id:"shovel",label:"Snow shovel",why:"NHTSA lists it under snow removal, and Consumer Reports adds a full-size snow shovel for places where it snows a lot, which is where you are headed. Pack it.",need:"snow shovel"},
+  {id:"sand",label:"Sand or kitty litter",why:"NHTSA lists abrasive material like sand or kitty litter in case your vehicle gets stuck. Pack it.",need:"sand or kitty litter"},
+  {id:"flash",label:"Flashlight",why:"NHTSA lists a flashlight under safety, with jumper cables and flares or emergency markers. Pack it.",need:"flashlight"},
+  {id:"flares",label:"Flares or bright markers",why:"NHTSA lists warning devices, flares or emergency markers, under safety. Pack them.",need:"flares or bright markers"},
+  {id:"cables",label:"Jumper cables",why:"NHTSA lists jumper cables under safety, and Consumer Reports lists them in its roadside kit. Pack them.",need:"jumper cables"},
+  {id:"blanket",label:"Blanket",why:"NHTSA lists blankets for cold protection, and Consumer Reports lists a blanket in its roadside kit. Pack it.",need:"blanket"},
+  {id:"warm",label:"Warm clothing such as gloves and a hat",why:"The Red Cross suggests warm clothing in a vehicle kit, and Consumer Reports lists gloves and, for places where it snows a lot, an extra winter hat and extra clothing layers. Pack it.",need:"warm clothing"},
+  {id:"food",label:"Water and non-perishable food",why:"NHTSA lists bottled water and non-perishable food under comfort and survival, and the challenge brief names food and water as kit items. Pack them.",need:"water and non-perishable food"},
+  {id:"charger",label:"Phone charger",why:"NHTSA lists a cell phone and a car charger under communication, and Consumer Reports lists a cell phone charger. Pack it.",need:"phone charger"}
+];
+const CHARCOAL = {id:"charcoal",label:"Bag of charcoal for heat"};
+const CHARCOAL_FB = "Not quite. The Consumer Product Safety Commission says: 'Never use charcoal to cook or provide heat inside enclosed areas such as tents, campers, vans, cars, trucks, homes, garages, or mobile homes because the carbon monoxide can kill you.' Leave it out and pack a blanket and warm clothing instead.";
+
+const STEPS = [
+  {id:"stay",label:"Stay with the car.",right:true,miss:"Not quite. You left out staying with the car. Michigan State Police say: 'Unless you are within sight of a safe place to go, staying with your car is your safest bet.'"},
+  {id:"markers",label:"Put bright markers on the antenna or windows and keep the dome light on.",right:true,miss:"Not quite. You left out the bright markers and the dome light. NHTSA says to put bright markers on the antenna or windows and keep the interior dome light on."},
+  {id:"exhaust",label:"Clear the snow from the exhaust pipe.",right:true,miss:"Not quite. You left out clearing the snow from the exhaust pipe. NHTSA lists this under preventing carbon monoxide poisoning: clear any snow from your exhaust pipe."},
+  {id:"sporadic",label:"Run the engine only now and then, just long enough to stay warm.",right:true,miss:"Not quite. You left out running the engine only now and then. NHTSA says to run your car only sporadically, just long enough to stay warm."},
+  {id:"call",label:"Call 911 or a roadside service, and say you are stranded.",right:true,miss:"Not quite. You left out calling 911 or a roadside service. Michigan State Police say to let them know you are stranded and ask how long it will take to get to you."},
+  {id:"walk",label:"Walk toward the nearest light.",right:false,wrong:"Not quite. You chose to walk toward the nearest light. The National Safety Council says: 'If you become stranded in an unfamiliar area, do not leave your car.'"},
+  {id:"always",label:"Run the engine the whole time to stay warm.",right:false,wrong:"Not quite. You chose to run the engine the whole time. NHTSA says to run your car only sporadically, just long enough to stay warm."}
+];
+
+const FB = {
+  wait: "You decided to wait and check the reports again, which is what NHTSA recommends doing before you head out.",
+  cancel: "You decided to cancel the weekend. NHTSA says to consider postponing non-essential travel until the roads are cleared, so you could reschedule the visit instead of dropping it.",
+  go: "You decided to go now. NHTSA says to check your local weather and traffic reports before heading out, and here a winter weather advisory is in effect and the snow is falling harder.",
+  back: "Your car just slid. You decided to turn back. NHTSA says to consider postponing non-essential travel until the roads are cleared. Check the reports again before you try the drive again.",
+  on: "Your car had just slid. You decided to keep going. NHTSA says to slow down, because it is harder to control or stop your vehicle on a slick or snow-covered surface, and to leave extra following distance so you have time to stop."
+};
+
+/* ---------- Small helpers ---------- */
+const root = document.getElementById('screen');
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k==='class') n.className=v; else if (k==='text') n.textContent=v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k,v);
+  }
+  kids.flat().forEach(c => { if (c!=null) n.append(c.nodeType? c : document.createTextNode(c)); });
+  return n;
+}
+function heading(level, text){ const h = el('h'+level,{tabindex:'-1',text}); return h; }
+function show(nodes, focusEl){
+  root.replaceChildren(...nodes);
+  const h = focusEl || root.querySelector('h1,h2');
+  if (h){ h.focus({preventScroll:true}); }
+  window.scrollTo(0,0);
+}
+function caption(text, label){
+  return el('div',{class:'caption',role:'group','aria-label':'Caption'}, el('span',{class:'label',text:label||'Caption'}), el('p',{text, style:'margin:0'}));
+}
+function picture(key, alt){
+  const fig = el('figure',{class:'picture'});
+  const img = el('img',{src:'stills/'+key+'.jpg',alt});
+  const miss = el('div',{class:'missing'}, el('strong',{text:'Picture file not added yet'}), el('span',{text:alt}));
+  img.addEventListener('error',()=>fig.classList.add('nofile'));
+  fig.append(img, miss);
+  return fig;
+}
+function statusBar(){ return el('div',{class:'status','aria-hidden':'true'}, el('span',{class:'signal'}, el('i'),el('i'),el('i'),el('i')), el('span',{class:'battery'})); }
+function phoneFrame(label, ...kids){ return phoneFrameX(label,'',...kids); }
+function phoneFrameX(label, cls, ...kids){ return el('div',{class:'phone',role:'group','aria-label':label}, el('div',{class:'pscreen'+(cls?' '+cls:'')}, statusBar(), ...kids)); }
+function icon(txt,cls){ return el('span',{class:'icon'+(cls?' '+cls:''),'aria-hidden':'true',text:txt}); }
+function banner(ic, title, body, when, cls){ return el('div',{class:'banner'}, ic, el('div',{}, el('span',{class:'b-title',text:title}), body? el('p',{text:body}) : null), when? el('span',{class:'b-time',text:when}) : null); }
+const MAG = ()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 20 20'); s.setAttribute('aria-hidden','true'); s.innerHTML='<circle cx="8" cy="8" r="5.5" fill="none" stroke="#555" stroke-width="2"/><line x1="12.5" y1="12.5" x2="18" y2="18" stroke="#555" stroke-width="2" stroke-linecap="round"/>'; return s; };
+function btn(text, fn, secondary){ return el('button',{type:'button',class:'btn'+(secondary?' secondary':''),onclick:fn,text}); }
+
+/* ---------- Transcript (built from the same text) ---------- */
+function buildTranscript(){
+  const b = document.getElementById('transcript-body');
+  const parts = [];
+  const add = (h, ps, list)=>{ parts.push(el('h3',{text:h})); (ps||[]).forEach(p=>parts.push(el('p',{text:p}))); if(list) parts.push(el('ul',{class:'list'}, list.map(i=>el('li',{text:i})))); };
+  add('Phone opening',[ 'On the phone: a to-do list and a schedule.' ], [ 'To do: '+T.todo.join('; '), 'Schedule: '+T.schedule.join('; ') ]);
+  add('The alert',[T.alert, 'Her reaction, in her own words: '+T.reaction, 'She searches for "'+T.query+'" and selects the Waymark Roadside result.']);
+  add('Before you start',[T.opening]);
+  add('Packing',[ 'Picture: '+T.packAlt, T.packNarr, 'Choice 1: '+'The trunk has room for only some of these. Select the items you would pack.' ], KIT.map(k=>k.label).concat([CHARCOAL.label]));
+  add('The gathering',[ 'Picture: '+T.gatherAlt, T.gatherNarr, 'Choice 2: '+T.q2 ], ['Go now.','Wait and check the reports again before you leave.','Cancel the weekend.']);
+  add('The slide',[ 'Picture: '+T.slideAlt, T.slideNarr, '(If you waited or canceled and chose to see what could have happened: '+T.slideNarrAlt+')', 'Choice 3: '+T.q3 ], ['Turn back and try again when the roads are cleared.','Keep going.']);
+  add('Stranded',[ 'Picture: '+T.strandAlt, T.strandNarr, '(If you turned back and chose to see what could have happened: '+T.strandNarrAlt+')', 'Choice 4: '+T.q4 ], STEPS.map(s=>s.label));
+  add('The ending',[T.closeNarr]);
+  b.replaceChildren(...parts);
+}
+
+/* ---------- Screens ---------- */
+const state = {kit:new Set(), steps:new Set()};
+
+function sPhoneTodo(){
+  show([
+    el('p',{class:'eyebrow',text:'Your phone'}),
+    heading(1,'To-do list'),
+    phoneFrame('Phone screen',
+      el('h2',{class:'papp',text:'Reminders'}),
+      el('ul',{class:'plist'}, T.todo.map(x=>el('li',{}, el('span',{class:'circle','aria-hidden':'true'}), x))),
+      el('div',{class:'pgroup',text:'Today'}),
+      el('ul',{class:'plist'}, T.schedule.map(x=>el('li',{}, el('span',{class:'dot','aria-hidden':'true'}), x)))
+    ),
+    btn('Next', sPhoneAlert)
+  ]);
+}
+function sPhoneAlert(){
+  show([
+    el('p',{class:'eyebrow',text:'Your phone'}),
+    (()=>{ const h=heading(1,'Weather alert'); h.classList.add('sronly'); return h; })(),
+    phoneFrameX('Phone screen','lock',
+      el('div',{style:'height:3rem'}),
+      banner(icon('!'), 'Winter Weather Alert', 'Snow starting this evening. Roads may become slippery.', 'now')
+    ),
+    btn('Open the alert', sReaction)
+  ]);
+}
+function sReaction(){
+  show([
+    el('p',{class:'eyebrow',text:'Your phone'}),
+    (()=>{ const h=heading(1,'You say'); h.classList.add('sronly'); return h; })(),
+    phoneFrameX('Phone screen','lock',
+      el('div',{style:'height:3rem'}),
+      banner(icon('!'), 'Winter Weather Alert', 'Snow starting this evening. Roads may become slippery.', 'now')
+    ),
+    el('div',{class:'caption spoken',role:'group','aria-label':'Caption'}, el('span',{class:'label',text:'Caption'}), el('p',{text:T.reaction})),
+    btn('Search for a winter kit', sSearch)
+  ]);
+}
+function sSearch(){
+  const list = el('ul',{class:'results'}, T.results.map(r=>{
+    const parts = r.t.split(' | '); const inner = [el('span',{class:'site',text:parts[1]}), el('span',{class:'title',text:parts[0]})]; if (r.s) inner.push(el('span',{class:'snippet',text:r.s}));
+    if (r.go) return el('li',{class:'waymark'}, el('button',{type:'button',class:'result',onclick:sOpening,'aria-label':r.t+'. '+r.s}, inner));
+    return el('li',{}, inner);
+  }));
+  show([
+    el('p',{class:'eyebrow',text:'Your phone'}),
+    heading(1,'Search results'),
+    phoneFrame('Phone screen',
+      el('div',{class:'searchbar'}, MAG(), el('span',{text:T.query})), list),
+    el('p',{class:'note',text:'Select the Waymark Roadside result. The other results are made up.'})
+  ]);
+}
+function sOpening(){
+  show([
+    el('p',{class:'eyebrow',text:'Waymark Roadside'}),
+    heading(1,"There's Snow Place Like Home"),
+    el('p',{text:T.opening}),
+    btn('Start the story', sPacking)
+  ]);
+}
+const HOT = {scraper:[50,830,100,190],shovel:[340,775,180,350],sand:[48,1120,275,220],flash:[385,385,130,90],flares:[220,580,95,160],cables:[338,535,165,205],blanket:[158,880,185,130],warm:[40,340,225,125],food:[58,530,130,210],charger:[258,365,125,100],charcoal:[336,1128,155,210]};
+function sPacking(){
+  state.kit = new Set();
+  const out = el('div',{'aria-live':'polite'});
+  const chips = el('div',{class:'chips','aria-hidden':'true'});
+  const all = KIT.concat([CHARCOAL]);
+  const trunk = el('p',{class:'trunkline','aria-live':'polite',text:'In the trunk: nothing yet.'});
+  const wrap = el('div',{class:'shelfwrap',role:'group','aria-label':'Items on the shelf. Select the items you would pack.'}, picture('packing',T.packAlt));
+  const hots = {}, chipOf = {};
+  const sync = ()=>{
+    const names = all.filter(k=>state.kit.has(k.id)).map(k=>k.label);
+    trunk.textContent = names.length ? 'In the trunk: '+names.join(', ')+'.' : 'In the trunk: nothing yet.';
+    all.forEach(k=>{ const on = state.kit.has(k.id); chipOf[k.id].setAttribute('aria-pressed',String(on)); if (hots[k.id]) hots[k.id].setAttribute('aria-pressed',String(on)); });
+  };
+  const toggle = k=>{ state.kit.has(k.id) ? state.kit.delete(k.id) : state.kit.add(k.id); sync(); };
+  all.forEach(k=>{
+    const c = el('button',{type:'button',class:'chip','aria-pressed':'false',tabindex:'-1',text:k.label});
+    c.addEventListener('click',()=>toggle(k)); chipOf[k.id]=c; chips.append(c);
+    const r = HOT[k.id];
+    if (r){
+      const h = el('button',{type:'button',class:'hot','aria-pressed':'false','aria-label':k.label});
+      h.style.left=(r[0]/1080*100)+'%'; h.style.top=(r[1]/1912*100)+'%'; h.style.width=(r[2]/1080*100)+'%'; h.style.height=(r[3]/1912*100)+'%';
+      h.addEventListener('click',()=>toggle(k)); hots[k.id]=h; wrap.append(h);
+    }
+  });
+  const pack = btn('Pack the trunk', ()=>{
+    chips.querySelectorAll('button').forEach(b=>b.disabled=true); Object.values(hots).forEach(h=>h.disabled=true); pack.disabled=true;
+    const missed = KIT.filter(k=>!state.kit.has(k.id));
+    const chose = state.kit.has('charcoal');
+    const got = KIT.length - missed.length;
+    const nodes = [];
+    if (missed.length===0 && !chose) nodes.push(el('p',{class:'summary',text:'Great work. You packed all 10 kit items and left out the charcoal.'}));
+    else nodes.push(el('p',{class:'summary',text:'Good start. You packed '+got+' of the 10 kit items.'}));
+    missed.forEach(k=>nodes.push(el('p',{text:'Not quite. You left out the '+k.need+'. '+k.why})));
+    if (chose) nodes.push(el('p',{text:CHARCOAL_FB}));
+    nodes.push(btn('Continue', sGather));
+    out.replaceChildren(el('div',{class:'feedback'},nodes));
+    out.querySelector('.summary').setAttribute('tabindex','-1'); out.querySelector('.summary').focus();
+  });
+  show([
+    el('p',{class:'eyebrow',text:'Packing'}),
+    heading(1,'Choose what goes in the trunk'),
+    wrap,
+    caption(T.packNarr),
+    el('fieldset',{}, el('legend',{text:'The trunk has room for only some of these. Select the items you would pack.'}), chips, trunk, pack),
+    out
+  ]);
+}
+function sGather(){
+  const out = el('div',{'aria-live':'polite'});
+  const opts = el('div',{class:'options',role:'group','aria-label':'Your choices'});
+  const choices = [
+    {t:'Go now.', f:()=>sScene({key:'slide',alt:T.slideAlt,narr:T.slideNarr,title:'On the road',after:FB.go,next:()=>sChoice3(false)})},
+    {t:'Wait and check the reports again before you leave.', f:()=>afterNo(FB.wait)},
+    {t:'Cancel the weekend.', f:()=>afterNo(FB.cancel)}
+  ];
+  function afterNo(text){
+    out.replaceChildren(el('div',{class:'feedback'},
+      el('p',{text, tabindex:'-1', id:'fb2'}),
+      btn('See what could have happened', ()=>sScene({key:'slide',alt:T.slideAlt,narr:T.slideNarrAlt,title:'What could have happened',next:()=>sChoice3(true)})),
+      btn('Continue to the ending', sClose1, true)));
+    document.getElementById('fb2').focus();
+  }
+  choices.forEach(c=>{
+    const b = el('button',{type:'button',class:'chip',text:c.t});
+    b.addEventListener('click',()=>{ opts.querySelectorAll('button').forEach(x=>x.disabled=true); b.setAttribute('aria-pressed','true'); c.f(); });
+    opts.append(b);
+  });
+  show([
+    el('p',{class:'eyebrow',text:'After the party'}),
+    heading(1,'The snow is getting heavier'),
+    picture('beat2',T.gatherAlt),
+    caption(T.gatherNarr),
+    phoneFrame('Phone screens',
+      el('div',{style:'height:1rem'}),
+      banner(icon('!'), 'Winter weather advisory', null, 'now'),
+      banner(icon('\u2192','blue'), 'Traffic report', 'Slow spots downtown.', 'now'),
+      el('div',{class:'msg-head',text:'Riley'}),
+      el('div',{class:'bubble',text:T.riley})
+    ),
+    el('fieldset',{}, el('legend',{text:T.q2}), opts),
+    out
+  ]);
+}
+/* A scene: picture and narration, then an optional feedback line, then the next screen. */
+function sScene(o){
+  const out = el('div',{'aria-live':'polite'});
+  const nodes = [
+    el('p',{class:'eyebrow',text:'The story'}),
+    heading(1,o.title),
+    picture(o.key,o.alt),
+    caption(o.narr)
+  ];
+  if (o.after){
+    const first = btn('Continue', ()=>{ first.remove();
+      out.replaceChildren(el('div',{class:'feedback'}, el('p',{text:o.after,tabindex:'-1',id:'fbs'}), btn('Next question', o.next)));
+      document.getElementById('fbs').focus(); });
+    nodes.push(first, out);
+  } else {
+    nodes.push(btn('Continue', o.next));
+  }
+  show(nodes);
+}
+function sChoice3(alt){
+  const out = el('div',{'aria-live':'polite'});
+  const opts = el('div',{class:'options',role:'group','aria-label':'Your choices'});
+  const list = [
+    {t:'Turn back and try again when the roads are cleared.', f:()=>{
+      out.replaceChildren(el('div',{class:'feedback'}, el('p',{text:FB.back,tabindex:'-1',id:'fb3'}),
+        btn('See what could have happened', ()=>sScene({key:'beat4',alt:T.strandAlt,narr:T.strandNarrAlt,title:'What could have happened',next:sChoice4})),
+        btn('Continue to the ending', sClose1, true)));
+      document.getElementById('fb3').focus(); }},
+    {t:'Keep going.', f:()=>sScene({key:'beat4',alt:T.strandAlt,narr:T.strandNarr,title:'Stranded',after:FB.on,next:sChoice4})}
+  ];
+  list.forEach(c=>{
+    const b = el('button',{type:'button',class:'chip',text:c.t});
+    b.addEventListener('click',()=>{ opts.querySelectorAll('button').forEach(x=>x.disabled=true); b.setAttribute('aria-pressed','true'); c.f(); });
+    opts.append(b);
+  });
+  show([ el('p',{class:'eyebrow',text:'Choice'}), heading(1,'Turn back or keep going?'),
+    el('fieldset',{}, el('legend',{text: alt? T.q3alt : T.q3}), opts), out ]);
+}
+function sChoice4(){
+  state.steps = new Set();
+  const out = el('div',{'aria-live':'polite'});
+  const chips = el('div',{class:'chips',role:'group','aria-label':'Steps'});
+  STEPS.forEach(s=>{
+    const c = el('button',{type:'button',class:'chip','aria-pressed':'false',text:s.label});
+    c.addEventListener('click',()=>{ const on = c.getAttribute('aria-pressed')==='true'; c.setAttribute('aria-pressed', String(!on)); on? state.steps.delete(s.id): state.steps.add(s.id); });
+    chips.append(c);
+  });
+  const go = btn('Check my steps', ()=>{
+    chips.querySelectorAll('button').forEach(b=>b.disabled=true); go.disabled=true;
+    const right = STEPS.filter(s=>s.right), chosenRight = right.filter(s=>state.steps.has(s.id));
+    const wrongChosen = STEPS.filter(s=>!s.right && state.steps.has(s.id));
+    const nodes = [];
+    if (chosenRight.length===right.length && wrongChosen.length===0) nodes.push(el('p',{class:'summary',text:'Great work. These are the correct steps to take when you are stranded.'}));
+    else {
+      nodes.push(el('p',{class:'summary',text:'Good start. You chose '+chosenRight.length+' of the 5 right steps.'}));
+      right.filter(s=>!state.steps.has(s.id)).forEach(s=>nodes.push(el('p',{text:s.miss})));
+      wrongChosen.forEach(s=>nodes.push(el('p',{text:s.wrong})));
+    }
+    nodes.push(btn('Continue', sClose1));
+    out.replaceChildren(el('div',{class:'feedback'},nodes));
+    out.querySelector('.summary').setAttribute('tabindex','-1'); out.querySelector('.summary').focus();
+  });
+  show([ el('p',{class:'eyebrow',text:'Choice'}), heading(1,'What do you do?'),
+    el('fieldset',{}, el('legend',{text:T.q4}), chips, go), out ]);
+}
+function sClose1(){
+  show([ el('p',{class:'eyebrow',text:'The ending'}), heading(1,'Before you go'),
+    el('ul',{class:'list'}, T.close1.map(t=>el('li',{text:t}))),
+    btn('Next', sClose2) ]);
+}
+function sClose2(){
+  const tr = el('button',{type:'button',class:'btn secondary',text:'Read the transcript',onclick:()=>{
+    const d = document.getElementById('transcript'); d.open = true; d.scrollIntoView({behavior:'auto'}); d.querySelector('summary').focus(); }});
+  show([ el('p',{class:'eyebrow',text:'The ending'}), heading(1,'If you are stranded'),
+    el('ul',{class:'list'}, T.close2.map(t=>el('li',{text:t}))),
+    el('p',{text:'Waymark Roadside is here if you need a hand.'}),
+    tr ]);
+}
+
+buildTranscript();
+sPhoneTodo();
+</script>
+</body>
+</html>
