@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#171717">
 <title>Are We Still Going? | Waymark Roadside (draft)</title>
 <link rel="icon" href="../favicon.png">
@@ -177,6 +178,7 @@
   .ad div{padding:.8rem .9rem .9rem}.ad h2{margin:0 0 .2rem;font-size:1.45rem;line-height:1.1}.ad p{margin:0 0 .6rem;font-size:.95rem;line-height:1.35}.web .ad :focus-visible{outline-color:#fff}
   .shop{margin:0 1rem 1.3rem}.shop h2{font-size:1.6rem;margin:0 0 .5rem}.goods{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
   .good{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 0 .6rem;border:1px solid #c4c4c9;border-radius:.8rem;background:#fff;color:#111;overflow:hidden;font-size:1rem;text-align:left;cursor:pointer}.good b,.good>span:last-child{display:block;padding:0 .8rem}
+  .help .call{margin:.9rem 0 .2rem;font-size:1.15rem}.help .call b{white-space:nowrap}.help .callnote{margin:0;font-size:.95rem}
   .goodpic{display:flex;align-items:center;justify-content:center;height:6.5rem;padding:.7rem;margin:0 0 .5rem;background:#0F2945}.goodpic img{max-width:100%;max-height:100%}
   .web{transform:translateZ(0)}.over{position:fixed;z-index:3;left:.6rem;right:.6rem;width:auto;margin:0;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.45)}.over .wicon{flex:none;width:2.1rem;height:2.1rem}
   .played{background:#0F2945;color:#fff;padding:0 0 1.1rem;margin:0}.played~*{margin-top:0}.page .shop:first-child{padding-top:1.2rem}.played img{display:block;width:100%;height:9.5rem;object-fit:cover;object-position:50% 45%}.played h1{margin:1rem 1rem .3rem;color:#fff;font-size:2rem}.played p{margin:0 1rem}
@@ -241,7 +243,7 @@
   .pop::backdrop{background:rgba(0,0,0,.65)}.pop h2{margin:0 0 .7rem;outline:none}.pop .btn{margin:0 0 .6rem}
   .pop img{display:block;height:min(38vh,20rem);width:auto;margin:0 auto .9rem;border-radius:.5rem;box-shadow:0 1px 6px rgba(0,0,0,.4)}
   .said{margin:0;font-weight:600;text-align:center}.said:not(:empty){margin-bottom:.4rem}
-  .pop.product p{margin:0 0 .8rem}.itempic{display:flex;align-items:center;justify-content:center;height:11rem;padding:1rem;margin:0 0 .9rem;border-radius:.7rem;background:#0F2945}.pop .itempic img{height:100%;max-width:100%;object-fit:contain;margin:0;box-shadow:none}.pop.product h2{margin:0 0 .2rem}.pop .price{font-weight:700;font-size:1.15rem}.pop .note{font-size:.95rem;color:#444}
+  .pop.product p{margin:0 0 .8rem}.itempic{display:flex;align-items:center;justify-content:center;height:11rem;padding:1rem;margin:0 0 .9rem;border-radius:.7rem;background:#0F2945}.pop .itempic img{height:100%;max-width:100%;object-fit:contain;margin:0;box-shadow:none}.pop.product h2{margin:0 0 .2rem}.specs{margin:0 0 .8rem;border-top:1px solid #c4c4c9}.specs div{display:grid;grid-template-columns:5rem 1fr;gap:.6rem;padding:.35rem 0;border-bottom:1px solid #c4c4c9;font-size:.95rem;line-height:1.35}.specs dt{font-weight:700}.specs dd{margin:0}@media (max-height:640px){.itempic{height:7rem}}.pop .price{font-weight:700;font-size:1.15rem}.pop .note{font-size:.95rem;color:#444}
   .popclose{display:block;width:100%;min-height:48px;border:0;background:none;color:#111;font-weight:700;font-size:1rem;text-decoration:underline;cursor:pointer}
   .sources{list-style:none;margin:0 0 .6rem;padding:0}.sources a{display:block;padding:.6rem 0;color:#fff}
   #extras footer{font-size:.95rem;border-top:1px solid var(--line);padding-top:1rem}
@@ -298,7 +300,7 @@
 </main>
 <div id="park" hidden>
   <div id="extras">
-    <footer><p>This story was made for a design challenge. Waymark Roadside is a fictional company. The search results in the opening are invented, apart from the Waymark result, and so are the shop items and prices.</p>
+    <footer><p>This story was made for a design challenge. Waymark Roadside is a fictional company. The search results in the opening are invented, apart from the Waymark result, and so are the shop items, their details and prices, and the phone number.</p>
       <details class="why"><summary>Sources for the safety advice</summary><ul class="sources">
         <li><a href="https://www.nhtsa.gov/winter-driving-tips" target="_blank" rel="noopener">National Highway Traffic Safety Administration (NHTSA), Winter Driving Tips<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -534,15 +536,15 @@ const TIPS=[
   ['turn','Pick a better time',"NHTSA says that for long road trips in winter weather, consider leaving early or changing your departure to avoid the worst of the storm."],
   ['straight','Slow down on snow',"NHTSA says to slow down, because it is harder to control or stop your vehicle on a slick or snow-covered surface."]
 ];
-/* For show only: four of the ten kit items, the ones most drivers would expect. Prices are made up. */
+/* For show only: four of the ten kit items, the ones most drivers would expect. Prices and product details are made up. */
 const SHOP=[
-  ['scraper','Ice scraper','$12','Clears ice and frost from your windows.'],
-  ['cables','Jumper cables','$30','Connect a dead battery to another car so yours can start.'],
-  ['flash','Flashlight','$18','Lights up the car and the ground around it after dark.'],
-  ['blanket','Blanket','$24','Helps you stay warm if the car is not running.']
+  ['scraper','Ice scraper','$12','Clears ice and frost from your windows.',{Size:'10 inches long',Color:'Orange and gray',Material:'Plastic'}],
+  ['cables','Jumper cables','$30','Connect a dead battery to another car so yours can start.',{Size:'12 feet long',Color:'Red and black',Material:'Coated copper wire, metal clamps'}],
+  ['flash','Flashlight','$18','Lights up the car and the ground around it after dark.',{Size:'8 inches long',Color:'Red and black',Material:'Plastic'}],
+  ['blanket','Blanket','$24','Helps you stay warm if the car is not running.',{Size:'50 by 60 inches',Color:'Gray with red stitching',Material:'Fleece'}]
 ];
-function shopItem([id,n,cost,about]){
-  const d=el('dialog',{class:'pop product','aria-labelledby':'itemh'}, el('div',{class:'itempic'},el('img',{src:pic(id),alt:''})), el('h2',{id:'itemh',tabindex:'-1',text:n}), el('p',{class:'price',text:cost}), el('p',{text:about}), el('p',{class:'note',text:'This shop is part of the story, so nothing is for sale.'}));
+function shopItem([id,n,cost,about,specs]){
+  const d=el('dialog',{class:'pop product','aria-labelledby':'itemh'}, el('div',{class:'itempic'},el('img',{src:pic(id),alt:''})), el('h2',{id:'itemh',tabindex:'-1',text:n}), el('p',{class:'price',text:cost}), el('p',{text:about}), el('dl',{class:'specs'},Object.entries(specs).map(([k,v])=>el('div',{},el('dt',{text:k}),el('dd',{text:v})))), el('p',{class:'note',text:'This shop is part of the story, so nothing is for sale.'}));
   d.append(btn('Close',()=>d.close()));
   d.addEventListener('close',()=>d.remove()); d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
   device.append(d); d.showModal(); d.querySelector('h2').focus();
@@ -551,7 +553,9 @@ function siteMore(){
   return [
       el('section',{class:'shop','aria-labelledby':'shoph'}, el('h2',{id:'shoph',text:'Shop winter kit items'}),
         el('div',{class:'goods'},SHOP.map(x=>el('button',{type:'button',class:'good','aria-haspopup':'dialog',onclick:()=>shopItem(x)}, el('span',{class:'goodpic'},el('img',{src:pic(x[0]),alt:''})), el('b',{text:x[1]}), el('span',{text:x[2]}))))),
-      el('section',{class:'help','aria-labelledby':'helph'}, el('h2',{id:'helph',text:'Roadside help'}), el('ul',{class:'list'},el('li',{text:'Battery jumps'}),el('li',{text:'Towing after a crash or breakdown'}),el('li',{text:'Help for drivers nationwide'})))
+      el('section',{class:'help','aria-labelledby':'helph'}, el('h2',{id:'helph',text:'Roadside help'}), el('p',{text:'Help for drivers nationwide.'}), el('ul',{class:'list'},['Battery jumps','Flat tire changes','Fuel delivery','Unlocking your car','Pulling your car out of snow','Towing'].map(x=>el('li',{text:x}))),
+        /* 800-555-0199 is in the 555-0100 to 0199 range that NANPA reserves as non-working. Plain text, so it cannot be dialed by a tap. */
+        el('p',{class:'call'},'Call for help: ',el('b',{text:'800-555-0199'})), el('p',{class:'callnote',text:'This number is part of the story and does not work. In a real emergency, call 911.'}))
   ];
 }
 const urlBar=()=>el('div',{class:'urlbar'}, el('span',{class:'sronly',text:'Web address: '}), el('span',{text:'waymarkroadside.example'}), el('i',{'aria-hidden':'true'}));
