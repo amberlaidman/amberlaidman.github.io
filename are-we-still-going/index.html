@@ -42,6 +42,8 @@
   /* The page is the phone. Small screens: it fills the screen. Large screens: a centered phone. */
   .device{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:var(--black)}
   .topbar{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:env(safe-area-inset-top) .4rem 0}
+  /* A line under the bar once the screen is scrolled, to match the one above the bottom button. */
+  .topbar{position:relative;z-index:1;box-shadow:0 1px 0 transparent}.scrolled .topbar{box-shadow:0 1px 0 rgba(140,140,140,.75)}.scrolled .tracker{padding-bottom:.25rem}
   .back{width:48px;height:48px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:.6rem;display:flex;align-items:center;justify-content:center}
   .back[hidden]{display:flex;visibility:hidden}
   .back svg{width:24px;height:24px}
@@ -119,6 +121,7 @@
   .confirm input{flex:none;width:1.6rem;height:1.6rem;margin:0;accent-color:var(--orange)}
   .error{margin:.6rem 0 0;font-weight:700;color:var(--orange)}.error:empty{display:none}
   .title .topbar{display:none}
+  .dark .beforepic{height:clamp(5.5rem,17vh,9rem);object-fit:cover;object-position:50% 72%}
   .title .view{padding-top:1.3rem;background:linear-gradient(#0c1c33 0,rgba(12,28,51,.67) 26%,rgba(12,28,51,0) 42%),url(stills/cover.jpg) 50% 100%/cover no-repeat #0c1c33}
   #extras .why p a{color:#fff;font-weight:700}
   #extras .who{display:flex;align-items:center;gap:1rem;font-size:1.15rem;margin:.2rem 0 .8rem}.who img{flex:none;width:84px;height:84px}
@@ -131,9 +134,9 @@
 
   .lock .plist{color:#111}
   /* Choose your car */
-  .cars .view>p{margin-bottom:.7rem}
+  .cars .view{padding-bottom:.4rem}.cars .view>p{margin-bottom:.6rem;line-height:1.35}
   .bay{position:relative;margin:0 0 .8rem;border:2px solid #CFE8F5;border-radius:1rem;overflow:hidden;background:#071525}
-  .stage svg{display:block;width:100%;height:auto}
+  .stage svg{display:block;width:100%;height:auto;max-height:25vh}
   .plate{position:absolute;left:0;top:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:.5rem .8rem;pointer-events:none}
   .pname{font:700 1.9rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000}
   .pkind{font-weight:700;font-size:.95rem;line-height:1.2;padding:.3rem .7rem;background:#fff;color:#111;border-radius:.4rem}
@@ -141,7 +144,8 @@
   .carpick{display:flex;flex-direction:column;align-items:center;min-height:48px;padding:.4rem .5rem .55rem;border:3px solid #8a8a8a;border-radius:.8rem;background:#0F2945;color:#fff;font-size:1rem;line-height:1.3;cursor:pointer}
   .carpick .mini{width:100%;max-width:8.5rem}.carpick svg{display:block;width:100%;height:auto}
   .carpick[aria-pressed="true"]{background:var(--orange);border-color:#fff;color:#111}.carpick[aria-pressed="true"] b::before{content:"\2713  "}
-  .carfacts{margin:0;border-top:1px solid var(--line)}.carfacts div{display:grid;grid-template-columns:7.2rem 1fr;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--line)}.carfacts dt{color:#CFE8F5}.carfacts dd{margin:0;font-weight:700}
+  .carfacts{margin:0;border-top:1px solid var(--line)}.carfacts div{display:grid;grid-template-columns:auto 1fr;gap:.9rem;padding:.4rem 0;border-bottom:1px solid var(--line)}.carfacts dt{color:#CFE8F5;min-width:8.4rem}.carfacts dd{margin:0;font-weight:700}
+  @media (max-height:700px){.cars h1{margin-bottom:.3rem}.cars .bay,.picks{margin-bottom:.55rem}.carpick .mini{max-width:5.6rem}.stage svg{max-height:23vh}}
   .chargenote{margin:0 0 .6rem;padding:.5rem .7rem;border-left:.3rem solid #22658f;background:#e4f1f8;color:#111;font-size:.95rem}
   @media (prefers-reduced-motion:no-preference){
     .stage .ride{animation:arrive .7s cubic-bezier(.15,.8,.3,1) both}.stage .spin{animation:roll .7s cubic-bezier(.15,.8,.3,1) both}
@@ -158,7 +162,7 @@
 
   /* Map directions */
   .map .view{padding:0;display:flex;flex-direction:column}
-  .mapbox{position:relative;flex:1 0 9.5rem;overflow:hidden}.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+  .mapbox{position:relative;flex:1 0 13rem;overflow:hidden}.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
   .maplabel{position:absolute;white-space:nowrap;background:#fff;color:#111;border-radius:.5rem;padding:.15rem .55rem;font-size:.9rem;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.35)}
   .maplabel.slow{background:#C23319;color:#fff;z-index:1}
   .sheet{flex:none;background:#fff;border-radius:1.2rem 1.2rem 0 0;margin-top:-1rem;position:relative;padding:1.1rem 1rem .3rem}
@@ -222,7 +226,8 @@
   .sitehero.promo{display:grid;grid-template-columns:1fr 7.6rem;align-items:center;gap:.8rem}.sitehero .badge{width:100%}
   .end .badge{width:10.5rem;margin:0 0 1.1rem}
   .sitehead{background:#171717;padding:.7rem 1rem}.sitehead .logo{height:2.6rem;margin:0}
-  .sitehero{color:#fff;padding:clamp(1.6rem,6vh,3.4rem) 1rem 1.1rem;background:linear-gradient(rgba(12,28,51,.35),rgba(12,28,51,.8)),url(stills/title.jpg) 60% 100%/cover #0F2945}
+  .sitehero{color:#fff;padding:clamp(1.6rem,6vh,3.4rem) 1rem 1.1rem;background:linear-gradient(90deg,rgba(12,28,51,.76) 58%,rgba(12,28,51,.22)),url(stills/photo-road.jpg) 42% 45%/cover #0F2945}
+  .realpic{display:block;width:100%;height:clamp(8rem,22vh,12rem);object-fit:cover;border-radius:.8rem;margin:.2rem 0 1rem}
   .sitehero h1{font-size:2.3rem;line-height:1.05;margin:0}.siteline{margin:1rem 1rem .9rem}
   .tips{margin:0 1rem 1.2rem}.tips h2,.help h2{font-size:1.25rem;margin:0 0 .5rem}
   .tips details{border:1px solid #c4c4c9;border-radius:.8rem;margin:0 0 .5rem;overflow:hidden}.tips summary{display:flex;align-items:center;gap:.8rem;min-height:56px;cursor:pointer;font-weight:700;list-style:none;padding-right:.9rem}.tips summary::-webkit-details-marker{display:none}
@@ -352,6 +357,7 @@
   @media (max-height:480px){
     .device{height:auto;min-height:100vh;overflow:visible}
     .view,.scene .view{overflow:visible}.scenepic{flex:none;height:60vh}.scenetext{max-height:none}
+    .title .view{background:linear-gradient(#0c1c33 0,rgba(12,28,51,.9) 9rem,rgba(12,28,51,0) 13rem),url(stills/cover.jpg) 50% 100%/cover no-repeat #0c1c33}
   }
   @media (min-width:700px) and (min-height:481px){
     body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#2a2a2a}
@@ -401,7 +407,7 @@
         <li><a href="https://www.consumerreports.org/cars/winter-driving/winter-car-emergency-kit-review-winter-driving-safety-a9935578560/" target="_blank" rel="noopener">Consumer Reports, winter car emergency kit<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.tesla.com/ownersmanual/model3/en_us/" target="_blank" rel="noopener">Tesla, Model 3 owner's manual, 2024 and newer<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow" target="_blank" rel="noopener">AAA, getting unstuck from snow<span class="sronly"> (opens in a new tab)</span></a></li>
-        <li><a href="https://www.fueleconomy.gov/feg/evtech.shtml" target="_blank" rel="noopener">fueleconomy.gov, electric cars<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work" target="_blank" rel="noopener">U.S. Department of Energy, how electric cars work<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include" target="_blank" rel="noopener">American Red Cross, car emergency kit<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.nhtsa.gov/risky-driving/drowsy-driving" target="_blank" rel="noopener">NHTSA, Drowsy Driving<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.weather.gov/media/notification/ref/All_Advisory_Examples.pdf" target="_blank" rel="noopener">National Weather Service, sample advisories<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -437,6 +443,7 @@ const T = {
   scene: "Tonight, after a holiday party, you and your partner Jordan plan to drive from Baltimore to Cape Cod to see Jordan's family.",
   listIntro: "You check what is left to do before tonight's holiday party.",
   inspired: "Inspired by a real drive my partner and I made from Baltimore to Cape Cod in December 2026.",
+  practice: "You will practice packing a winter kit, deciding when to travel, and staying safe if you get stuck.",
   opening: "Use this before you travel or while you are parked, never while driving. It takes about 15 minutes.",
   confirm: "I am not driving right now.",
   confirmError: "Select the box to confirm you are not driving, then start the story.",
@@ -453,16 +460,18 @@ const T = {
   tank: "The tank is full. NHTSA says to keep it close to full whenever possible.",
   battery: "Jordan's Tesla is charged. The owner's manual says cold weather can increase how much energy the car uses, so you will stop to charge on the way.",
   charge: "Charging stops add time. Tesla's Trip Planner picks them for you.",
+  gasStops: "Stops for gas, food and rest add time.",
   stopEv: "You stop at a charging station in Connecticut. While the car charges, you trade places with Jordan, who has been driving while you slept. You open the weather app again.",
   mapAlt: "A map with two routes from Baltimore to Cape Cod. One follows the coast past New York and Providence. The other goes inland through Hartford.",
   compare: "Compare both routes, then choose one.",
-  inland: "This route is longer and the snow is heavier. Choose the other one tonight.",
+  inland: "This route is longer, and the snow is heavier in the hills. Do you still want to take it?",
   riley: "We really want to see you, but I don't want you getting stuck out there. You can leave in the morning if tonight is too much.",
   q2: "What do you text back?",
   stop: "You stop at a rest area in Connecticut to trade places with Jordan, who has been driving while you slept. While you are parked, you open the weather app again.",
   stopAlert: "Snow is now expected to be heavier and to last until 4 AM Friday. Plan on slippery roads and limited visibility.",
-  stopWhy: "NHTSA says to plan time on longer trips to stop, stretch, eat and check your phone. It also says drowsy driving crashes happen most often between midnight and 6 a.m., or in the late afternoon. The National Weather Service says road conditions can change rapidly.",
+  stopWhy: "NHTSA says to plan time on longer trips to stop, stretch, eat and check your phone. The National Weather Service says road conditions can change rapidly.",
   driveNarr: "It is 5:30 AM, and you are driving. Your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
+  driveNarrInland: "It is 5:30 AM, and you are driving. You chose the inland route, and the snow is heavier here in the hills. Your directions took you off I-84 to get around the traffic. Jordan's family is still more than three hours away, and the road is dark.",
   driveNarrAlt: "If you had gone, this could have happened. It is 5:30 AM, and your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
   driveAlt: "A car drives away from you on a dark, snowy road between pine trees.",
   slideNarr: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
@@ -518,15 +527,15 @@ const CHARCOAL_FB = "Burning charcoal to stay warm gives off carbon monoxide, a 
 /* Stranded: five parts of the car, each with one safe step and one unsafe one. use points to the packed item that changes the story (USE). */
 const PARTS=[
   {id:'door',place:'inside',name:'Door',box:[1,57,15,28],q:'Do you leave the car?',right:'Stay with the car',wrong:'Get out and walk to find help',
-    yes:"Michigan State Police say that unless a safe place is in sight, 'staying with your car is your safest bet.'",no:"No building is in sight. The National Safety Council says that in an area you do not know, 'do not leave your car.' Try again."},
+    yes:"Michigan State Police say that unless a safe place is in sight, 'staying with your car is your safest bet.'",no:"Walking can feel faster than waiting. No building is in sight. The National Safety Council says that in an area you do not know, 'do not leave your car.' Try again."},
   {id:'sporadic',place:'inside',name:'Engine',box:[50,76,19,23],q:'How do you stay warm?',right:'Run the engine only now and then',wrong:'Leave the engine on the whole time',
-    yes:'NHTSA says to run it just long enough to stay warm.',no:'Fumes from the engine can build up inside the car. NHTSA says to run it only now and then, just long enough to stay warm. Try again.'},
+    yes:'NHTSA says to run it just long enough to stay warm.',no:'Leaving the engine on keeps you warm, but its fumes can build up inside the car. NHTSA says to run it only now and then, just long enough to stay warm. Try again.'},
   {id:'call',place:'inside',name:'Phone',box:[71,59,20,40],q:'Who do you contact first?',right:'Call 911 or a roadside service',wrong:'Text Riley that you are stuck',
-    yes:'Michigan State Police say to tell them you are stranded and ask how long they will take to reach you.',no:'Riley is more than three hours away. Michigan State Police say to call 911 or a roadside service first. Try again.'},
+    yes:'Michigan State Police say to tell them you are stranded and ask how long they will take to reach you.',no:'Riley is expecting you, so a text can feel like the first thing to send. Riley is more than three hours away. Michigan State Police say to call 911 or a roadside service first. Try again.'},
   {id:'markers',place:'outside',name:'Window',box:[33,28,31,20],q:'How do you help people find you?',right:'Hang a bright marker from the window and keep the dome light on',wrong:'Leave it bare and keep the dome light off',
-    yes:'NHTSA says to put bright markers on the windows and keep the dome light on.',no:'A dark car in the snow is hard to find. NHTSA says to use bright markers and keep the dome light on. Try again.'},
+    yes:'NHTSA says to put bright markers on the windows and keep the dome light on.',no:'Keeping the light off saves the battery, but a dark car in the snow is hard to find. NHTSA says to use bright markers and keep the dome light on. Try again.'},
   {id:'exhaust',place:'outside',name:'Exhaust pipe',box:[50,58,30,27],q:'Snow covers the exhaust pipe. What do you do?',right:'Clear the snow away',wrong:'Wait until the snow stops',
-    yes:'NHTSA says to clear the snow from it to help prevent carbon monoxide poisoning.',no:'With the pipe blocked, running the engine can put carbon monoxide in the car. NHTSA says to clear any snow from it. Try again.'}
+    yes:'NHTSA says to clear the snow from it to help prevent carbon monoxide poisoning.',no:'Waiting keeps you out of the cold, but with the pipe blocked, running the engine can put carbon monoxide in the car. NHTSA says to clear any snow from it. Try again.'}
 ];
 
 /* The electric car trades the engine and the exhaust pipe for the heat and the tires. */
@@ -534,9 +543,9 @@ const PARTS=[
 const KEYART='<g class="keycard" transform="translate(958 446) rotate(-9)"><rect x="-52" y="-32" width="104" height="66" rx="9" fill="#050608" opacity=".55"/><rect x="-54" y="-37" width="104" height="66" rx="9" fill="#f3f6f8"/><rect x="-54" y="-37" width="104" height="66" rx="9" fill="none" stroke="#7CC4EA" stroke-width="4"/><circle cx="-26" cy="-4" r="13" fill="none" stroke="#171717" stroke-width="6"/><path d="M-13 -4H30M14 -4V9M27 -4V9" stroke="#171717" stroke-width="6" stroke-linecap="round" fill="none"/></g>';
 const EVPARTS={
   sporadic:{name:'Heat',q:'How do you stay warm?',right:'Use the seat heaters and keep the cabin heat low',wrong:'Turn the cabin heat all the way up',
-    yes:'Tesla says seat heaters use less energy than the cabin heater. That leaves more in the battery while you wait.',no:'The heat runs on the same battery that moves the car. Tesla says seat heaters use less energy than the cabin heater. Try again.'},
+    yes:'Tesla says seat heaters use less energy than the cabin heater. That leaves more in the battery while you wait.',no:'Full heat warms you up, but it runs on the same battery that moves the car. Tesla says seat heaters use less energy than the cabin heater. Try again.'},
   exhaust:{name:'Tires',box:[53,61,30,24],q:'Snow is packed around the tires. What do you do?',right:'Clear the snow away',wrong:'Press hard on the accelerator',
-    yes:'AAA says to remove ice and snow from around your tires. An electric car has no exhaust pipe, so there is none to clear.',no:'AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'}
+    yes:'AAA says to remove ice and snow from around your tires. An electric car has no exhaust pipe, so there is none to clear.',no:'Pressing hard can feel like the way to get moving. AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'}
 };
 const partsNow=()=>PARTS.map(x=>car==='ev'&&EVPARTS[x.id]?{...x,...EVPARTS[x.id]}:x);
 
@@ -544,7 +553,7 @@ const FB = {
   wait: "You decided to wait and check the reports again, which is what NHTSA recommends doing before you head out.",
   tomorrow: "You decided to leave in the morning instead. NHTSA says to consider postponing non-essential travel until the roads are cleared. Check the reports again before you leave.",
   cancel: "You decided to cancel the trip. NHTSA says to consider postponing non-essential travel until the roads are cleared, so you could reschedule the visit instead of dropping it.",
-  go: "NHTSA says to check your local weather and traffic reports before heading out, and a winter weather advisory is in effect for Cape Cod and the main roads have icy spots. It also says drowsy driving crashes happen most often between midnight and 6 a.m., or in the late afternoon.",
+  go: "A winter weather advisory is in effect for Cape Cod, and the main roads in Connecticut and Rhode Island have icy spots. NHTSA says to check your local weather and traffic reports before heading out. It also says drowsy driving crashes happen most often between midnight and 6 a.m., or in the late afternoon.",
   back: "Your car just slid. You decided to stop at a hotel. NHTSA says to consider postponing non-essential travel until the roads are cleared. Check the reports again before you finish the drive.",
   on: "NHTSA says to slow down, because it is harder to control or stop your vehicle on a slick or snow-covered surface, and to leave extra following distance so you have time to stop."
 };
@@ -563,7 +572,7 @@ const USE = {
   call:['charger','You packed the phone charger, so your phone stays charged while you wait.','You did not pack the phone charger, so you watch your battery while you wait.']
 };
 /* Two cars, one story. Your car runs on gas. Jordan's is electric, and its facts come from the Tesla Model 3 owner's manual, 2024 and newer. The car in the drawings is made up. */
-let car='gas';
+let car='gas', way='coast';
 const by=(gas,electric)=>car==='ev'?electric:gas;
 let kit = new Set(); /* what the learner packed; shown again when they are stranded */
 const TURN = ['Stop at a hotel and finish the drive when the roads are cleared.','Keep going.'];
@@ -589,7 +598,7 @@ const focusOn = n=>{ n.setAttribute('tabindex','-1'); n.focus({preventScroll:tru
 /* Progress: five parts. at(part, how far) goes first in each screen. A part gets a check only if the learner went through it. */
 const STAGES=['Plan the trip','Pack the car','Check before you go','Drive in snow','If you get stuck'];
 let here=null; const been=new Set();
-const at=(part,far)=>{ here=[part,far]; been.add(part); };
+const at=(part,far,alt)=>{ here=[part,far]; been.add(part); place.set(part,alt); };
 const SCRAPER='<svg viewBox="-8 -23 58 46" width="58" height="46"><g transform="rotate(-8)"><path d="M-3 -14 h8 l3 5 v18 l-3 5 h-8z" fill="#E13F24" stroke="#171717"/><path d="M-3 -14 h3.500 v28 h-3.500z" fill="#fff"/><path d="M8 -4.500 L34 -3.500 Q39 0 34 3.500 L8 4.500Z" fill="#E13F24" stroke="#171717"/><path d="M18 -5 h15 q5 5 0 10 h-15z" fill="#0c0c0c" stroke="#E7E7E5"/></g><g fill="#fff" stroke="#7fb4d2" stroke-width=".7"><circle cx="13" cy="-11" r="2.600"/><circle cx="20" cy="-9" r="1.600"/><circle cx="12" cy="11" r="2"/><circle cx="19" cy="10" r="1.500"/></g></svg>';
 function track(){
   const t=$('tracker'); t.hidden=!here; if(!here) return;
@@ -609,6 +618,15 @@ function lights(){
   return n.firstChild;
 }
 
+/* The start of the part someone reached, kept on this device only, so they can leave and come back. Part 1 is short, so it is not saved. */
+const PLACE='story-place', place={
+  now:0,
+  set(part,alt){ if(part<2||part===this.now) return; this.now=part; try{ localStorage.setItem(PLACE,JSON.stringify({part,alt:!!alt,car,way,kit:[...kit],been:[...been],trunkDone,packedCount})); }catch(e){} },
+  drop(){ this.now=0; try{ localStorage.removeItem(PLACE); }catch(e){} },
+  get(){ try{ const p=JSON.parse(localStorage.getItem(PLACE)); return p&&p.part>=2&&p.part<=5&&Array.isArray(p.kit)&&Array.isArray(p.been)?p:null; }catch(e){ return null; } },
+  resume(p){ car=p.car==='ev'?'ev':'gas'; way=p.way==='inland'?'inland':'coast'; kit=new Set(p.kit); been.clear(); p.been.forEach(n=>been.add(n)); trunkDone=!!p.trunkDone; packedCount=+p.packedCount||0; go([sSearch,sParty,sStop,()=>sScene('strand',p.alt,0)][p.part-2]); }
+};
+
 /* Screens are functions. The trail lets Back return to the one before. */
 const trail=[];
 /* A phone can open the PDF over this page. If it reloads on the way back, return to the card, not the title. */
@@ -616,25 +634,39 @@ const HOLD='card-place', hold={ set(){ try{ sessionStorage.setItem(HOLD,JSON.str
 function go(fn){ hold.drop(); trail.push(fn); draw(); }
 function draw(){ here=null; $('park').append($('extras')); trail[trail.length-1](); backBtn.hidden = trail.length<2; }
 backBtn.addEventListener('click',()=>{ hold.drop(); if(trail.length>1){ trail.pop(); draw(); } });
+const edge=()=>device.classList.toggle('scrolled',view.scrollTop>2);
+view.addEventListener('scroll',edge,{passive:true});
 function show(theme, nodes, actions){
   device.className='device '+theme+(here?' tracked':''); track();
   view.replaceChildren(...nodes); dock.replaceChildren(...(actions||[]));
-  view.scrollTop=0; scrollTo(0,0);
+  view.scrollTop=0; scrollTo(0,0); edge();
   const h=view.querySelector('h1'); if(h) h.focus({preventScroll:true});
 }
 
 /* ---------- Screens ---------- */
 const TITLE="Are We Still Going?";
 function sStart(){
-  kit=new Set(); been.clear(); car='gas';
-  show('dark title',[ el('img',{class:'logo snowlogo',src:'brand/logo-snow-black.png',alt:'Waymark Roadside'}), h1(TITLE) ],[ btn('Start',()=>go(sSetup)) ]);
+  kit=new Set(); been.clear(); car='gas'; way='coast';
+  show('dark title',[ el('img',{class:'logo snowlogo',src:'brand/logo-snow-black.png',alt:'Waymark Roadside'}), h1(TITLE) ],[ btn('Start',()=>go(place.get()?sResume:sSetup)) ]);
+}
+/* The parked check, asked before the story starts or continues. */
+function parked(){
+  const box=el('input',{type:'checkbox',id:'parked','aria-describedby':'parked-error',onchange:()=>{ if(box.checked){ err.textContent=''; box.removeAttribute('aria-invalid'); } }});
+  const err=el('p',{id:'parked-error',class:'error',role:'alert'});
+  return [el('label',{class:'confirm',for:'parked'},box,el('span',{text:T.confirm})), err, ok=>{ if(box.checked) return ok(); err.textContent=T.confirmError; box.setAttribute('aria-invalid','true'); box.focus(); err.scrollIntoView({block:'nearest'}); }];
+}
+/* Someone who left partway can pick up at the start of that part. */
+function sResume(){
+  const p=place.get(); if(!p) return sSetup();
+  const [ask,err,check]=parked();
+  show('dark',[ logo(), h1('Welcome back'), el('p',{text:'You left off in Part '+p.part+' of 5: '+STAGES[p.part-1]+'.'}), el('p',{text:'Your place is saved only on this device.'}), ask, err ],
+    [ btn('Continue the story',()=>check(()=>place.resume(p))), btn('Start over',()=>{ place.drop(); go(sSetup); },true) ]);
 }
 /* The setup and the parked check, kept off the title page. */
 function sSetup(){
-  const box=el('input',{type:'checkbox',id:'parked','aria-describedby':'parked-error',onchange:()=>{ if(box.checked){ err.textContent=''; box.removeAttribute('aria-invalid'); } }});
-  const err=el('p',{id:'parked-error',class:'error',role:'alert'});
-  show('dark',[ logo(), h1('Before you start'), el('img',{class:'beforepic',src:'stills/before.jpg',width:1080,height:620,alt:'A suburban street on a rainy night. The houses have holiday lights, and a black car is parked in front.'}), el('p',{text:T.scene}), el('p',{class:'inspired',text:T.inspired}), el('p',{class:'safety',text:T.opening}), el('label',{class:'confirm',for:'parked'},box,el('span',{text:T.confirm})), err ],
-    [ btn('Start the story',()=>{ if(box.checked) return go(sCar); err.textContent=T.confirmError; box.setAttribute('aria-invalid','true'); box.focus(); err.scrollIntoView({block:'nearest'}); }) ]);
+  const [ask,err,check]=parked();
+  show('dark',[ logo(), h1('Before you start'), el('img',{class:'beforepic',src:'stills/before.jpg',width:1080,height:620,alt:'A suburban street on a rainy night. The houses have holiday lights, and a black car is parked in front.'}), el('p',{text:T.scene}), el('p',{text:T.practice}), el('p',{class:'inspired',text:T.inspired}), el('p',{class:'safety',text:T.opening}), ask, err ],
+    [ btn('Start the story',()=>check(()=>go(sCar))) ]);
 }
 /* Choose the car. Both cars are drawn here, so they stay sharp at any size and can drive off. */
 const wheelArt=(x,ev)=>'<g transform="translate('+x+' 168)"><circle r="28" fill="#0a0b0c"/><circle r="26" fill="none" stroke="#2b2f34" stroke-width="2"/><g class="spin">'+(ev
@@ -647,10 +679,10 @@ const CARART={
 };
 const carSvg=id=>'<g class="ride"><circle cx="98" cy="168" r="33.500" fill="#06090d"/><circle cx="291" cy="168" r="33.500" fill="#06090d"/><g transform="translate(0 16.800) scale(1 .9)">'+CARART[id]+'</g>'+wheelArt(98,id==='ev')+wheelArt(291,id==='ev')+'</g>';
 const STAGE=id=>{ const c=id==='ev'?'#7CC4EA':'#E13F24', lamp=id==='ev'?'#dff3ff':'#ffdc9c';
-  return '<svg viewBox="0 0 390 232" aria-hidden="true"><defs><linearGradient id="gasbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f55"/><stop offset=".45" stop-color="#1d1f22"/><stop offset="1" stop-color="#0d0e10"/></linearGradient><linearGradient id="evbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ea"/><stop offset=".5" stop-color="#3A8DC0"/><stop offset="1" stop-color="#1d5f8c"/></linearGradient><linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#15385c"/></linearGradient><linearGradient id="spot1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+lamp+'" stop-opacity=".85"/><stop offset="1" stop-color="'+lamp+'" stop-opacity="0"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity=".12"/></radialGradient></defs>'
+  return '<svg preserveAspectRatio="xMidYMax slice" viewBox="0 0 390 232" aria-hidden="true"><defs><linearGradient id="gasbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f55"/><stop offset=".45" stop-color="#1d1f22"/><stop offset="1" stop-color="#0d0e10"/></linearGradient><linearGradient id="evbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ea"/><stop offset=".5" stop-color="#3A8DC0"/><stop offset="1" stop-color="#1d5f8c"/></linearGradient><linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#15385c"/></linearGradient><linearGradient id="spot1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+lamp+'" stop-opacity=".85"/><stop offset="1" stop-color="'+lamp+'" stop-opacity="0"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity=".12"/></radialGradient></defs>'
   +'<rect width="390" height="232" fill="url(#bay)"/><path d="M0 150H390M0 168H390M0 192H390M0 222H390M195 150V232M150 150L70 232M240 150L320 232M105 150L-50 232M285 150L440 232M60 150L-170 232M330 150L560 232" stroke="'+c+'" stroke-width="1" opacity=".35"/><path d="M84 0H140L250 190H20Z M250 0H306L370 190H140Z" fill="url(#spot1)"/>'
   +'<ellipse cx="195" cy="203" rx="186" ry="23" fill="#050c15"/><ellipse cx="195" cy="197" rx="186" ry="23" fill="#0c1826"/><ellipse cx="195" cy="197" rx="184" ry="22" fill="url(#disc)"/><ellipse class="ring" cx="195" cy="197" rx="184" ry="22" fill="none" stroke="'+c+'" stroke-width="4"/><ellipse cx="195" cy="196" rx="158" ry="9" fill="#000" opacity=".6"/>'
-  +'<g class="flakes" fill="#fff"><circle cx="14" cy="66" r="2.500"/><circle cx="72" cy="88" r="1.800"/><circle cx="170" cy="28" r="2.200"/><circle cx="222" cy="50" r="1.600"/><circle cx="330" cy="34" r="2.600"/><circle cx="366" cy="82" r="1.900"/><circle cx="292" cy="62" r="1.500"/><circle cx="18" cy="118" r="2"/></g>'
+  +'<g class="flakes" fill="#fff"><circle cx="26" cy="94" r="2"/><circle cx="72" cy="88" r="1.800"/><circle cx="196" cy="58" r="2"/><circle cx="222" cy="50" r="1.600"/><circle cx="322" cy="84" r="2"/><circle cx="366" cy="82" r="1.900"/><circle cx="292" cy="62" r="1.500"/><circle cx="18" cy="118" r="2"/></g>'
   +'<path class="beam" d="M350 128 L420 112 V176 L352 142Z" fill="url(#lamp)"/>'+carSvg(id)+'</svg>'; };
 /* Facts on the cards: NHTSA winter driving tips. */
 const CARS={
@@ -660,7 +692,7 @@ const CARS={
 function sCar(){
   at(1,.04);
   const stage=el('div',{class:'stage',role:'img'}), plate=el('div',{class:'plate'}), facts=el('dl',{class:'carfacts'}), said=el('p',{class:'sronly',role:'status'});
-  const picks=Object.entries(CARS).map(([id,c])=>{ const b=el('button',{type:'button',class:'carpick '+id,onclick:()=>{ if(car===id) return; car=id; paint(); said.textContent=c.name+', '+c.kind.toLowerCase()+'. '+c.facts.map(f=>f.join(': ')).join('. ')+'.'; }}), i=el('span',{class:'mini','aria-hidden':'true'}); i.innerHTML='<svg viewBox="20 56 350 146">'+carSvg(id)+'</svg>'; b.append(i,el('b',{text:c.name}),el('span',{text:c.kind})); return b; });
+  const picks=Object.entries(CARS).map(([id,c])=>{ const b=el('button',{type:'button',class:'carpick '+id,onclick:()=>{ if(car===id) return; car=id; paint(); said.textContent=c.name+', '+c.kind.toLowerCase()+'. '+c.facts.map(f=>f.join(': ')).join('. ')+'.'; }}), i=el('span',{class:'mini','aria-hidden':'true'}); i.innerHTML='<svg preserveAspectRatio="xMidYMax slice" viewBox="20 56 350 146">'+carSvg(id)+'</svg>'; b.append(i,el('b',{text:c.name}),el('span',{text:c.kind})); return b; });
   const take=btn('',()=>{ if(calm.matches) return go(sTodo); take.disabled=true; stage.classList.add('off'); setTimeout(()=>{ if(stage.isConnected) go(sTodo); },900); });
   const paint=()=>{ const c=CARS[car]; stage.className='stage '+car; stage.innerHTML=STAGE(car); stage.setAttribute('aria-label',c.alt);
     plate.replaceChildren(el('span',{class:'pname',text:c.name}),el('span',{class:'pkind',text:c.kind}));
@@ -670,7 +702,7 @@ function sCar(){
   paint();
 }
 /* A phone home screen. Reminders and Calendar open in place. Weather carries the alert and moves the story on. */
-const calIcon=()=>{ const i=el('span',{class:'wicon c','aria-hidden':'true'}); i.innerHTML='<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M8 14h2M14 14h2M8 17h2" stroke="#fff" stroke-width="2"/></svg>'; return i; };
+const calIcon=()=>{ const i=el('span',{class:'wicon c','aria-hidden':'true'}); i.innerHTML='<svg preserveAspectRatio="xMidYMax slice" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M8 14h2M14 14h2M8 17h2" stroke="#fff" stroke-width="2"/></svg>'; return i; };
 function sTodo(){
   at(1,.12);
   const done=by([0,3,4],[0,3]); /* already finished, so the list points at what is left */
@@ -827,7 +859,7 @@ function sSite(){
     el('div',{class:'page'},
       siteHead(),
       el('div',{class:'sitehero promo'}, h1('Winter Emergency Kit Essentials'), badge()),
-      el('p',{class:'siteline',text:'What you keep in the car matters most when you cannot drive any farther.'}),
+      el('p',{class:'siteline',text:'Keep these items in your car in case you get stuck in the snow.'}),
       el('section',{class:'tips','aria-labelledby':'tipsh'}, el('h2',{id:'tipsh',text:'Winter driving tips'}),
         TIPS.map(([p,t,d])=>el('details',{name:'tips'},el('summary',{},el('img',{src:'stills/tip-'+p+'.jpg',alt:'',width:56,height:56}),el('span',{text:t})),el('p',{text:d})))),
       el('section',{class:'ad','aria-labelledby':'adh'}, el('img',{src:'stills/ad.jpg',alt:'A garage shelf of winter items beside an open car trunk.'}),
@@ -874,11 +906,11 @@ function sPacking(again){
 /* Results: the score with the first card, then one short card at a time so each reason gets read. */
 const tipBox=t=>el('p',{class:'tipbox'},el('b',{text:'Tip: '}),t);
 function sResults(title,sum,cards,next,redo,tip){
-  const top=[h1(title),el('p',{class:'summary',text:sum})], box=el('div'); let i=0;
+  const top=[h1(title),el('p',{class:'summary',text:sum})], box=el('div'), left=cards.filter(c=>!c.tag).length; let i=0;
   const card=()=>{
     const c=cards[i], last=i===cards.length-1;
     if(i) top.forEach(n=>n.remove());
-    box.replaceChildren(el('p',{class:'step',text:(c.tag||'You left this out')+(cards.length>1?', '+(i+1)+' of '+cards.length:'')}), el('div',{class:'why1'+(c.scene?' scene':'')},(c.imgs||[c.img]).map(src=>el('img',{src,alt:''}))), el(i?'h1':'h2',{text:c.head}), el('p',{text:c.why}));
+    box.replaceChildren(el('p',{class:'step',text:c.tag||'You left this out'+(left>1?', '+(i+1)+' of '+left:'')}), el('div',{class:'why1'+(c.scene?' scene':'')},(c.imgs||[c.img]).map(src=>el('img',{src,alt:''}))), el(i?'h1':'h2',{text:c.head}), el('p',{text:c.why}));
     if(last&&tip) box.append(tipBox(tip));
     dock.replaceChildren(btn(last?'Continue':'Next',()=>{ if(last) return go(next); i++; card(); view.scrollTop=0; focusOn(box.querySelector('h1')); }), ...(redo&&(last||!i)?[btn('Pack again',redo,true)]:[]));
   };
@@ -890,25 +922,27 @@ const listed=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.
 function sPacked(missed){
   at(2,.62);
   const n=KIT.length-missed.length; trunkDone=!missed.length; packedCount=n;
-  sResults(missed.length?'Good start':'Great work','You packed '+(missed.length?n+' of the':'all')+' 10 kit items.',
-    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})), n?sShow:sWhy, missed.length?()=>go(()=>sPacking(true)):null,
-    'Some states suggest keeping your kit inside the car, in case the trunk jams or freezes shut.');
+  sResults(!missed.length?'Great work':n?'Good start':'No kit items yet','You packed '+(missed.length?n+' of the':'all')+' 10 kit items.',
+    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Some states suggest keeping your kit inside the car, in case the trunk jams or freezes shut.',img:'stills/packing.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null);
 }
 /* Send the packing list to Jordan, who writes back about the shovel. Nothing is really sent. */
+const THANKS='Thanks for doing that! ';
 function sShow(){
   at(2,.7);
   const said=el('p',{class:'sronly',role:'status'}), items=KIT.filter(k=>kit.has(k.id)).map(k=>k.label.toLowerCase());
+  /* Jordan's text carries the charging news, so it arrives whatever they packed, and even if they skip sending. */
+  const reply=thanks=>{
+    const body=(by('',T.jordanCharge)+(kit.has('shovel')?T.jordanPack:T.jordanAsk).replace(by('',THANKS),'')).replace(thanks?'':THANKS,items.length?'':'We still have time. ');
+    dock.replaceChildren(el('button',{type:'button',class:'banner drop',onclick:()=>go(sWhy)}, el('span',{class:'icon green','aria-hidden':'true'}), el('span',{class:'grow'}, el('span',{class:'from'},'Messages ',el('span',{text:'now'})), el('b',{text:'Jordan'}), el('span',{class:'body',text:items.length?body:body.replace('shovel too?','shovel?')}))));
+    said.textContent='New message from Jordan.';
+  };
   const send=btn('Send to Jordan',()=>{
-    const me=el('p',{class:'bubble me',text:'The trunk is packed for tonight: '+listed(items)+'.'});
+    const me=el('p',{class:'bubble me',text:items.length?'The trunk is packed for tonight: '+listed(items)+'.':"I haven't packed the winter kit yet."});
     box.replaceChildren(me); dock.replaceChildren(); focusOn(me);
-    setTimeout(()=>{
-      if(!me.isConnected) return;
-      dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sWhy)}, el('span',{class:'icon green','aria-hidden':'true'}), el('span',{class:'grow'}, el('span',{class:'from'},'Messages ',el('span',{text:'now'})), el('b',{text:'Jordan'}), el('span',{class:'body',text:by('',T.jordanCharge)+(kit.has('shovel')?T.jordanPack:T.jordanAsk).replace(by('','Thanks for doing that! '),'')}))));
-      said.textContent='New message from Jordan.';
-    },1500);
+    setTimeout(()=>{ if(me.isConnected) reply(items.length>0); },1500);
   });
-  const box=el('div',{}, el('p',{text:'Send Jordan a list of the kit items you packed.'}), el('ul',{class:'list'},items.map(t=>el('li',{text:t[0].toUpperCase()+t.slice(1)}))));
-  show('light',[ h1('Show Jordan what you packed'), box, said ],[ send, btn('Skip',()=>go(sWhy),true) ]);
+  const box=items.length?el('div',{}, el('p',{text:'Send Jordan a list of the kit items you packed.'}), el('ul',{class:'list'},items.map(t=>el('li',{text:t[0].toUpperCase()+t.slice(1)})))):el('div',{}, el('p',{text:'Let Jordan know you have not packed the kit yet.'}));
+  show('light',[ h1(items.length?'Show Jordan what you packed':'Text Jordan'), box, said ],[ send, btn('Skip',()=>reply(false),true) ]);
 }
 /* One item, one reason: the learner says what it is for before the drive. */
 const WHYGAS=[
@@ -989,9 +1023,9 @@ const MAP='<svg viewBox="0 0 390 400" preserveAspectRatio="none" aria-hidden="tr
 /* Miles: rome2rio.com, Baltimore to Providence 362 and Baltimore to Hyannis 429, read Dec 25, 2026. The snow delay is made up. */
 /* Two ways to go. The roads are real. The times, traffic and snow are made up. */
 const WAYS=[
-  {id:'coast',name:'I-95, coast',time:'9 hr 10 min',arrive:'Arrive around 8:40 AM',warn:'Snow and slow traffic in Connecticut.',
+  {id:'coast',name:'I-95, coast',time:'9 hr 10 min',arrive:'Arrive at 8:40 AM at the earliest.',warn:'Snow and slow traffic in Connecticut.',
     steps:[['\u2191','Take I-95 north to Providence, Rhode Island'],['\u2192','Take I-195 east, then Route 25 east'],['\u2191','Cross the Bourne Bridge onto Cape Cod']]},
-  {id:'inland',name:'I-84, inland',time:'10 hr 20 min',arrive:'Arrive around 9:50 AM',warn:'Heavier snow in the hills, and more hours of driving in it.',
+  {id:'inland',name:'I-84, inland',time:'10 hr 20 min',arrive:'Arrive at 9:50 AM at the earliest.',warn:'Heavier snow in the hills, and more hours of driving in it.',
     steps:[['\u2191','Take I-95 north, then I-287 to I-84 east'],['\u2192','Take I-84 east through Hartford, Connecticut, to I-90 east'],['\u2192','Take I-495 south to Cape Cod']]}
 ];
 /* Rechecking on the way. NHTSA, Winter Driving Tips; NWS, weather.gov/wrn/getting-traction. The updated alert is made up. */
@@ -1009,7 +1043,7 @@ function sStop(){
 /* The steps open in a pop-up, so they are never cut off under the map. */
 function showSteps(w,from){
   const d=el('dialog',{class:'pop steps','aria-labelledby':'stepsh'});
-  d.append(el('h2',{id:'stepsh',tabindex:'-1',text:w.name}), el('p',{text:w.time+'. '+w.arrive+', without stops.'}), el('ol',{},w.steps.map(([a,t])=>el('li',{},el('span',{class:'arrow','aria-hidden':'true',text:a}),el('span',{},t)))), btn('Back to the map',()=>d.close()));
+  d.append(el('h2',{id:'stepsh',tabindex:'-1',text:w.name}), el('p',{text:w.time+' of driving, plus stops.'}), el('ol',{},w.steps.map(([a,t])=>el('li',{},el('span',{class:'arrow','aria-hidden':'true',text:a}),el('span',{},t)))), btn('Back to the map',()=>d.close()));
   d.addEventListener('close',()=>{ d.remove(); from.focus({preventScroll:true}); }); d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
   device.append(d); d.showModal(); d.querySelector('h2').focus();
 }
@@ -1021,10 +1055,12 @@ function sMap(){
   let picked;
   const btns=WAYS.map(w=>{ const b=el('button',{type:'button',class:'waybtn','aria-pressed':'false',onclick:()=>{
       picked=w; btns.forEach(o=>o.setAttribute('aria-pressed',String(o===b))); map.className='mapbox '+w.id; seen.add(w.id);
-      detail.replaceChildren(el('p',{class:'mapwarn'},el('b',{text:w.arrive+', without stops. '}),w.warn), car==='ev'?el('p',{class:'chargenote',text:T.charge}):'', el('button',{type:'button',class:'stepsbtn',text:'See the steps',onclick:e=>showSteps(w,e.currentTarget)}));
-      if(seen.size===2 && !dock.children.length) dock.append(btn('Take this route',take));
+      detail.replaceChildren(el('p',{class:'mapwarn'},el('b',{text:w.arrive+' '}),w.warn), el('p',{class:'chargenote',text:by(T.gasStops,T.charge)}), el('button',{type:'button',class:'stepsbtn',text:'See the steps',onclick:e=>showSteps(w,e.currentTarget)}));
+      if(seen.size===2) dock.replaceChildren(btn('Take this route',take));
     }}, el('b',{class:'eta',text:w.time}), el('span',{text:w.name})); return b; });
-  const take=()=>{ if(picked.id==='coast') return go(sStop); detail.prepend(el('p',{class:'pick',text:T.inland})); };
+  /* The inland route is a poor choice tonight, but it is theirs to make. The drive changes to match. */
+  const leave=()=>{ way=picked.id; go(sStop); };
+  const take=()=>{ if(picked.id==='coast') return leave(); const ask=el('p',{class:'pick',text:T.inland}); detail.replaceChildren(ask); dock.replaceChildren(btn('Take I-84',leave),btn('Compare again',()=>btns[0].click(),true)); focusOn(ask); };
   show('light map',[ map, el('div',{class:'sheet'}, h1('Directions to Cape Cod','maphead'), el('p',{class:'etasub',text:T.compare}), el('div',{class:'ways',role:'group','aria-label':'Routes'},btns), detail) ]);
 }
 /* Scenes: the picture takes over the screen and the narration moves one part at a time. */
@@ -1040,7 +1076,7 @@ const PIC={
 };
 /* The story in order: heading, picture and words for each screen. */
 const SCENES={
-  drive:{title:'On the road',list:a=>[['drive',a?T.driveNarrAlt:T.driveNarr],['slide',slideParts(a)[0]]],next:a=>go(()=>sSkid(a))},
+  drive:{title:'On the road',list:a=>[['drive',a?T.driveNarrAlt:way==='inland'?T.driveNarrInland:T.driveNarr],['slide',slideParts(a)[0]]],next:a=>go(()=>sSkid(a))},
   strand:{title:'Stranded',list:a=>[['stuck',strandParts(a)[0]]],next:a=>go(()=>sSteps(a))}
 };
 /* The electric car has its own copy of every picture that shows the car. */
@@ -1051,7 +1087,7 @@ function sceneShell(key,panel,actions,opt={}){
 }
 function setPic(key,cls){ const [img,pos,alt]=PIC[key]; view.querySelectorAll('.scenepic img').forEach(i=>{ i.src=still(img); }); const s=view.querySelector('.shot'); s.style.objectPosition=pos; s.alt=alt; s.className='shot '+(cls||''); }
 function sScene(key,alt,i){
-  key==='drive'?at(4,i?.54:.28):at(5,.15);
+  key==='drive'?at(4,i?.54:.28):at(5,.15,alt);
   const s=SCENES[key], parts=s.list(alt), [pic,text]=parts[i], first=key==='drive'||key==='strand';
   sceneShell(pic,[ h1(alt&&first?'What if you got stuck?':s.title, i?'sronly':''), el('p',{text}) ],
     [ btn('Continue',()=> key==='drive'&&i===0 ? go(()=>sFollow(alt)) : i+1<parts.length ? go(()=>sScene(key,alt,i+1)) : s.next(alt)) ], {shot:pic==='slide'?'skid':''});
@@ -1189,7 +1225,7 @@ function sClose1(){
   const said=el('p',{class:'owncount',role:'status'});
   const tell=()=>{ said.textContent=own.size?(own.size===1?'1 item':own.size+' items')+' to pack. Your list goes in the text you can send yourself.':''; };
   tell();
-  show('dark',[ lights(), logo(), h1('Before your own trip'), el('ul',{class:'list'},T.close1.filter(t=>!/winter kit/.test(t)).map(t=>el('li',{text:t}))),
+  show('dark',[ lights(), logo(), h1('Before your own trip'), el('img',{class:'realpic',src:'stills/photo-scrape.jpg',width:1100,height:688,alt:'Gloved hands scrape ice off a windshield.'}), el('ul',{class:'list'},T.close1.filter(t=>!/winter kit/.test(t)).map(t=>el('li',{text:t}))),
     el('h2',{id:'ownh',text:'What is your car missing?'}), el('p',{text:'Select each item you do not have in your car yet.'}),
     el('div',{class:'own',role:'group','aria-labelledby':'ownh'},CARKIT.map(([id,name])=>{ const b=el('button',{type:'button',class:'ownbtn','aria-pressed':String(own.has(id)),onclick:()=>{ own.has(id)?own.delete(id):own.add(id); b.setAttribute('aria-pressed',String(own.has(id))); tell(); }}, el('img',{src:pic(id),alt:''}), el('span',{text:name})); return b; })),
     el('h2',{id:'triph',text:'Who is on your trip?'}), el('p',{text:'Select any that fit. Each one adds an item to your list.'}),
@@ -1197,8 +1233,9 @@ function sClose1(){
     [ btn('Next',()=>go(sClose2)) ]);
 }
 function sClose2(){
-  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), el('p',{text:'Waymark Roadside is here if you need a hand.'}), keepCard(), $('extras') ],
-    [ btn('Start over',()=>{ trail.length=0; own.clear(); go(sStart); },true), btn('Exit',()=>go(sExit)) ]);
+  place.drop(); /* the story is finished */
+  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), el('p',{text:'Waymark Roadside can help if you get stuck.'}), keepCard(), $('extras') ],
+    [ btn('Start over',()=>{ trail.length=0; own.clear(); place.drop(); go(sStart); },true), btn('Exit',()=>go(sExit)) ]);
 }
 /* Two optional ratings. Each tap is counted once by the site's visit counter, with no name attached.
    The counter is only on the live page, so nothing is counted in a preview. */
@@ -1214,7 +1251,7 @@ function rateRow([id,q,low,high]){
   paint();
   return el('section',{class:'rating'}, el('h2',{id:'q-'+id,text:q}), row, el('div',{class:'ends','aria-hidden':'true'},el('span',{text:'1 '+low}),el('span',{text:'5 '+high})), said);
 }
-function sExit(){ show('dark end',[ badge(), h1('You are all done'), el('p',{text:'If you have a moment, select a number for each question. Ratings are optional and anonymous.'}), ...RATE.map(rateRow), el('section',{class:'rating tellme'}, el('h2',{text:'Have more to share?'}), el('p',{text:'Feel free to send feedback.'}), el('div',{class:'tellbtns'}, el('a',{class:'btn secondary',href:'mailto:laidman.amber@gmail.com?subject='+encodeURIComponent('Feedback on '+TITLE),text:'Email'}), el('a',{class:'btn secondary',href:'https://www.linkedin.com/in/amber-laidman/',target:'_blank',rel:'noopener'},'LinkedIn',el('span',{class:'sronly',text:' (opens in a new tab)'})))), el('p',{class:'bye',text:'You can close this page now.'}) ]); }
+function sExit(){ show('dark end',[ el('img',{class:'realpic',src:'stills/photo-heart.jpg',width:1100,height:603,alt:'A heart drawn in the snow on a car window.'}), h1('You are all done'), el('p',{text:'If you have a moment, select a number for each question. Ratings are optional and anonymous.'}), ...RATE.map(rateRow), el('section',{class:'rating tellme'}, el('h2',{text:'Have more to share?'}), el('p',{text:'Feel free to send feedback.'}), el('div',{class:'tellbtns'}, el('a',{class:'btn secondary',href:'mailto:laidman.amber@gmail.com?subject='+encodeURIComponent('Feedback on '+TITLE),text:'Email'}), el('a',{class:'btn secondary',href:'https://www.linkedin.com/in/amber-laidman/',target:'_blank',rel:'noopener'},'LinkedIn',el('span',{class:'sronly',text:' (opens in a new tab)'})))), el('p',{class:'bye',text:'You can close this page now.'}) ]); }
 const held=hold.get();
 if(held&&Array.isArray(held.own)){ own=new Set(held.own); car=held.car==='ev'?'ev':'gas'; trail.push(sStart,sClose1); go(sClose2); hold.set(); } else go(sStart);
 </script>
