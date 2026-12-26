@@ -43,7 +43,7 @@
   .device{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:var(--black)}
   .topbar{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:env(safe-area-inset-top) .4rem 0}
   /* A line under the bar once the screen is scrolled, to match the one above the bottom button. */
-  .topbar{position:relative;z-index:1;box-shadow:0 1px 0 transparent}.scrolled .topbar{box-shadow:0 1px 0 rgba(140,140,140,.75)}.scrolled .tracker{padding-bottom:.25rem}
+  .topbar{position:relative;z-index:1;box-shadow:0 1px 0 transparent}.scrolled .topbar{box-shadow:0 1px 0 rgba(140,140,140,.75)}
   .back{width:48px;height:48px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:.6rem;display:flex;align-items:center;justify-content:center}
   .back[hidden]{display:flex;visibility:hidden}
   .back svg{width:24px;height:24px}
@@ -106,6 +106,9 @@
   .tipbox{margin-top:1.2rem;padding:.8rem 1rem;border-left:4px solid var(--orange);border-radius:.4rem;background:#0F2945}
   .msg-head{text-align:center;font-size:1.05rem;font-family:inherit;margin:0 0 .8rem}
   .bubble{background:#dcdce2;color:#111;border-radius:1.2rem 1.2rem 1.2rem .3rem;padding:.7rem .95rem;max-width:86%;margin:0 0 .7rem}
+  .snowtips{list-style:none;margin:0;padding:.2rem 1rem 1rem}.snowtips li{border-top:1px solid #c4c4c9;padding:1rem 0}.snowtips li:first-child{border:0}.snowtips h2{margin:0 0 .3rem}.snowtips p{margin:0}.snowtips .from{font-size:.875rem;color:#55555c;margin-top:.35rem}
+  .textsays,.textwhy{border-left:4px solid var(--red);padding-left:.8rem;margin:0 0 .9rem}.textsays:empty{display:none}.textwhy{border-color:#0F2945}
+  .reply.no{opacity:1;border-color:#8a8a8a;background:#ececf0;color:#55555c;text-decoration:line-through;cursor:default}
   .bubble.me{background:#0F2945;color:#fff;border-radius:1.2rem 1.2rem .3rem 1.2rem;margin-left:auto;width:fit-content}
   .reply{display:block;width:100%;min-height:48px;text-align:left;padding:.65rem .95rem;border:2px solid #0F2945;background:#fff;color:#0F2945;font-weight:700;font-size:1rem;border-radius:1.3rem;cursor:pointer;margin:0 0 .55rem}
   .dark .reply{background:var(--card);color:var(--gray);border-color:#8a8a8a;border-radius:.7rem}
@@ -275,7 +278,7 @@
   .list{margin:0 0 1rem;padding-left:1.2rem}.list li{margin:.5rem 0}
 
   /* Progress tracker: an ice scraper clears the frost as the parts go by. */
-  .tracker{flex:1;min-width:0;padding:.35rem 1.9rem .55rem .3rem}.tracker[hidden]{display:none}
+  .tracker{flex:1;min-width:0;padding:.35rem 1.9rem .35rem .3rem}.tracker[hidden]{display:none}
   .tracker p{margin:0 0 .45rem;font-weight:700;font-size:.95rem;line-height:1.3}
   .tracked .status{display:none!important}
   .ice{--at:0;position:relative;height:20px}
@@ -412,6 +415,8 @@
         <li><a href="https://www.nhtsa.gov/winter-driving-tips" target="_blank" rel="noopener">National Highway Traffic Safety Administration (NHTSA), Winter Driving Tips<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.mass.gov/info-details/in-case-you-are-stranded-while-driving-in-the-winter" target="_blank" rel="noopener">Commonwealth of Massachusetts, stranded while driving in the winter<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.mass.gov/service-details/safe-winter-driving-tips" target="_blank" rel="noopener">Commonwealth of Massachusetts, safe winter driving tips<span class="sronly"> (opens in a new tab)</span></a></li>
+        <li><a href="https://dmv.ri.gov/node/1306" target="_blank" rel="noopener">Rhode Island Division of Motor Vehicles, driving in inclement weather<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.nsc.org/community-safety/safety-topics/seasonal-safety/winter-safety/driving" target="_blank" rel="noopener">National Safety Council, winter driving<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.safetyandhealthmagazine.com/articles/25746-drivers-do-you-know-the-three-second-rule" target="_blank" rel="noopener">National Safety Council, Safety+Health magazine, following distance<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/" target="_blank" rel="noopener">Consumer Reports, winter driving tips<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -445,10 +450,12 @@ const T = {
   jordanPack: "Thanks for doing that! Why do we need a snow shovel?",
   jordanCharge: "Thanks for doing that! I raised the charge limit for our long drive, and the car is charging now. ", /* Tesla Model 3 manual, High Voltage Battery Information: save a 100% charge for long drives */
   jordanAsk: "Thanks for doing that! Do we need a snow shovel too?",
-  jordanThanks: "Good to know. The party is soon, so let's get ready.",
+  jordanThanks: "Good to know.",
   schedule: ["Holiday party, 5:30 PM","Tonight: leave, 11:30 PM","Tonight: drive to Cape Cod, about 9 hours"],
   rainHome: "Rain tonight",
   routeWeather: "You should pass New York around 3 AM and Providence around 7 AM, then arrive around 9 AM. Open each place to check the weather.",
+  driverThanks: "Thanks, I feel better now.",
+  driverReady: "I'd like that. The party is soon, so let's get ready.",
   jordan: "Did you see the weather alert for Cape Cod? The snow could start before we get there.",
   reply: "I saw it. I'll look up what we need in the car.",
   query: "winter kit for the car",
@@ -473,45 +480,50 @@ const T = {
   /* Advisory meaning: National Weather Service, weather.gov/ffc/exampleWSWwwa */
   advisory: "There is no advisory at home, but there is one where you are going. The National Weather Service uses an advisory like this when snow will make travel difficult. Expect slippery roads and poor visibility.",
   traffic: "Snow covers the main roads in Connecticut and Rhode Island, with icy spots. Traffic is slow on I-95 in Connecticut, so allow extra time.",
-  leave: "You and Jordan get in the car. Jordan drives first so you can sleep. Before you leave, you look up the directions.",
+  leave: "You and Jordan get in the car. You drive first so Jordan can sleep. Before you leave, you look up the directions.",
   /* Tank: NHTSA winter driving tips. Battery: Tesla Model 3 owner's manual, Cold Weather Best Practices. */
   tank: "The tank is full. NHTSA says to keep it close to full whenever possible.",
   battery: "Jordan's Tesla is charged. It is a long drive, so you will stop to charge along the way. The owner's manual says cold weather can increase how much energy the car uses, so you may need to charge more often.",
   charge: "Charging stops add time. Tesla's Trip Planner picks them for you.",
   gasStops: "Stops for gas, food and rest add time.",
-  stopEv: "You stop at a charging station in Connecticut. While the car charges, you trade places with Jordan, who has been driving while you slept. You open the weather app again.",
+  stopEv: "You stop at a charging station in Connecticut. While the car charges, you trade places with Jordan, who slept while you drove. You open the weather app again.",
   mapAlt: "A map with two routes from Baltimore to Cape Cod. One follows the coast past New York and Providence. The other goes inland through Hartford.",
   compare: "Compare both routes, then choose one.",
   inland: "This route is longer, and the snow is heavier in the hills. Do you still want to take it?",
   riley: "We really want to see you, but I don't want you getting stuck out there. You can leave in the morning if tonight is too much.",
   q2: "What do you text back?",
-  stop: "You stop at a rest area in Connecticut to trade places with Jordan, who has been driving while you slept. While you are parked, you open the weather app again.",
+  stop: "You stop at a rest area in Connecticut to trade places with Jordan, who slept while you drove. While you are parked, you open the weather app again.",
   stopAlert: "Snow is now expected to be heavier and to last until 4 AM Friday. Plan on slippery roads and limited visibility.",
   stopWhy: "NHTSA says to plan time on longer trips to stop, stretch, eat and check your phone. The National Weather Service says road conditions can change rapidly.",
-  driveNarr: "It is 5:30 AM, and you are driving. Your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
-  driveNarrInland: "It is 5:30 AM, and you are driving. You chose the inland route, and the snow is heavier here in the hills. Your directions took you off I-84 to get around the traffic. Jordan's family is still more than four hours away, and the road is dark.",
-  driveNarrAlt: "If you had gone, this could have happened. It is 5:30 AM, and your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
+  driveNarr: "It is 5:30 AM. Jordan is driving, and you are awake to help. Your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
+  driveNarrInland: "It is 5:30 AM. Jordan is driving, and you are awake to help. You chose the inland route, and the snow is heavier here in the hills. Your directions took you off I-84 to get around the traffic. Jordan's family is still more than four hours away, and the road is dark.",
+  driveNarrAlt: "If you had gone, this could have happened. It is 5:30 AM. Jordan is driving, and you are awake to help. Your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
   driveAlt: "A dark, snowy road between tall pine trees. The lights of another vehicle are far ahead.",
   slideNarr: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
   slideNarrAlt: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
   slideAlt: "A dark, icy road curves into fog between snow-covered trees.",
   /* Both moves: Consumer Reports, 'Steer into a slide' (register row C11, page read Dec 25, 2026) */
   skidPress: "The wheels spin instead of rolling, so they have even less grip, and the back keeps sliding to the left. Try again.",
-  skidEase: "You ease off the accelerator, as Consumer Reports advises. The engine stops spinning the wheels, which gives them a chance to grip. The back is still sliding to the left.",
+  skidEase: "Jordan eases off the accelerator, as Consumer Reports advises. The engine stops spinning the wheels, which gives them a chance to grip. The back is still sliding to the left.",
   /* Tesla Model 3 owner's manual, Braking and Stopping */
-  skidEaseEv: "You ease off the accelerator, as Consumer Reports advises, and the wheels get a chance to grip. In a Tesla, lifting your foot also slows the car. Tesla says that can make the tires lose traction on snow or ice, so lift it smoothly. The back is still sliding to the left.",
+  skidEaseEv: "Jordan eases off the accelerator, as Consumer Reports advises, and the wheels get a chance to grip. In a Tesla, lifting a foot off the accelerator also slows the car. Tesla says that can make the tires lose traction on snow or ice, so it is best to lift it smoothly. The back is still sliding to the left.",
   skidRight: "The back keeps sliding to the left. That slide has already turned the front of the car to the right. Steering right turns it even farther from where the car is going, so the wheels keep sliding. Try again.",
   skidLeft: "When the back slides left, the front of the car turns right. Steering left points the front wheels the way the car is moving, so they can roll instead of slide and have more grip. Consumer Reports gives the same steering advice for a slide in a turn.",
+  /* Speed. Posted limits are for dry pavement: mass.gov, Safe winter driving tips. Well below the posted limit: Rhode Island DMV, Driving in Inclement Weather. Both read Dec 26, 2026. The speeds are story details. */
+  speedNarr: "The speed limit is 50, and Jordan is driving 35. A car comes up close behind you. Jordan asks, 'Should I speed up?'",
+  speedLimit: "Posted speed limits are for dry pavement, and this road has snow on it. Try again.",
+  speedMatch: "Going faster to please another driver makes it harder to stop. NHTSA says a car is already harder to control and stop on snowy roads. Try again.",
+  speedStay: "Jordan stays at 35. The Rhode Island DMV says to drive well below the posted speed limit in winter weather. The other driver passes you and is now the car ahead.",
   /* Space: National Safety Council winter driving page, '3 seconds, plus 1 second for every adverse condition'. Braking: Consumer Reports. Both read Dec 25, 2026. */
   gapRule: "How much space do you need? The National Safety Council says to start with 3 seconds and add 1 second for each bad condition.",
-  gapAsk: "Select each bad condition you are driving in.",
+  gapAsk: "Select each bad condition on this road.",
   notBad: "A straight road is not a bad condition, so it adds no time. Try again.",
   gap5: "You need at least 5 seconds between your car and the car ahead.",
   /* National Safety Council, Safety+Health magazine, Aug 9, 2024 */
   count: "To check, pick a post beside the road. When the car ahead passes it, count 'one thousand and one, one thousand and two' until you reach it.",
   brakeHard: "Consumer Reports says to avoid sudden braking on slippery roads, because driving smoothly helps your tires keep their grip. Try again.",
   brakeSteer: "Consumer Reports says to avoid sharp turns on slippery roads, because driving smoothly helps your tires keep their grip. Try again.",
-  brakeGentle: "You brake early and press gently, as Consumer Reports advises. The space you left gives you time to slow down.",
+  brakeGentle: "Jordan brakes early and presses gently, as Consumer Reports advises. The space ahead gives Jordan time to slow down.",
   q3: "You are still more than three hours from Jordan's family, and the snow is still falling.",
   strandNarr: "A few miles on, the tires spin and the car will not move. It is stuck in deep snow on a stretch of road you do not know. The road behind you is empty, no building is in sight, and your phone still shows a signal, with Jordan next to you.",
   strandNarrAlt: "You made the safer choice. A drive can still go wrong another day, so practice what to do. Imagine your car is stuck in deep snow on a stretch of road you do not know. The road behind you is empty, no building is in sight, and your phone still shows a signal, with Jordan next to you.",
@@ -1008,18 +1020,74 @@ function sWhy(){
   }}); opts.append(b); });
   show('dark',[ h1('Why the snow shovel?'), el('p',{text:'Snow is expected at Cape Cod until 1 AM Friday, and your drive is about 9 hours. If you get stuck on the way, why would you need the shovel?'}), el('div',{class:'why1'},el('img',{src:pic('shovel'),alt:''})), says, opts ]);
 }
-/* Jordan asked a question, so the learner answers it. A calendar reminder then moves the day along. */
+/* Jordan asked a question, so the learner answers it. Jordan will drive the snowy part and asks for advice. */
 function sBack(){
-  at(2,.92);
+  at(2,.86);
   const said=el('p',{class:'sronly',role:'status'}), log=el('div');
   const mine=(kit.has('shovel')?'':'Yes. ')+by('If we get stuck, we need it to clear snow from the exhaust pipe.','If we get stuck, we need it to clear snow from around the tires.');
   const me=el('p',{class:'bubble me',text:mine}); log.append(me);
   show('light',[ h1('Jordan','msg-head'), el('p',{class:'bubble',text:asked||(kit.has('shovel')?'Why do we need a snow shovel?':'Do we need a snow shovel?')}), log, said ]);
   setTimeout(()=>{ if(!me.isConnected) return; log.append(el('p',{class:'bubble',text:T.jordanThanks})); said.textContent='Jordan: '+T.jordanThanks; },2200);
-  setTimeout(()=>{ if(!me.isConnected) return;
-    dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sParty)}, calIcon(), el('span',{class:'grow'}, el('span',{class:'from'},'Calendar ',el('span',{text:'now'})), el('b',{text:T.schedule[0]}), el('span',{class:'body',text:'Starts in 30 minutes'}))));
-    said.textContent='Calendar reminder. '+T.schedule[0]+'. Starts in 30 minutes.';
+  setTimeout(()=>{ if(!me.isConnected) return; log.append(el('p',{class:'bubble',text:SNOWASK})); said.textContent='Jordan: '+SNOWASK;
+    const box=el('div',{},el('p',{class:'prompt',text:'Text Jordan back'}),el('button',{type:'button',class:'reply',text:CHECK(),onclick:()=>{ const mine=el('p',{class:'bubble me',text:CHECK()}); box.replaceChildren(mine); dock.replaceChildren(btn('Open the Waymark '+(app?'app':'website'),()=>go(sSnowTips))); focusOn(mine); }}));
+    log.append(box);
   },4600);
+}
+/* Jordan asks for advice on driving in snow before the choice to go or stay, so everyone practices it. Each step: Jordan's text (if any), the prompt, then [text, feedback, right].
+   Speed: mass.gov, Safe winter driving tips, and NHTSA. Space: NHTSA. Pedals: Consumer Reports. */
+const SNOWASK="If you drive first, it'll probably be snowing when I take over. It's been a while since I've driven in snow. What should I do about speed and distance?";
+const DRIVER=[
+  ['','Tell Jordan about speed',[
+    ['The speed limit should be fine.','Posted speed limits are for dry pavement, so go slower in snow. Try another text.'],
+    ["Take your time. It's okay to go under the speed limit.",'NHTSA says to slow down, because a car is harder to control and stop on snow.',true],
+    ['Just keep up with the other cars.','Other drivers may be going too fast for the snow. Try another text.']]],
+  ['','Tell Jordan about distance',[
+    ['Leave extra room behind the car in front.','NHTSA says to leave extra space, so you have time to stop.',true],
+    ['Stay close so you can follow their lights.','Staying close leaves less time to stop. Try another text.'],
+    ['The usual space should be fine.','It takes longer to stop on snow, so the usual space is not enough. Try another text.']]],
+  ['Ok, that makes sense. Anything else?','Text Jordan back',[
+    ["If it's icy, brake hard so you stop sooner.",'Consumer Reports says to avoid sudden braking on slippery roads. Try another text.'],
+    ["Press the accelerator hard so we don't get stuck.",'Consumer Reports says to avoid sudden acceleration on slippery roads. Try another text.'],
+    ['Just go easy on the brake and the accelerator.','Consumer Reports says driving smoothly helps your tires keep their grip.',true]]]
+];
+/* The learner checks the company's tips before answering. People who got the app open it there. */
+const SNOWTIPS=[
+  ['Slow down','Posted speed limits are for dry pavement. Drive slower in snow, because a car is harder to control and stop.','NHTSA and the Commonwealth of Massachusetts'],
+  ['Leave more room','Leave extra space behind the car in front, so you have time to stop.','NHTSA'],
+  ['Be gentle','Avoid sudden braking and sudden acceleration. Driving smoothly helps your tires keep their grip.','Consumer Reports']
+];
+function sSnowTips(){
+  at(2,.9);
+  show('light web',[ app?'':urlBar(), el('div',{class:'page'},
+    el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'})),
+    el('div',{class:'sitehero promo'}, h1('Driving in snow'), badge()),
+    el('ul',{class:'snowtips'}, SNOWTIPS.map(([t,d,src])=>el('li',{}, el('h2',{text:t}), el('p',{text:d}), el('p',{class:'from',text:'Source: '+src})))) ) ],
+    [ btn('Text Jordan back',()=>go(sDriver)) ]);
+}
+const CHECK=()=>'Good question. Let me double check on '+(app?'the Waymark app.':'that Waymark website I used for packing.');
+function sDriver(){
+  at(2,.93);
+  const said=el('p',{class:'sronly',role:'status'}), log=el('div'), turn=el('div');
+  /* The texts stay on the screen like a real conversation. Only the newest reason shows. */
+  const ask=(i,why)=>{
+    const [text,prompt,opts]=DRIVER[i], says=el('p',{class:'textsays',role:'status'}), box=el('div',{role:'group','aria-label':prompt});
+    opts.forEach(([t,because,ok])=>{ const b=el('button',{type:'button',class:'reply',text:t,onclick:()=>{
+      if(!ok){ says.textContent=because; b.disabled=true; b.classList.add('no'); focusOn(says); return; }
+      const me=el('p',{class:'bubble me',text:t}); log.append(me);
+      if(i+1<DRIVER.length) ask(i+1,because); else end(me,because);
+      focusOn(me);
+    }}); box.append(b); });
+    if(text) log.append(el('p',{class:'bubble',text}));
+    turn.replaceChildren(why?el('p',{class:'textwhy',text:why}):'',el('p',{class:'prompt',text:prompt}),says,box);
+  };
+  const end=(me,why)=>{ log.append(el('p',{class:'textwhy',text:why}),el('p',{class:'bubble',text:T.driverThanks}),el('p',{class:'bubble me',text:"Of course. I'll stay awake with you once it's snowing."}),el('p',{class:'bubble',text:T.driverReady})); turn.replaceChildren();
+    setTimeout(()=>{ if(!me.isConnected) return;
+      dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sParty)}, calIcon(), el('span',{class:'grow'}, el('span',{class:'from'},'Calendar ',el('span',{text:'now'})), el('b',{text:T.schedule[0]}), el('span',{class:'body',text:'Starts in 30 minutes'}))));
+      said.textContent='Calendar reminder. '+T.schedule[0]+'. Starts in 30 minutes.';
+      view.scrollTop=view.scrollHeight; /* the reminder takes room, so keep the last text in view */
+    },2200); };
+  log.append(el('p',{class:'bubble',text:SNOWASK}),el('p',{class:'bubble me',text:CHECK()}));
+  show('light',[ h1('Jordan','msg-head'), log, turn, said ]); ask(0);
 }
 /* Marks the time between packing and leaving. */
 function sParty(){
@@ -1114,6 +1182,7 @@ const slideParts=a=>cut(a?T.slideNarrAlt:T.slideNarr,SLIDE), strandParts=a=>cut(
 /* Every step has its own picture. pos is the part of the picture to keep when it is cropped. */
 const PIC={
   drive:['photo-drive','54% 60%',T.driveAlt], slide:['photo-slide','62% 60%',T.slideAlt],
+  behind:['photo-behind','50% 60%','Bright headlights on a dark, snowy road, close behind your car.'],
   gap2:['photo-gap-2','53% 75%','A dark, snowy road. Your car is close behind another car.'], gap3:['photo-gap-3','53% 75%','There is a little more space between your car and the car ahead.'], gap5:['photo-gap-5','53% 75%','There is a lot of space between your car and the car ahead.'], brakes:['photo-gap-brake','53% 75%','The brake lights of the car ahead are on.'],
   foot:['photo-pedals','50% 50%',''], wheel:['photo-wheel','45% 100%',''], straight:['photo-drive','54% 60%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
   stuck:['photo-stuck','70% 45%','A dark car at night. Its front wheel is buried in deep snow.']
@@ -1134,7 +1203,7 @@ function sScene(key,alt,i){
   key==='drive'?at(4,i?.54:.28):at(5,.15,alt);
   const s=SCENES[key], parts=s.list(alt), [pic,text]=parts[i], first=key==='drive'||key==='strand';
   sceneShell(pic,[ h1(alt&&first?'What if you got stuck?':s.title, i?'sronly':''), el('p',{text}) ],
-    [ btn('Continue',()=> key==='drive'&&i===0 ? go(()=>sFollow(alt)) : i+1<parts.length ? go(()=>sScene(key,alt,i+1)) : s.next(alt)) ], {shot:pic==='slide'?'skid':''});
+    [ btn('Continue',()=> key==='drive'&&i===0 ? go(()=>sSpeed(alt)) : i+1<parts.length ? go(()=>sScene(key,alt,i+1)) : s.next(alt)) ], {shot:pic==='slide'?'skid':''});
 }
 function sTurn(alt){
   at(4,.86);
@@ -1146,6 +1215,15 @@ function sTurn(alt){
   box.append(el('p',{text:timeLeft(T.q3)}),opts);
   sceneShell('turn',[ h1('Stop or keep going?'), box ],[],{choose:true});
 }
+/* Speed: the pressure is the driver behind. That car then passes and becomes the car ahead. */
+function sSpeed(alt){
+  at(4,.35);
+  const says=el('p',{class:'says',role:'status',text:''}), box=el('div'), q='What do you tell Jordan?';
+  sceneShell('behind',[ h1('A car behind you'), says, box ],[],{choose:true});
+  const say=t=>{ says.textContent=t; view.querySelector('.scenetext').scrollTop=0; };
+  const done=()=>{ say(T.speedStay); box.replaceChildren(); dock.replaceChildren(btn('Continue',()=>go(()=>sFollow(alt)))); focusOn(says); };
+  box.append(el('p',{text:T.speedNarr}),el('p',{class:'prompt',text:q}),el('div',{role:'group','aria-label':q},[['Speed up to the speed limit',()=>say(T.speedLimit)],['Match the speed of the car behind us',()=>say(T.speedMatch)],['Stay at 35',done]].map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn}))));
+}
 /* Space and braking behind another car. The gap in the picture changes with each choice. */
 const CONDS=[['Falling snow makes it hard to see',true],['The road is straight',false],['The road is slick',true]];
 function sFollow(alt){
@@ -1156,7 +1234,7 @@ function sFollow(alt){
   const ask=(q,opts)=>{ const t=el('p',{class:'prompt',text:q}); box.replaceChildren(t,el('div',{role:'group','aria-label':q},opts.map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn})))); return t; };
   const done=()=>{ say(T.brakeGentle); box.replaceChildren(); dock.replaceChildren(btn('Continue',()=>go(()=>sScene('drive',alt,1)))); focusOn(says); };
   const brake=()=>{ dock.replaceChildren(); setPic('brakes'); says.textContent='';
-    focusOn(ask('The brake lights ahead come on. How do you slow down?',[['Wait, then brake hard',()=>say(T.brakeHard)],['Brake early and gently',done],['Steer around the car',()=>say(T.brakeSteer)]])); };
+    focusOn(ask('The brake lights ahead come on. How should Jordan slow down?',[['Wait, then brake hard',()=>say(T.brakeHard)],['Brake early and gently',done],['Steer around the car',()=>say(T.brakeSteer)]])); };
   /* Pick each bad condition. The seconds add up and the car ahead gets farther away. */
   const total=el('p',{class:'total','aria-live':'polite',text:'3 seconds to start'}), found=new Set();
   const cond=([text,bad])=>{ const b=el('button',{type:'button',class:'act',text,onclick:()=>{
@@ -1177,10 +1255,10 @@ function sSkid(alt){
   const shot=view.querySelector('.shot'), wrong=why=>()=>{ shot.className='shot worse'; says.textContent=why; };
   const ask=(q,opts,cls)=>{ const t=el('p',{class:'prompt',text:q}); box.replaceChildren(t,el('div',{class:cls,role:'group','aria-label':q},opts.map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn})))); return t; };
   const steer=()=>{ setPic('wheel','sliding'); says.textContent=by(T.skidEase,T.skidEaseEv);
-    focusOn(ask('Which way do you steer?',[['Steer left',done],['Steer right',wrong(T.skidRight)]],'wheel')); };
-  const done=()=>{ setPic('straight'); says.textContent='You steer to the left, in the direction of the skid, and the car straightens out.'; const f=el('p',{text:T.skidLeft}); box.replaceChildren(f);
+    focusOn(ask('Which way should Jordan steer?',[['Steer left',done],['Steer right',wrong(T.skidRight)]],'wheel')); };
+  const done=()=>{ setPic('straight'); says.textContent='Jordan steers to the left, in the direction of the skid, and the car straightens out.'; const f=el('p',{text:T.skidLeft}); box.replaceChildren(f);
     dock.replaceChildren(btn('Continue',()=>go(()=>sTurn(alt)))); focusOn(f); };
-  ask('The rear of the car swings to the left. What does your foot do?',[['Ease off the accelerator',steer],['Press harder on the accelerator',wrong(T.skidPress)]],'');
+  ask('The rear of the car swings to the left. What should Jordan do first?',[['Ease off the accelerator',steer],['Press harder on the accelerator',wrong(T.skidPress)]],'');
 }
 /* Stranded: the learner moves between inside and outside the car, and the outside picture changes with each step. */
 /* The inside of the car, drawn 6 by 5 like the crop of the outside pictures, so the parts line up on every screen size. */
