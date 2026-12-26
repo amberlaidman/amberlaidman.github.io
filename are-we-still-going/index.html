@@ -481,7 +481,7 @@ const T = {
   stopAlert: "Snow is now expected to be heavier and to last until 4 AM Friday. Plan on slippery roads and limited visibility.",
   stopWhy: "NHTSA says to plan time on longer trips to stop, stretch, eat and check your phone. The National Weather Service says road conditions can change rapidly.",
   driveNarr: "It is 5:30 AM, and you are driving. Your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
-  driveNarrInland: "It is 5:30 AM, and you are driving. You chose the inland route, and the snow is heavier here in the hills. Your directions took you off I-84 to get around the traffic. Jordan's family is still more than three hours away, and the road is dark.",
+  driveNarrInland: "It is 5:30 AM, and you are driving. You chose the inland route, and the snow is heavier here in the hills. Your directions took you off I-84 to get around the traffic. Jordan's family is still more than four hours away, and the road is dark.",
   driveNarrAlt: "If you had gone, this could have happened. It is 5:30 AM, and your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
   driveAlt: "A dark, snowy road between tall pine trees. The lights of another vehicle are far ahead.",
   slideNarr: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
@@ -592,6 +592,8 @@ const USE = {
 /* Two cars, one story. Your car runs on gas. Jordan's is electric, and its facts come from the Tesla Model 3 owner's manual, 2024 and newer. The car in the drawings is made up. */
 let car='gas', way='coast';
 const by=(gas,electric)=>car==='ev'?electric:gas;
+/* The inland route takes over an hour longer, so there is more of the drive left at every point. */
+const timeLeft=t=>way==='inland'?t.replace('more than three hours','more than four hours'):t;
 let kit = new Set(); /* what the learner packed; shown again when they are stranded */
 const TURN = ['Stop at a hotel and finish the drive when the roads are cleared.','Keep going.'];
 
@@ -1045,11 +1047,13 @@ const STOPPLACES=[
   ['Connecticut',['snow','snow','snow','snow','snow','snow'],[29,28,28,27,28,28],'Snow expected through the morning. Plan on slippery road conditions.',true,'My location',{amount:'4 in. of snow'}],
   ['Cape Cod',['cloud','cloud','snow','snow','snow','snow'],[33,32,31,31,30,30],T.stopAlert,true,'Saved place',{amount:'5 in. of snow'}]
 ];
+/* The hills get more snow. It stays under 6 inches, where the National Weather Service in Boston issues a warning instead of an advisory. */
+const stopPlaces=()=>way==='inland'?STOPPLACES.map((p,i)=>i?p:[...p.slice(0,-1),{amount:'5 in. of snow'}]):STOPPLACES;
 function sStop(){
   at(4,.12);
   const upd=el('div',{role:'status'}), seen=new Set();
   const opened=name=>{ if(seen.size<2 && seen.add(name).size===2){ upd.append(el('p',{text:T.stopWhy})); dock.append(btn('Continue the drive',()=>go(()=>sScene('drive',false,0)))); } };
-  show('lock alert',[ el('p',{class:'clock',text:'4:30 AM'}), h1('Check again on the way'), el('p',{text:by(T.stop,T.stopEv)}), el('p',{text:'Open both places.'}), el('ol',{class:'route'},STOPPLACES.map(p=>placeRow(p,STOPHOURS,opened))), upd ]);
+  show('lock alert',[ el('p',{class:'clock',text:'4:30 AM'}), h1('Check again on the way'), el('p',{text:by(T.stop,T.stopEv)}), el('p',{text:'Open both places.'}), el('ol',{class:'route'},stopPlaces().map(p=>placeRow(p,STOPHOURS,opened))), upd ]);
 }
 /* The steps open in a pop-up, so they are never cut off under the map. */
 function showSteps(w,from){
@@ -1110,7 +1114,7 @@ function sTurn(alt){
     el('button',{type:'button',class:'reply',text:TURN[0],onclick:()=>{ const f=el('p',{text:by(FB.back,FB.back.replace('Your car','Jordan\'s car'))}); box.replaceChildren(f);
       dock.replaceChildren(btn('Continue',REPLIES_NEXT.safe)); focusOn(f); }}),
     el('button',{type:'button',class:'reply',text:TURN[1],onclick:()=>{ const f=el('p',{text:FB.on}); box.replaceChildren(f); dock.replaceChildren(btn('Continue',()=>go(()=>sScene('strand',false,0)))); focusOn(f); }}));
-  box.append(el('p',{text:T.q3}),opts);
+  box.append(el('p',{text:timeLeft(T.q3)}),opts);
   sceneShell('turn',[ h1('Stop or keep going?'), box ],[],{choose:true});
 }
 /* Space and braking behind another car. The gap in the picture changes with each choice. */
@@ -1179,7 +1183,7 @@ function sSteps(alt){
   const open=x=>{
     now=x; says.textContent=''; says.classList.remove('bad'); paint();
     if(done.has(x.id)){ says.textContent=x.yes; box.replaceChildren(); focusOn(says); return; }
-    const q=el('h2',{class:'askh',tabindex:'-1',text:x.q}), opts=[[x.wrong,x.no,x.id==='call'?'Not first.':'Not safe.'],[x.alt,x.noAlt,x.altSays]]; opts.splice(x.at,0,[x.right]);
+    const q=el('h2',{class:'askh',tabindex:'-1',text:x.q}), opts=[[x.wrong,timeLeft(x.no),x.id==='call'?'Not first.':'Not safe.'],[x.alt,x.noAlt,x.altSays]]; opts.splice(x.at,0,[x.right]);
     box.replaceChildren(q,el('div',{role:'group','aria-label':x.q},opts.map(([text,no,tag])=>el('button',{type:'button',class:'act',text,onclick:()=>{
       if(no){ slips.add(x.id); says.classList.add('bad'); says.replaceChildren(el('strong',{text:tag}),' '+no); focusOn(says); return; }
       done.add(x.id); now=null; paint(); const u=USE[car==='ev'&&x.id==='sporadic'?'heat':x.id], left=PARTS.filter(y=>!done.has(y.id)), here=left.some(y=>y.place===where);
