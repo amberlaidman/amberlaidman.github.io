@@ -535,17 +535,22 @@ const KIT = [
 const CHARCOAL = {id:"charcoal",label:"Bag of charcoal for heat"};
 const CHARCOAL_FB = "Burning charcoal to stay warm gives off carbon monoxide, a gas you cannot see or smell. It can build up inside a car and kill you. Pack a blanket and warm clothing instead.";
 
-/* Stranded: five parts of the car, each with one safe step and one unsafe one. use points to the packed item that changes the story (USE). */
+/* Stranded: five parts of the car, each with one safe step and two that are not. alt is the second wrong answer, altSays its opener, at where the safe step sits. use points to the packed item that changes the story (USE). */
 const PARTS=[
-  {id:'door',place:'inside',name:'Door',box:[1,57,15,28],q:'Do you leave the car?',right:'Stay with the car',wrong:'Get out and walk to find help',
+  {id:'door',place:'inside',name:'Door',box:[1,57,15,28],q:'Do you leave the car?',right:'Stay with the car',wrong:'Get out and walk to find help',alt:'Send Jordan to find help while you wait',altSays:'Not safe.',at:1,
+    /* Michigan State Police, winter driving emergencies */ noAlt:'Splitting up can feel like a way to get help and keep the car. No building is in sight, so Jordan could get lost in the snow. Michigan State Police say to stay with the car unless a safe place is in sight. Try again.',
     yes:"Michigan State Police say that unless a safe place is in sight, 'staying with your car is your safest bet.'",no:"Walking can feel faster than waiting. No building is in sight. The National Safety Council says that in an area you do not know, 'do not leave your car.' Try again."},
-  {id:'sporadic',place:'inside',name:'Engine',box:[50,76,19,23],q:'How do you stay warm?',right:'Run the engine only now and then',wrong:'Leave the engine on the whole time',
+  {id:'sporadic',place:'inside',name:'Engine',box:[50,76,19,23],q:'How do you stay warm?',right:'Run the engine only now and then',wrong:'Leave the engine on the whole time',alt:'Keep the engine off until help comes',altSays:'Not safe.',at:2,
+    noAlt:'Keeping it off saves gas, but the car gets cold and you do not know how long help will take. NHTSA says you can run the engine now and then, just long enough to stay warm. Try again.',
     yes:'NHTSA says to run it just long enough to stay warm.',no:'Leaving the engine on keeps you warm, but its fumes can build up inside the car. NHTSA says to run it only now and then, just long enough to stay warm. Try again.'},
-  {id:'call',place:'inside',name:'Phone',box:[71,59,20,40],q:'Who do you contact first?',right:'Call 911 or a roadside service',wrong:'Text Riley that you are stuck',
+  {id:'call',place:'inside',name:'Phone',box:[71,59,20,40],q:'Who do you contact first?',right:'Call 911 or a roadside service',wrong:'Text Riley that you are stuck',alt:'Look up how to get a car out of snow',altSays:'Not first.',at:0,
+    noAlt:'A video might help you move the car, but nobody knows where you are yet, and it uses your phone battery. Michigan State Police say to call 911 or a roadside service. Try again.',
     yes:'Michigan State Police say to tell them you are stranded and ask how long they will take to reach you.',no:'Riley is expecting you, so a text can feel like the first thing to send. Riley is more than three hours away. Michigan State Police say to call 911 or a roadside service first. Try again.'},
-  {id:'markers',place:'outside',name:'Window',box:[27,14,43,27],q:'How do you help people find you?',right:'Hang a bright marker from the window and keep the dome light on',wrong:'Leave it bare and keep the dome light off',
+  {id:'markers',place:'outside',name:'Window',box:[27,14,43,27],q:'How do you help people find you?',right:'Hang a bright marker from the window and keep the dome light on',wrong:'Leave it bare and keep the dome light off',alt:'Leave the headlights on so other drivers can find you',altSays:'Not the best choice.',at:2,
+    noAlt:'Headlights are bright, but they use more of the battery. Michigan State Police say to turn them off at night and use the dome light. NHTSA says to add bright markers. Try again.',
     yes:'NHTSA says to put bright markers on the windows and keep the dome light on.',no:'Keeping the light off saves the battery, but a dark car in the snow is hard to find. NHTSA says to use bright markers and keep the dome light on. Try again.'},
-  {id:'exhaust',place:'outside',name:'Exhaust pipe',box:[50,58,30,27],q:'Snow covers the exhaust pipe. What do you do?',right:'Clear the snow away',wrong:'Wait until the snow stops',
+  {id:'exhaust',place:'outside',name:'Exhaust pipe',box:[50,58,30,27],q:'Snow covers the exhaust pipe. What do you do?',right:'Clear the snow away',wrong:'Wait until the snow stops',alt:'Open a window and leave the snow there',altSays:'Not safe.',at:1,
+    noAlt:'Opening a window a little lets in fresh air while the engine runs, but the pipe is still blocked. Michigan State Police say to do both: open the windows slightly and keep the pipe clear. Try again.',
     yes:'NHTSA says to clear the snow from it to help prevent carbon monoxide poisoning.',no:'Waiting keeps you out of the cold, but with the pipe blocked, running the engine can put carbon monoxide in the car. NHTSA says to clear any snow from it. Try again.'}
 ];
 
@@ -554,9 +559,11 @@ const PARTS=[
 const KEYART='<g class="keycard" transform="translate(958 446) rotate(-9)"><rect x="-52" y="-32" width="104" height="66" rx="9" fill="#050608" opacity=".55"/><rect x="-54" y="-37" width="104" height="66" rx="9" fill="#f3f6f8"/><rect x="-54" y="-37" width="104" height="66" rx="9" fill="none" stroke="#7CC4EA" stroke-width="4"/><circle cx="-26" cy="-4" r="13" fill="none" stroke="#171717" stroke-width="6"/><path d="M-13 -4H30M14 -4V9M27 -4V9" stroke="#171717" stroke-width="6" stroke-linecap="round" fill="none"/></g>';
 const EVPARTS={
   markers:{box:[31,31,35,20]},
-  sporadic:{name:'Heat',q:'How do you stay warm?',right:'Use the seat heaters and keep the cabin heat low',wrong:'Turn the cabin heat all the way up',
+  sporadic:{name:'Heat',q:'How do you stay warm?',right:'Use the seat heaters and keep the cabin heat low',wrong:'Turn the cabin heat all the way up',alt:'Turn all the heat off to save the battery',
+    noAlt:'That saves the battery, but the car gets cold and you do not know how long help will take. Tesla says seat heaters use less energy than the cabin heater, so they keep you warm for less. Try again.',
     yes:'Tesla says seat heaters use less energy than the cabin heater. That leaves more in the battery while you wait.',no:'Full heat warms you up, but it runs on the same battery that moves the car. Tesla says seat heaters use less energy than the cabin heater. Try again.'},
-  exhaust:{name:'Tires',box:[53,61,30,24],q:'Snow is packed around the tires. What do you do?',right:'Clear the snow away',wrong:'Press hard on the accelerator',
+  exhaust:{name:'Tires',box:[53,61,30,24],q:'Snow is packed around the tires. What do you do?',right:'Clear the snow away',wrong:'Press hard on the accelerator',alt:'Push the floor mats under the tires',altSays:'Not first.',
+    noAlt:'Floor mats can help your tires grip, but the snow is still packed around them. AAA says to remove the ice and snow from around your tires. Mats can help after that. Try again.',
     yes:'AAA says to remove ice and snow from around your tires. An electric car has no exhaust pipe, so there is none to clear.',no:'Pressing hard can feel like the way to get moving. AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'}
 };
 const partsNow=()=>PARTS.map(x=>car==='ev'&&EVPARTS[x.id]?{...x,...EVPARTS[x.id]}:x);
@@ -1172,9 +1179,9 @@ function sSteps(alt){
   const open=x=>{
     now=x; says.textContent=''; says.classList.remove('bad'); paint();
     if(done.has(x.id)){ says.textContent=x.yes; box.replaceChildren(); focusOn(says); return; }
-    const q=el('h2',{class:'askh',tabindex:'-1',text:x.q}), opts=[[x.right,true],[x.wrong,false]]; if(x.id==='sporadic'||x.id==='markers'||x.id==='door') opts.reverse();
-    box.replaceChildren(q,el('div',{role:'group','aria-label':x.q},opts.map(([text,ok])=>el('button',{type:'button',class:'act',text,onclick:()=>{
-      if(!ok){ slips.add(x.id); says.classList.add('bad'); says.replaceChildren(el('strong',{text:x.id==='call'?'Not first.':'Not safe.'}),' '+x.no); focusOn(says); return; }
+    const q=el('h2',{class:'askh',tabindex:'-1',text:x.q}), opts=[[x.wrong,x.no,x.id==='call'?'Not first.':'Not safe.'],[x.alt,x.noAlt,x.altSays]]; opts.splice(x.at,0,[x.right]);
+    box.replaceChildren(q,el('div',{role:'group','aria-label':x.q},opts.map(([text,no,tag])=>el('button',{type:'button',class:'act',text,onclick:()=>{
+      if(no){ slips.add(x.id); says.classList.add('bad'); says.replaceChildren(el('strong',{text:tag}),' '+no); focusOn(says); return; }
       done.add(x.id); now=null; paint(); const u=USE[car==='ev'&&x.id==='sporadic'?'heat':x.id], left=PARTS.filter(y=>!done.has(y.id)), here=left.some(y=>y.place===where);
       says.classList.remove('bad'); says.textContent=(u?(kit.has(u[0])?u[1]:u[2])+' ':'')+x.yes;
       box.replaceChildren(...(here?[el('p',{class:'todo',text:'Select another part of the car.'})]:[]));
