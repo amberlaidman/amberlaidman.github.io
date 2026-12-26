@@ -1081,7 +1081,7 @@ const slideParts=a=>cut(a?T.slideNarrAlt:T.slideNarr,SLIDE), strandParts=a=>cut(
 /* Every step has its own picture. pos is the part of the picture to keep when it is cropped. */
 const PIC={
   drive:['photo-drive','54% 60%',T.driveAlt], slide:['photo-slide','62% 60%',T.slideAlt],
-  gap2:['follow-2','50% 72%','A dark, snowy road. Your car is close behind another car.'], gap3:['follow-3','50% 72%','There is a little more space between your car and the car ahead.'], gap5:['follow-5','50% 72%','There is a lot of space between your car and the car ahead.'], brakes:['follow-brake','50% 72%','The brake lights of the car ahead are on.'],
+  gap2:['photo-gap-2','53% 75%','A dark, snowy road. Your car is close behind another car.'], gap3:['photo-gap-3','53% 75%','There is a little more space between your car and the car ahead.'], gap5:['photo-gap-5','53% 75%','There is a lot of space between your car and the car ahead.'], brakes:['photo-gap-brake','53% 75%','The brake lights of the car ahead are on.'],
   foot:['photo-pedals','50% 50%',''], wheel:['photo-wheel','45% 100%',''], straight:['photo-drive','54% 60%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
   stuck:['photo-stuck','70% 45%','A dark car at night. Its front wheel is buried in deep snow.']
 };
@@ -1091,7 +1091,7 @@ const SCENES={
   strand:{title:'Stranded',list:a=>[['stuck',strandParts(a)[0]]],next:a=>go(()=>sSteps(a))}
 };
 /* The electric car has its own copy of every picture that shows the car. */
-const EVPICS=/^(follow-|outside-)/, still=img=>'stills/'+(car==='ev'&&EVPICS.test(img)?'ev-':'')+img+'.jpg';
+const EVPICS=/^outside-/, still=img=>'stills/'+(car==='ev'&&EVPICS.test(img)?'ev-':'')+img+'.jpg';
 function sceneShell(key,panel,actions,opt={}){
   const [img,pos,alt]=PIC[key], src=still(img);
   show('scene'+(opt.choose?' choose':'')+(opt.cover?' cover':''),[ el('div',{class:'scenepic'}, el('img',{class:'fill',src,alt:''}), el('img',{src,alt,style:'object-position:'+pos,class:'shot '+(opt.shot||'')}), opt.fx||[]), el('div',{class:'scenetext'},panel) ],actions);
