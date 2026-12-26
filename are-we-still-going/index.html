@@ -56,7 +56,6 @@
   .view{flex:1;min-height:0;overflow-y:auto;padding:.25rem 1rem 1.25rem}
   .dock{flex:none;padding:.75rem 1rem calc(.9rem + env(safe-area-inset-bottom));display:grid;gap:.55rem;border-top:1px solid rgba(128,128,128,.45)}
   .dock .banner{min-width:0;margin:0}.alert .dock{grid-template-columns:minmax(0,1fr)}
-  .inspired{font-style:italic;font-size:1rem}
   .beforepic{display:block;width:100%;height:auto;border-radius:.8rem;margin:.2rem 0 1rem}
   .route .info .pass{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem;border-top:1px solid rgba(255,255,255,.35);padding-top:.5rem;font-weight:400}
   .total{font:700 1.7rem/1.1 'Barlow Condensed',sans-serif;color:var(--orange);margin:0 0 .7rem}.scenetext .total{font-size:1.7rem}
@@ -413,7 +412,7 @@
 </main>
 <div id="park" hidden>
   <div id="extras">
-    <footer><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, app, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p><p>This page counts how many people start, finish, and select the app or the card. It does not collect names.</p>
+    <footer><p>Inspired by a real drive my partner and I made from Baltimore to Cape Cod in December 2026.</p><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, app, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p><p>This page counts how many people start, finish, and select the app or the card. It does not collect names.</p>
       <details class="why"><summary>Sources for the safety advice</summary><ul class="sources">
         <li><a href="https://www.nhtsa.gov/winter-driving-tips" target="_blank" rel="noopener">National Highway Traffic Safety Administration (NHTSA), Winter Driving Tips<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -470,9 +469,8 @@ const T = {
   ],
   scene: "Tonight, after a holiday party, you and your partner Jordan plan to drive from Baltimore to Cape Cod to see Jordan's family.",
   listIntro: "You check what is left to do before tonight's holiday party.",
-  inspired: "Inspired by a real drive my partner and I made from Baltimore to Cape Cod in December 2026.",
   practice: "You will practice packing a winter kit, deciding when to travel, and staying safe if you get stuck.",
-  opening: "Use this before you travel or while you are parked, never while driving. It takes 10 to 15 minutes. You can stop and come back, because your place is saved on this device.",
+  opening: "It takes 10 to 15 minutes, and you can stop and come back later.",
   confirm: "I am not driving right now.",
   confirmError: "Select the box to confirm you are not driving, then start the story.",
   packNarr: "Not everything on this garage shelf belongs in the car.",
@@ -709,7 +707,7 @@ function sResume(){
 /* The setup and the parked check, kept off the title page. */
 function sSetup(){
   const [ask,err,check]=parked();
-  show('dark',[ logo(), h1('Before you start'), el('img',{class:'beforepic',src:'stills/photo-before.jpg',width:1440,height:587,alt:'A house at night, with holiday lights along the roof and the front path.'}), el('p',{text:T.scene}), el('p',{text:T.practice}), el('p',{class:'inspired',text:T.inspired}), el('p',{class:'safety',text:T.opening}), ask, err ],
+  show('dark',[ h1('Before you start'), el('img',{class:'beforepic',src:'stills/photo-before.jpg',width:1440,height:587,alt:'A house at night, with holiday lights along the roof and the front path.'}), el('p',{text:T.scene}), el('p',{text:T.practice}), el('p',{text:T.opening}), ask, err ],
     [ btn('Start the story',()=>check(()=>{ tally('started'); go(sCar); })) ]);
 }
 /* Choose the car. No brand marks. The gray SUV is a stock photo; the blue car is a stock picture made with AI. The wheels are separate pictures so they can turn. */
