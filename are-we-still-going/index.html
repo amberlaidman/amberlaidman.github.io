@@ -219,6 +219,13 @@
   .page>*{animation:rise .45s .35s ease-out both}
   @keyframes load{0%{transform:scaleX(0);opacity:1}80%{transform:scaleX(1);opacity:1}to{transform:scaleX(1);opacity:0}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  /* The Waymark app: offered after packing and beside Roadside help, then used when the car is stuck */
+  .appbar{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;margin:0 0 .8rem;border-radius:1rem;background:#fff;color:#111}.why1+h1~.appbar,.why1+h2~.appbar{margin-top:1.1rem}.appbar .words{flex:1;min-width:0}.appbar b,.appbar .words span{display:block;line-height:1.25}.appbar .words span{font-size:.9rem}
+  .appicon{flex:none;width:3.4rem;height:3.4rem;border-radius:.8rem;background:#171717;display:flex;align-items:center;justify-content:center}.appicon img{width:3.1rem;height:auto;margin:0}
+  .getapp{flex:none;min-height:44px;padding:.4rem 1rem;border:0;border-radius:2rem;background:#0F2945;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}.appbar .got{flex:none;font-weight:700}
+  .bubble.applink{display:flex;align-items:center;gap:.7rem;background:#fff;color:#111;border:1px solid #c4c4c9}.applink>span:last-child{min-width:0;overflow-wrap:anywhere}.applink b,.applink span span{display:block;line-height:1.3}.applink span span{font-size:.9rem}
+  .pop.waymark{padding:0;overflow:auto}.waymark .apphead{background:#171717;padding:.8rem 1.2rem}.waymark .apphead img{display:block;height:2.4rem;width:auto;margin:0}.waymark .appbody{padding:1rem 1.2rem 1.2rem}
+  .waymark dl{margin:.6rem 0 1rem;border:1px solid #c4c4c9;border-radius:.8rem}.waymark dl div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .9rem}.waymark dl div+div{border-top:1px solid #c4c4c9}.waymark dd{margin:0;font-weight:700;text-align:right}
   .badge{display:block;height:auto}.title .snowlogo{height:auto;width:min(46%,10.5rem)}
   @media (max-height:640px){.title .view{padding-top:.8rem}.title .snowlogo{width:7rem;margin-bottom:.4rem}.title h1{font-size:2rem;margin-top:0}}
   .sitehero.promo{display:grid;grid-template-columns:1fr 7.6rem;align-items:center;gap:.8rem}.sitehero .badge{width:100%}
@@ -590,7 +597,7 @@ const USE = {
   call:['charger','You packed the phone charger, so your phone stays charged while you wait.','You did not pack the phone charger, so you watch your battery while you wait.']
 };
 /* Two cars, one story. Your car runs on gas. Jordan's is electric, and its facts come from the Tesla Model 3 owner's manual, 2024 and newer. The car in the drawings is made up. */
-let car='gas', way='coast';
+let car='gas', way='coast', app=false; /* app: the Waymark app was added from the website */
 const by=(gas,electric)=>car==='ev'?electric:gas;
 /* The inland route takes over an hour longer, so there is more of the drive left at every point. */
 const timeLeft=t=>way==='inland'?t.replace('more than three hours','more than four hours'):t;
@@ -641,10 +648,10 @@ function lights(){
 /* The start of the part someone reached, kept on this device only, so they can leave and come back. Part 1 is short, so it is not saved. */
 const PLACE='story-place', place={
   now:0,
-  set(part,alt){ if(part<2||part===this.now) return; this.now=part; try{ localStorage.setItem(PLACE,JSON.stringify({part,alt:!!alt,car,way,kit:[...kit],been:[...been],trunkDone,packedCount})); }catch(e){} },
+  set(part,alt){ if(part<2||part===this.now) return; this.now=part; try{ localStorage.setItem(PLACE,JSON.stringify({part,alt:!!alt,car,way,app,kit:[...kit],been:[...been],trunkDone,packedCount})); }catch(e){} },
   drop(){ this.now=0; try{ localStorage.removeItem(PLACE); }catch(e){} },
   get(){ try{ const p=JSON.parse(localStorage.getItem(PLACE)); return p&&p.part>=2&&p.part<=5&&Array.isArray(p.kit)&&Array.isArray(p.been)?p:null; }catch(e){ return null; } },
-  resume(p){ car=p.car==='ev'?'ev':'gas'; way=p.way==='inland'?'inland':'coast'; kit=new Set(p.kit); been.clear(); p.been.forEach(n=>been.add(n)); trunkDone=!!p.trunkDone; packedCount=+p.packedCount||0; go([sSearch,sParty,sStop,()=>sScene('strand',p.alt,0)][p.part-2]); }
+  resume(p){ car=p.car==='ev'?'ev':'gas'; way=p.way==='inland'?'inland':'coast'; app=!!p.app; kit=new Set(p.kit); been.clear(); p.been.forEach(n=>been.add(n)); trunkDone=!!p.trunkDone; packedCount=+p.packedCount||0; go([sSearch,sParty,sStop,()=>sScene('strand',p.alt,0)][p.part-2]); }
 };
 
 /* Screens are functions. The trail lets Back return to the one before. */
@@ -666,7 +673,7 @@ function show(theme, nodes, actions){
 /* ---------- Screens ---------- */
 const TITLE="Are We Still Going?";
 function sStart(){
-  kit=new Set(); been.clear(); car='gas'; way='coast';
+  kit=new Set(); been.clear(); car='gas'; way='coast'; app=false;
   show('dark title',[ el('img',{class:'logo snowlogo',src:'brand/logo-snow-black.png',alt:'Waymark Roadside'}), h1(TITLE), el('p',{class:'titlesub',text:'A winter driving story'}) ],[ btn('Start',()=>go(place.get()?sResume:sSetup)) ]);
 }
 /* The parked check, asked before the story starts or continues. */
@@ -853,7 +860,7 @@ function siteMore(){
         el('div',{class:'goods'},SHOP.map(x=>el('button',{type:'button',class:'good','aria-haspopup':'dialog',onclick:()=>shopItem(x)}, el('span',{class:'goodpic'},el('img',{src:pic(x[0]),alt:''})), el('b',{text:x[1]}), el('span',{text:x[2]}))))),
       el('section',{class:'help','aria-labelledby':'helph'}, el('h2',{id:'helph',tabindex:'-1',text:'Roadside help'}), el('p',{text:'Help for drivers nationwide.'}), el('ul',{class:'services'},SERVICES.map(([d,x])=>{ const c=el('span',{class:'svc','aria-hidden':'true'}); c.innerHTML='<svg viewBox="0 0 24 24">'+d+'</svg>'; return el('li',{},c,el('span',{text:x})); })),
         /* 800-555-0199 is in the 555-0100 to 0199 range that NANPA reserves as non-working. Plain text, so it cannot be dialed by a tap. */
-        callBtn(), el('p',{class:'callnote',text:'This number is part of the story. In a real emergency, call 911.'}))
+        appBar(), callBtn(), el('p',{class:'callnote',text:'This number is part of the story. In a real emergency, call 911.'}))
   ];
 }
 const urlBar=()=>el('div',{class:'urlbar'}, el('span',{class:'sronly',text:'Web address: '}), el('span',{text:'waymarkroadside.example'}), el('i',{'aria-hidden':'true'}));
@@ -865,6 +872,24 @@ function callBtn(){
   return el('div',{},b,said);
 }
 const siteHead=()=>el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'}), el('button',{type:'button',class:'gethelp',text:'Get roadside help',onclick:()=>{ const t=$('helph'); t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); t.focus({preventScroll:true}); }}));
+/* Skipping the app changes nothing but how you ask for help later. */
+const appIcon=()=>el('span',{class:'appicon'},el('img',{src:'logo-white.png',alt:''}));
+function appBar(){
+  const said=el('span',{role:'status',text:app?'The app is on your phone.':'Tips, route support and roadside help'}), slot=el('span',{});
+  const got=()=>slot.replaceChildren(el('span',{class:'got',tabindex:'-1',text:'\u2713 Added'}));
+  if(app) got(); else slot.append(el('button',{type:'button',class:'getapp','aria-label':'Get the app',text:'Get',onclick:()=>{ app=true; got(); said.textContent='The app is on your phone.'; slot.firstChild.focus({preventScroll:true}); }}));
+  return el('section',{class:'appbar','aria-label':'Waymark Roadside app'}, appIcon(), el('div',{class:'words'},el('b',{text:'Waymark Roadside app'}),said), slot);
+}
+/* Asking for help in the app. It opens after the right first step, so it never stands in for 911. */
+function askApp(then){
+  const d=el('dialog',{class:'pop waymark','aria-labelledby':'apph'}), body=el('div',{class:'appbody'});
+  const rows=list=>el('dl',{},list.map(([a,b])=>el('div',{},el('dt',{text:a}),el('dd',{text:b}))));
+  const screen=(title,...rest)=>{ body.replaceChildren(el('h2',{id:'apph',tabindex:'-1',text:title}),...rest); body.firstChild.focus(); };
+  d.append(el('div',{class:'apphead'},logo()),body);
+  d.addEventListener('close',()=>{ d.remove(); then(); });
+  device.append(d); d.showModal();
+  screen('Roadside help',rows([['What happened','Stuck in snow'],['Your location','Shared']]),btn('Send request',()=>screen('Request sent',el('p',{text:'Waymark Roadside knows where you are. Stay with the car.'}),el('p',{text:'In an emergency, call 911.'}),btn('Back to the car',()=>d.close()))));
+}
 function sSite(){
   at(2,.28);
   show('light web',[
@@ -918,13 +943,14 @@ function sPacking(again){
 }
 /* Results: the score with the first card, then one short card at a time so each reason gets read. */
 const tipBox=t=>el('p',{class:'tipbox'},el('b',{text:'Tip: '}),t);
-function sResults(title,sum,cards,next,redo,tip){
+function sResults(title,sum,cards,next,redo,tip,more){
   const top=[h1(title),el('p',{class:'summary',text:sum})], box=el('div'), left=cards.filter(c=>!c.tag).length; let i=0;
   const card=()=>{
     const c=cards[i], last=i===cards.length-1;
     if(i) top.forEach(n=>n.remove());
     box.replaceChildren(el('p',{class:'step',text:c.tag||'You left this out'+(left>1?', '+(i+1)+' of '+left:'')}), el('div',{class:'why1'+(c.scene?' scene':'')},(c.imgs||[c.img]).map(src=>el('img',{src,alt:''}))), el(i?'h1':'h2',{text:c.head}), el('p',{text:c.why}));
     if(last&&tip) box.append(tipBox(tip));
+    if(last&&more) box.append(...more());
     dock.replaceChildren(btn(last?'Continue':'Next',()=>{ if(last) return go(next); i++; card(); view.scrollTop=0; focusOn(box.querySelector('h1')); }), ...(redo&&(last||!i)?[btn('Pack again',redo,true)]:[]));
   };
   show('dark',[ ...top, box ],[ btn('Continue',()=>go(next)) ]);
@@ -936,7 +962,7 @@ function sPacked(missed){
   at(2,.62);
   const n=KIT.length-missed.length; trunkDone=!missed.length; packedCount=n;
   sResults(!missed.length?'Great work':n?'Good start':'No kit items yet','You packed '+(missed.length?n+' of the':'all')+' 10 kit items.',
-    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Wisconsin\'s transportation department suggests keeping your kit in the back seat, in case the trunk jams or freezes shut.',img:'stills/back-seat.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null);
+    missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Wisconsin\'s transportation department suggests keeping your kit in the back seat, in case the trunk jams or freezes shut.',img:'stills/back-seat.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null, null, ()=>app?[]:[appBar()]);
 }
 /* Send the packing list to Jordan, who writes back about the shovel. Nothing is really sent. */
 const THANKS='Thanks for doing that! '; let asked='';
@@ -952,9 +978,10 @@ function sShow(){
   const send=btn('Send to Jordan',()=>{
     const me=el('p',{class:'bubble me',text:items.length?'The trunk is packed for tonight: '+listed(items)+'.':"I haven't packed the winter kit yet."});
     box.replaceChildren(me); dock.replaceChildren(); focusOn(me);
-    setTimeout(()=>{ if(me.isConnected) reply(); },1500);
+    if(app) box.append(el('p',{class:'bubble me',text:'I also got the Waymark Roadside app for tips and roadside help. You should get it too.'}), el('div',{class:'bubble me applink'}, appIcon(), el('span',{},el('b',{text:'Waymark Roadside app'}),el('span',{text:'waymarkroadside.example'}))));
+    setTimeout(()=>{ if(me.isConnected) reply(); },app?2600:1500);
   });
-  const box=items.length?el('div',{}, el('p',{text:'Send Jordan a list of the kit items you packed.'}), el('ul',{class:'list'},items.map(t=>el('li',{text:t[0].toUpperCase()+t.slice(1)})))):el('div',{}, el('p',{text:'Let Jordan know you have not packed the kit yet.'}));
+  const box=items.length?el('div',{}, el('p',{text:app?'Send Jordan your packing list and a link to the app.':'Send Jordan a list of the kit items you packed.'}), el('ul',{class:'list'},items.map(t=>el('li',{text:t[0].toUpperCase()+t.slice(1)})))):el('div',{}, el('p',{text:'Let Jordan know you have not packed the kit yet.'}));
   show('light',[ h1(items.length?'Show Jordan what you packed':'Text Jordan'), box, said ],[ send ]);
 }
 /* One item, one reason: the learner says what it is for before the drive. */
@@ -1187,10 +1214,10 @@ function sSteps(alt){
     box.replaceChildren(q,el('div',{role:'group','aria-label':x.q},opts.map(([text,no,tag])=>el('button',{type:'button',class:'act',text,onclick:()=>{
       if(no){ slips.add(x.id); says.classList.add('bad'); says.replaceChildren(el('strong',{text:tag}),' '+no); focusOn(says); return; }
       done.add(x.id); now=null; paint(); const u=USE[car==='ev'&&x.id==='sporadic'?'heat':x.id], left=PARTS.filter(y=>!done.has(y.id)), here=left.some(y=>y.place===where);
-      says.classList.remove('bad'); says.textContent=(u?(kit.has(u[0])?u[1]:u[2])+' ':'')+x.yes;
+      says.classList.remove('bad'); says.textContent=(x.id==='call'?(app?'You ask Waymark Roadside for help in the app. ':'You call Waymark Roadside. '):'')+(u?(kit.has(u[0])?u[1]:u[2])+' ':'')+x.yes;
       box.replaceChildren(...(here?[el('p',{class:'todo',text:'Select another part of the car.'})]:[]));
       if(!here) dock.replaceChildren(left.length?outside:finish);
-      focusOn(says);
+      if(x.id==='call'&&app) askApp(()=>focusOn(says)); else focusOn(says);
     }}))));
     focusOn(q);
   };
@@ -1249,7 +1276,7 @@ function sClose1(){
 }
 function sClose2(){
   place.drop(); /* the story is finished */
-  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), el('p',{text:'Waymark Roadside can help if you get stuck.'}), keepCard(), $('extras') ],
+  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), el('p',{text:'Waymark Roadside can help if you get stuck. Ask for help in the app, or call.'}), keepCard(), $('extras') ],
     [ btn('Start over',()=>{ trail.length=0; own.clear(); place.drop(); go(sStart); },true), btn('Exit',()=>go(sExit)) ]);
 }
 /* Two optional ratings. Each tap is counted once by the site's visit counter, with no name attached.
