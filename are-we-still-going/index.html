@@ -106,7 +106,7 @@
   .msg-head{text-align:center;font-size:1.05rem;font-family:inherit;margin:.35rem -1rem 1.1rem;padding:.7rem 1rem;background:#fff;border:solid #c4c4c9;border-width:1px 0}
   .bubble{background:#dcdce2;color:#111;border-radius:1.2rem 1.2rem 1.2rem .3rem;padding:.7rem .95rem;max-width:86%;margin:0 0 .7rem}
   .when,.whenwhat{text-align:center;margin:0;font-size:.95rem;color:#4a4a50}.when{font-weight:700;margin-top:.3rem}.whenwhat{margin-bottom:.9rem}
-  .remind :focus-visible{outline-color:#111;box-shadow:none}.remind{background:#fff;color:#171717;border-radius:14px;padding:1rem;margin:1.2rem 0 .4rem}.remind h2{display:flex;gap:.6rem;align-items:center;margin:0 0 .4rem;color:#171717}.remind p{margin:0 0 .7rem;color:#171717}.remind label{display:block;font-weight:700;margin-bottom:.3rem}.remind input{display:block;width:100%;min-height:48px;font:inherit;color:#171717;background:#fff;border:2px solid #0F2945;border-radius:10px;padding:.5rem .7rem;margin-bottom:.7rem;color-scheme:light}.remind .remindsaid:empty{display:none}.remind .btn[hidden]{display:none}
+  .remind :focus-visible{outline-color:#111;box-shadow:none}.remind{background:#fff;color:#171717;border-radius:14px;padding:1rem;margin:1.2rem 0 .4rem}.remind h2{display:flex;gap:.6rem;align-items:center;margin:0 0 .4rem;color:#171717}.remind p{margin:0 0 .7rem;color:#171717}.remind label{display:block;font-weight:700;margin-bottom:.3rem}.remind input{display:block;width:100%;min-height:48px;font:inherit;color:#171717;background:#fff;border:2px solid #0F2945;border-radius:10px;padding:.5rem .7rem;margin-bottom:.7rem;color-scheme:light;-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;max-width:100%;text-align:left}.remind input::-webkit-date-and-time-value{text-align:left}@supports (-webkit-touch-callout:none){.remind input.empty::before{content:"Choose a day";color:#4a4a50}}.remind .remindsaid:empty{display:none}.remind .btn[hidden]{display:none}
   .snowtips{list-style:none;margin:0;padding:.2rem 1rem 1rem}.snowtips li{border-top:1px solid #c4c4c9;padding:1rem 0}.snowtips li:first-child{border:0}.snowtips h2{margin:0 0 .3rem}.snowtips p{margin:0}.snowtips .from{font-size:.875rem;color:#55555c;margin-top:.35rem}
   .textsays,.textwhy{border-left:4px solid var(--red);padding-left:.8rem;margin:0 0 .9rem}.textsays:empty{display:none}.textwhy{border-color:#0F2945}
   .reply.no{opacity:1;border-color:#8a8a8a;background:#ececf0;color:#55555c;text-decoration:line-through;cursor:default}
@@ -459,7 +459,7 @@ const T = {
   driverThanks: "Thanks, I feel better now.",
   driverReady: "I'd like that. The party is soon, so let's get ready.",
   jordan: "Did you see the weather alert for Cape Cod? The snow could start before we get there.",
-  reply: "I saw it. I'll look up what we need in the car.",
+  reply: "I saw it. I\u2019ll look up what we need in the car.",
   query: "winter kit for the car",
   results: [
     {t:"Winter Emergency Kit Essentials | Waymark Roadside", s:"What to keep in your car for winter trips, with driving tips and kit items to shop.", go:true, img:"waymark"},
@@ -487,13 +487,13 @@ const T = {
   battery: "Jordan's Tesla is charged. It is a long drive, so you will stop to charge along the way. The owner's manual says cold weather can increase how much energy the car uses, so you may need to charge more often.",
   charge: "Charging stops add time. Tesla's Trip Planner picks them for you.",
   gasStops: "Stops for gas, food and rest add time.",
-  stopEv: "You stop at a charging station in Connecticut. While the car charges, you trade places with Jordan, who slept while you drove. You open the weather app again.",
+  stopEv: "You stop at a charging station in Connecticut. Jordan slept while you drove and says, 'I can drive from here. Can you check the weather while the car charges?'",
   mapAlt: "A map with two routes from Baltimore to Cape Cod. One follows the coast past New York and Providence. The other goes inland through Hartford.",
   compare: "Compare both routes, then choose one.",
   inland: "This route is longer, and the snow is heavier in the hills. Do you still want to take it?",
   riley: "We really want to see you, but I don't want you getting stuck out there. You can leave in the morning if tonight is too much.",
   q2: "What do you text back?",
-  stop: "You stop at a rest area in Connecticut to trade places with Jordan, who slept while you drove. While you are parked, you open the weather app again.",
+  stop: "You stop at a rest area in Connecticut. Jordan slept while you drove and says, 'I can drive from here. Can you check the weather before we go?'",
   stopAlert: "Snow is now expected to be heavier and to last until 4 AM Friday. Plan on slippery roads and limited visibility.",
   stopWhy: "NHTSA says to plan time on longer trips to stop, stretch, eat and check your phone. The National Weather Service says road conditions can change rapidly.",
   driveNarr: "It is 5:30 AM. Jordan is driving, and you are awake to help. Your directions took you off I-95 to get around the traffic. Jordan's family is still more than three hours away. The road is dark and the snow is still falling.",
@@ -600,7 +600,7 @@ const FB = {
 const REPLIES = [
   {id:'go',t:"We're leaving tonight. See you in the morning."},
   {id:'wait',t:"We're going to wait and check the reports again before we leave."},
-  {id:'tomorrow',t:"We'll leave in the morning instead."},
+  {id:'tomorrow',t:"We\u2019ll leave in the morning instead."},
   {id:'cancel',t:"We need to cancel this trip."}
 ];
 /* What you packed changes what happens when you are stranded: [item, if packed, if not]. Story lines, not safety claims. */
@@ -640,7 +640,7 @@ const focusOn = n=>{ n.setAttribute('tabindex','-1'); n.focus({preventScroll:tru
 /* Progress: five parts. at(part, how far) goes first in each screen. A part gets a check only if the learner went through it. */
 const STAGES=['Plan the trip','Pack the car','Check before you go','Drive in snow','If you get stuck'];
 let here=null; const been=new Set();
-const at=(part,far,alt)=>{ here=[part,far]; been.add(part); place.set(part,alt); };
+const at=(part,far,alt)=>{ here=[part,far]; been.add(part); place.set(part,alt); }; /* alt: false if the car got stuck, 'home' if they stayed home, 'hotel' if they stopped on the way */
 const SCRAPER='<svg viewBox="-8 -23 58 46" width="58" height="46"><g transform="rotate(-8)"><path d="M-3 -14 h8 l3 5 v18 l-3 5 h-8z" fill="#E13F24" stroke="#171717"/><path d="M-3 -14 h3.500 v28 h-3.500z" fill="#fff"/><path d="M8 -4.500 L34 -3.500 Q39 0 34 3.500 L8 4.500Z" fill="#E13F24" stroke="#171717"/><path d="M18 -5 h15 q5 5 0 10 h-15z" fill="#0c0c0c" stroke="#E7E7E5"/></g><g fill="#fff" stroke="#7fb4d2" stroke-width=".7"><circle cx="13" cy="-11" r="2.600"/><circle cx="20" cy="-9" r="1.600"/><circle cx="12" cy="11" r="2"/><circle cx="19" cy="10" r="1.500"/></g></svg>';
 function track(){
   const t=$('tracker'); t.hidden=!here; if(!here) return;
@@ -663,7 +663,7 @@ function lights(){
 /* The start of the part someone reached, kept on this device only, so they can leave and come back. Part 1 is short, so it is not saved. */
 const PLACE='story-place', place={
   now:0,
-  set(part,alt){ if(part<2||part===this.now) return; this.now=part; try{ localStorage.setItem(PLACE,JSON.stringify({part,alt:!!alt,car,way,app,kit:[...kit],been:[...been],trunkDone,packedCount})); }catch(e){} },
+  set(part,alt){ if(part<2||part===this.now) return; this.now=part; try{ localStorage.setItem(PLACE,JSON.stringify({part,alt:alt||false,car,way,app,kit:[...kit],been:[...been],trunkDone,packedCount})); }catch(e){} },
   drop(){ this.now=0; try{ localStorage.removeItem(PLACE); }catch(e){} },
   get(){ try{ const p=JSON.parse(localStorage.getItem(PLACE)); return p&&p.part>=2&&p.part<=5&&Array.isArray(p.kit)&&Array.isArray(p.been)?p:null; }catch(e){ return null; } },
   resume(p){ car=p.car==='ev'?'ev':'gas'; way=p.way==='inland'?'inland':'coast'; app=!!p.app; kit=new Set(p.kit); been.clear(); p.been.forEach(n=>been.add(n)); trunkDone=!!p.trunkDone; packedCount=+p.packedCount||0; go([sSearch,sParty,sStop,()=>sScene('strand',p.alt,0)][p.part-2]); }
@@ -723,12 +723,12 @@ const STAGE=id=>{ const c=id==='ev'?'#7CC4EA':'#E13F24', lamp=id==='ev'?'#dff3ff
 /* Facts on the cards: NHTSA winter driving tips. */
 const CARS={
   gas:{name:'Your car',kind:'Gas',take:'Take your car',alt:'A dark gray SUV on a glowing round platform.',facts:[['Runs on','Gas'],['Before you go','Fill the gas tank'],['In cold weather','It can be harder to start']]},
-  ev:{name:'Jordan\'s car',kind:'Electric',take:'Take Jordan\'s car',alt:'A blue electric car on a glowing round platform.',facts:[['Runs on','Electricity'],['Before you go','Charge the battery'],['In cold weather','You may need to charge more often']]}
+  ev:{name:'Jordan\'s car',kind:'Electric Tesla',take:'Take Jordan\'s car',alt:'A blue electric car on a glowing round platform.',facts:[['Runs on','Electricity'],['Before you go','Charge the battery'],['In cold weather','You may need to charge more often']]}
 };
 function sCar(){
   at(1,.04);
   const stage=el('div',{class:'stage',role:'img'}), facts=el('dl',{class:'carfacts'}), said=el('p',{class:'sronly',role:'status'});
-  const picks=Object.entries(CARS).map(([id,c])=>{ const b=el('button',{type:'button',class:'carpick '+id,onclick:()=>{ if(car===id) return; car=id; paint(); said.textContent=c.name+', '+c.kind.toLowerCase()+'. '+c.facts.map(f=>f.join(': ')).join('. ')+'.'; }}), i=el('span',{class:'mini','aria-hidden':'true'}); i.innerHTML='<svg preserveAspectRatio="xMidYMax slice" viewBox="20 56 350 146">'+carSvg(id)+'</svg>'; b.append(i,el('b',{text:c.name}),el('span',{text:c.kind})); return b; });
+  const picks=Object.entries(CARS).map(([id,c])=>{ const b=el('button',{type:'button',class:'carpick '+id,onclick:()=>{ if(car===id) return; car=id; paint(); said.textContent=c.name+', '+c.kind+'. '+c.facts.map(f=>f.join(': ')).join('. ')+'.'; }}), i=el('span',{class:'mini','aria-hidden':'true'}); i.innerHTML='<svg preserveAspectRatio="xMidYMax slice" viewBox="20 56 350 146">'+carSvg(id)+'</svg>'; b.append(i,el('b',{text:c.name}),el('span',{text:c.kind})); return b; });
   const take=btn('',()=>{ if(calm.matches) return go(sTodo); take.disabled=true; stage.classList.add('off'); setTimeout(()=>{ if(stage.isConnected) go(sTodo); },900); });
   const paint=()=>{ const c=CARS[car]; stage.className='stage '+car; stage.innerHTML=STAGE(car); stage.setAttribute('aria-label',c.alt);
     facts.replaceChildren(...c.facts.map(([k,v])=>el('div',{},el('dt',{text:k}),el('dd',{text:v}))));
@@ -1032,6 +1032,7 @@ function sBack(){
   const said=el('p',{class:'sronly',role:'status'}), log=el('div');
   const mine=(kit.has('shovel')?'':'Yes. ')+by('If we get stuck, we need it to clear snow from the exhaust pipe.','If we get stuck, we need it to clear snow from around the tires.');
   const me=el('p',{class:'bubble me',text:mine}); log.append(me);
+  if(car==='ev') log.append(el('p',{class:'bubble me',text:"Don't forget your key card, in case your phone dies."})); /* sets up the key card on the dashboard */
   show('light',[ h1('Jordan','msg-head'), el('p',{class:'bubble',text:asked||(kit.has('shovel')?'Why do we need a snow shovel?':'Do we need a snow shovel?')}), log, said ]);
   setTimeout(()=>{ if(!me.isConnected) return; log.append(el('p',{class:'bubble',text:T.jordanThanks})); said.textContent='Jordan: '+T.jordanThanks; },2200);
   setTimeout(()=>{ if(!me.isConnected) return; log.append(el('p',{class:'bubble',text:SNOWASK})); said.textContent='Jordan: '+SNOWASK;
@@ -1086,7 +1087,7 @@ function sDriver(){
     if(text) log.append(el('p',{class:'bubble',text}));
     turn.replaceChildren(why?el('p',{class:'textwhy',text:why}):'',el('p',{class:'prompt',text:prompt}),says,box);
   };
-  const end=(me,why)=>{ log.append(el('p',{class:'textwhy',text:why}),el('p',{class:'bubble',text:T.driverThanks}),el('p',{class:'bubble me',text:"Of course. I'll stay awake with you once it's snowing."}),el('p',{class:'bubble',text:T.driverReady})); turn.replaceChildren();
+  const end=(me,why)=>{ log.append(el('p',{class:'textwhy',text:why}),el('p',{class:'bubble',text:T.driverThanks}),el('p',{class:'bubble me',text:"Of course. I\u2019ll stay awake with you once it's snowing."}),el('p',{class:'bubble',text:T.driverReady})); turn.replaceChildren();
     setTimeout(()=>{ if(!me.isConnected) return;
       dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sParty)}, calIcon(), el('span',{class:'grow'}, el('span',{class:'from'},'Calendar ',el('span',{text:'now'})), el('b',{text:T.schedule[0]}), el('span',{class:'body',text:'Starts in 30 minutes'}))));
       said.textContent='Calendar reminder. '+T.schedule[0]+'. Starts in 30 minutes.';
@@ -1105,7 +1106,7 @@ function sReports(){
   const info=(ic,cls,title,more,drop)=>{
     const p=el('p',{class:'more',text:more}); p.hidden=true;
     const st=el('span',{class:'state',text:'Open'});
-    const b=el('button',{type:'button',class:'banner plain','aria-expanded':'false',onclick:()=>{ p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden)); st.textContent=p.hidden?'Open again':'Close'; }}, icon(ic,cls), el('b',{class:'grow',text:title}), st);
+    const b=el('button',{type:'button',class:'banner plain','aria-expanded':'false',onclick:()=>{ if(p.hidden) view.querySelectorAll('.info [aria-expanded="true"]').forEach(o=>o.click()); p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden)); st.textContent=p.hidden?'Open again':'Close'; if(!p.hidden) b.scrollIntoView({block:'nearest'}); }}, icon(ic,cls), el('b',{class:'grow',text:title}), st);
     return el('div',{class:'info drop '+drop},b,p);
   };
   show('lock',[ el('p',{class:'clock',text:'11:00 PM'}), h1('After the party'), el('p',{text:'Wednesday, December 23'}), el('p',{text:T.morning}), el('p',{text:T.openEach}),
@@ -1114,7 +1115,7 @@ function sReports(){
 }
 const REPLIES_NEXT={
   go:()=>go(sLeave),
-  safe:()=>go(()=>sScene('strand',true,0)) /* everyone practices being stranded */
+  safe:()=>go(()=>sScene('strand','home',0)), hotel:()=>go(()=>sScene('strand','hotel',0)) /* everyone practices being stranded */
 };
 function sThread(){
   at(3,.5);
@@ -1216,7 +1217,7 @@ function sTurn(alt){
   const box=el('div'), opts=el('div',{role:'group','aria-label':'Your choices'});
   opts.append(
     el('button',{type:'button',class:'reply',text:TURN[0],onclick:()=>{ const f=el('p',{text:by(FB.back,FB.back.replace('Your car','Jordan\'s car'))}); box.replaceChildren(f);
-      dock.replaceChildren(btn('Continue',REPLIES_NEXT.safe)); focusOn(f); }}),
+      dock.replaceChildren(btn('Continue',REPLIES_NEXT.hotel)); focusOn(f); }}),
     el('button',{type:'button',class:'reply',text:TURN[1],onclick:()=>{ const f=el('p',{text:FB.on}); box.replaceChildren(f); dock.replaceChildren(btn('Continue',()=>go(()=>sScene('strand',false,0)))); focusOn(f); }}));
   box.append(el('p',{text:timeLeft(T.q3)}),opts);
   sceneShell('turn',[ h1('Stop or keep going?'), box ],[],{choose:true});
@@ -1312,8 +1313,8 @@ function sSteps(alt){
     focusOn(q);
   };
   PARTS.forEach(x=>{ const [l,t,w,h]=x.box; spots[x.id]=el('button',{type:'button',class:'spot',style:`left:${l}%;top:${t}%;width:${w}%;height:${h}%`,onclick:()=>open(x)},el('span',{text:x.name})); });
-  const finish=btn('Continue',()=>go(()=>sRecap(alt)));
-  show('scene choose busy car',[ el('div',{class:'scenepic'},frame), el('div',{class:'scenetext'}, h1('Stuck in the snow'), says, box, count) ],[]);
+  const finish=btn('Continue',()=>go(()=>sHelp(alt)));
+  show('scene choose busy car',[ el('div',{class:'scenepic'},frame), el('div',{class:'scenetext'}, h1(alt?'Practice: stuck in the snow':'Stuck in the snow'), says, box, count) ],[]);
   paint();
 }
 /* Waymark's supplied winter campaign artwork, used as provided. */
@@ -1359,14 +1360,22 @@ const HAD=[['blanket',"I'm so glad I packed a blanket because it was freezing."]
 const FORGOT=[['shovel','I forgot a shovel though, so I had to dig with my hands.','a shovel'],['blanket','I forgot a blanket though, and it got so cold.','a blanket'],['charger','I forgot my charger though, so I kept checking my battery.','my charger'],['flares','I forgot the bright markers though, so we just had the light on in the car.','bright markers']];
 /* Who writes, then what they write. The two of them take turns. */
 function recapTexts(alt){
+  if(alt==='hotel') return [['me',"Yes, we're okay! The car slid on the snow, so we stopped."],['',"Good call. When will you get here?"],['me',"When the roads are cleared. We\u2019ll check the reports again before we leave."],['',"Take your time. We\u2019ll save you some food!"]];
   const had=HAD.filter(x=>kit.has(x[0])), not=FORGOT.filter(x=>!kit.has(x[0]));
-  if(alt) return [['me',"Me too! We talked about what we'd do if we ever got stuck."],['','Smart. Is the car packed?'],['me',not.length?'Almost! I never packed '+not.slice(0,2).map(x=>x[2]).join(' or ')+", so I'm doing that before we go anywhere.":"Yes, it's all packed!"],['',"Good! We'll see you when the roads are better."]];
-  return [['me',way==='inland'?"Yes, we're okay! The snow was so bad in the hills, but help is here now.":"Yes, we're okay! It was scary, but help is here now."],['','Oh no. Did you have what you needed?'],['me',had.length?had[0][1]+(not.length?' '+not[0][1]:''):'Not really. I forgot most of the winter stuff, so it was freezing and I had to dig with my hands.'],['',"I'm just glad you're safe. We'll save you some food!"]];
+  if(alt) return [['me',"Me too! We talked about what we'd do if we ever got stuck."],['','Smart. Is the car packed?'],['me',not.length?'Almost! I never packed '+not.slice(0,2).map(x=>x[2]).join(' or ')+", so I'm doing that before we go anywhere.":"Yes, it's all packed!"],['',"Good! We\u2019ll see you when the roads are better."]];
+  return [['me',way==='inland'?"Yes, we're okay! The snow was so bad in the hills, but help is here now.":"Yes, we're okay! It was scary, but help is here now."],['','Oh no. Did you have what you needed?'],['me',had.length?had[0][1]+(not.length?' '+not[0][1]:''):'Not really. I forgot most of the winter stuff, so it was freezing and I had to dig with my hands.'],['',"I'm just glad you're safe. We\u2019ll save you some food!"]];
+}
+/* The phone shows that help arrived, or that you stayed home, before Riley's text opens. */
+function sHelp(alt){
+  at(5,.92,alt);
+  const text=el('div',{class:'info drop d2'}, el('button',{type:'button',class:'banner plain',onclick:()=>go(()=>sRecap(alt))}, icon('R','blue'), el('b',{class:'grow',text:"Text from Riley, Jordan's cousin"}), el('span',{class:'state',text:'Open'})));
+  show('lock',[ el('p',{class:'clock',text:'7:15 AM'}), h1(alt==='hotel'?'Safe at a hotel':alt?'Safe at home':'Help is here'), el('p',{text:'Thursday, December 24'}), el('p',{text:alt?'That was practice for getting stuck. '+(alt==='hotel'?'You and Jordan stopped at a hotel after the car slid.':'You and Jordan stayed home last night.'):'You and Jordan waited with the car, and a roadside truck just pulled up.'}),
+    ...(alt?[]:[el('div',{class:'info drop'}, el('div',{class:'banner'}, appIcon(), el('span',{class:'grow'}, el('b',{text:'Waymark Roadside'}), 'Your roadside helper has arrived.')))]), text ]);
 }
 function sRecap(alt){
   at(5,.96,alt);
   const said=el('p',{class:'sronly',role:'status'}), log=el('div',{class:'log'});
-  show('light',[ h1("Riley, Jordan's cousin",'msg-head'), el('p',{class:'when',text:'Thursday, 7:15 AM'}), el('p',{class:'whenwhat',text:alt?'You and Jordan are safe at home.':'Roadside help just reached your car.'}), el('p',{class:'bubble',text:alt?"I'm so glad you two didn't leave last night. It's bad out there.":'Jordan said you got stuck?! Are you okay?'}), log, said ],[
+  show('light',[ h1("Riley, Jordan's cousin",'msg-head'), el('p',{class:'when',text:'Thursday, 7:15 AM'}), el('p',{class:'bubble',text:alt==='hotel'?'Jordan said you stopped at a hotel. Are you two okay?':alt?"I'm so glad you two didn't leave last night. It's bad out there.":'Jordan said you got stuck?! Are you okay?'}), log, said ],[
     btn('Text Riley back',()=>{
       const list=recapTexts(alt); dock.replaceChildren();
       const add=i=>{ if(i&&!log.isConnected) return; const [who,t]=list[i], n=el('p',{class:'bubble '+who,text:t}); log.append(n);
@@ -1388,13 +1397,13 @@ function remindBox(){
   const today=new Date(); today.setHours(0,0,0,0);
   const when=el('input',{type:'date',id:'tripday',min:iso(today),value:tripDay,'aria-describedby':'remindsaid'}), out=el('p',{class:'remindsaid',id:'remindsaid',role:'status'});
   const pick=()=>{ if(!when.value) return null; const [y,m,d]=when.value.split('-').map(Number), t=new Date(y,m-1,d); return isNaN(t)?null:t; };
-  const tell=()=>{ tripDay=when.value; const t=pick(); add.hidden=true; if(!t){ out.textContent=''; return; }
-    if(t<today){ out.textContent='Choose today or a later day.'; return; }
-    if(+t===+today){ out.textContent='You leave today, so check your car kit now.'; return; }
-    const b=new Date(t); b.setDate(b.getDate()-1); out.textContent='Your reminder will be on '+b.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', the day before you leave.'; add.hidden=false; };
-  const add=btn('Add it to my calendar',()=>{ const t=pick(); if(!t) return; const b=new Date(t); b.setDate(b.getDate()-1);
+  const tell=()=>{ tripDay=when.value; const t=pick(); when.classList.toggle('empty',!when.value); add.hidden=false; if(!t){ out.textContent=''; return; }
+    if(t<today){ add.hidden=true; out.textContent='Choose today or a later day.'; return; }
+    if(+t===+today){ add.hidden=true; out.textContent='You leave today, so check your car kit now.'; return; }
+    const b=new Date(t); b.setDate(b.getDate()-1); out.textContent='Your reminder will be on '+b.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', the day before you leave. It is not in your calendar yet.'; };
+  const add=btn('Add it to my calendar',()=>{ const t=pick(); if(!t){ out.textContent='Choose the day you leave first.'; when.focus(); return; } const b=new Date(t); b.setDate(b.getDate()-1);
     const a=el('a',{href:URL.createObjectURL(new Blob([remindFile(b)],{type:'text/calendar'})),download:'check-my-winter-car-kit.ics'}); device.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    out.textContent='Open the file to add the reminder to your calendar.'; },true);
+    out.textContent='Your calendar should ask you to add the reminder. If it does not, open the file that was just downloaded. The reminder is saved once you select Add.'; },true);
   when.addEventListener('change',tell);
   const box=el('section',{class:'remind','aria-labelledby':'remindh'}, el('h2',{id:'remindh'},calIcon(),el('span',{text:'When is your next winter drive?'})), el('p',{text:'Choose the day and get a reminder to check your car kit.'}), el('label',{for:'tripday',text:'Day you leave'}), when, out, add);
   tell(); return box;
