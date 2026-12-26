@@ -407,7 +407,7 @@
 </main>
 <div id="park" hidden>
   <div id="extras">
-    <footer><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, app, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p>
+    <footer><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, app, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p><p>This page counts how many people start, finish, and select the app or the card. It does not collect names.</p>
       <details class="why"><summary>Sources for the safety advice</summary><ul class="sources">
         <li><a href="https://www.nhtsa.gov/winter-driving-tips" target="_blank" rel="noopener">National Highway Traffic Safety Administration (NHTSA), Winter Driving Tips<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -695,7 +695,7 @@ function sResume(){
 function sSetup(){
   const [ask,err,check]=parked();
   show('dark',[ logo(), h1('Before you start'), el('img',{class:'beforepic',src:'stills/photo-before.jpg',width:1440,height:587,alt:'A house at night, with holiday lights along the roof and the front path.'}), el('p',{text:T.scene}), el('p',{text:T.practice}), el('p',{class:'inspired',text:T.inspired}), el('p',{class:'safety',text:T.opening}), ask, err ],
-    [ btn('Start the story',()=>check(()=>go(sCar))) ]);
+    [ btn('Start the story',()=>check(()=>{ tally('started'); go(sCar); })) ]);
 }
 /* Choose the car. No brand marks. The gray SUV is a stock photo; the blue car is a stock picture made with AI. The wheels are separate pictures so they can turn. */
 const CARX=12.5, CARY=51.4, CARZ=.26, HUBS={gas:[325,1116.5,461],ev:[289.6,1197.3,463.8]};
@@ -879,7 +879,7 @@ const appIcon=()=>el('span',{class:'appicon'},el('img',{src:'logo-white.png',alt
 function appBar(){
   const said=el('span',{role:'status',text:app?'The app is on your phone.':'Tips, route support and roadside help'}), slot=el('span',{});
   const got=()=>slot.replaceChildren(el('span',{class:'got',tabindex:'-1',text:'\u2713 Added'}));
-  if(app) got(); else slot.append(el('button',{type:'button',class:'getapp','aria-label':'Get the app',text:'Get',onclick:()=>{ app=true; got(); said.textContent='The app is on your phone.'; slot.firstChild.focus({preventScroll:true}); }}));
+  if(app) got(); else slot.append(el('button',{type:'button',class:'getapp','aria-label':'Get the app',text:'Get',onclick:()=>{ app=true; tally('app'); got(); said.textContent='The app is on your phone.'; slot.firstChild.focus({preventScroll:true}); }}));
   return el('section',{class:'appbar','aria-label':'Waymark Roadside app'}, appIcon(), el('div',{class:'words'},el('b',{text:'Waymark Roadside app'}),said), slot);
 }
 /* Asking for help in the app. It opens after the right first step, so it never stands in for 911. */
@@ -1243,6 +1243,7 @@ fetch(CARD+'.png').then(r=>r.ok?r.blob():null).then(b=>{ if(b) cardFile=new File
 /* The same words as the card, so the text message works with no link to open. */
 const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+ownNames().map(x=>'- '+x).join('\n')+'\n\n':'')+'If you are stranded:\n'+T.close2Card.map(x=>'- '+x).join('\n')+'\n\nKeep in the car:\n'+CARKIT.map(x=>'- '+(x[0]==='flares'?'Flares or bright markers':x[1])).join('\n')+'\n\nBefore you leave: Check the local weather and traffic reports.';
 function shareCard(){
+  tally('card');
   const said=el('p',{class:'said',role:'status'}), text=cardText();
   const d=el('dialog',{class:'pop','aria-labelledby':'poph'});
   const more=cardFile&&navigator.canShare&&navigator.canShare({files:[cardFile]});
@@ -1262,7 +1263,7 @@ function shareCard(){
 }
 function keepCard(){
   const share=btn('Share the card',shareCard);
-  return el('section',{class:'keep','aria-labelledby':'keeph'}, el('img',{src:CARD+'.png',alt:''}), el('div',{}, el('h2',{id:'keeph',text:'Snow Kit and Safety Steps'}), el('p',{text:'Keep these steps and the packing list on your phone.'}), own.size?el('p',{class:'mine',text:'Your text will also list what you still need to pack: '+ownNames().join(', ').toLowerCase()+'.'}):null), el('div',{class:'keepbtns'}, share, el('a',{class:'btn secondary',href:CARD+'.pdf',download:'snow-kit-and-safety-steps.pdf',onclick:hold.set,text:'Download as a PDF'})));
+  return el('section',{class:'keep','aria-labelledby':'keeph'}, el('img',{src:CARD+'.png',alt:''}), el('div',{}, el('h2',{id:'keeph',text:'Snow Kit and Safety Steps'}), el('p',{text:'Keep these steps and the packing list on your phone.'}), own.size?el('p',{class:'mine',text:'Your text will also list what you still need to pack: '+ownNames().join(', ').toLowerCase()+'.'}):null), el('div',{class:'keepbtns'}, share, el('a',{class:'btn secondary',href:CARD+'.pdf',download:'snow-kit-and-safety-steps.pdf',onclick:()=>{ tally('card'); hold.set(); },text:'Download as a PDF'})));
 }
 /* The learner's own car. Nothing is saved; the list only goes into the text they can send themselves. */
 let own=new Set();
@@ -1281,9 +1282,15 @@ function sClose1(){
     [ btn('Next',()=>go(sClose2)) ]);
 }
 function sClose2(){
-  place.drop(); /* the story is finished */
+  place.drop(); tally('finished'); /* the story is finished */
   show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), appBar(), keepCard(), $('extras') ],
     [ btn('Start over',()=>{ trail.length=0; own.clear(); place.drop(); go(sStart); },true), btn('Exit',()=>go(sExit)) ]);
+}
+/* Four counts for the site's visit counter: started, finished, app and card. Each is sent once per visit to the page, with no name attached. */
+const TALLY={started:'Started the story',finished:'Finished the story',app:'Selected Get for the app',card:'Selected the Snow Kit card'}, tallied=new Set();
+function tally(id){
+  if(tallied.has(id)) return; tallied.add(id);
+  if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'are-we-still-going-'+id,title:TALLY[id],event:true});
 }
 /* Two optional ratings. Each tap is counted once by the site's visit counter, with no name attached.
    The counter is only on the live page, so nothing is counted in a preview. */
@@ -1301,7 +1308,7 @@ function rateRow([id,q,low,high]){
 }
 function sExit(){ show('dark end',[ el('img',{class:'realpic',src:'stills/photo-heart.jpg',width:1100,height:603,alt:'A heart drawn in the snow on a car window.'}), h1('You are all done'), el('p',{text:'If you have a moment, select a number for each question. Ratings are optional and anonymous.'}), ...RATE.map(rateRow), el('section',{class:'rating tellme'}, el('h2',{text:'Have more to share?'}), el('p',{text:'Feel free to send feedback.'}), el('div',{class:'tellbtns'}, el('a',{class:'btn secondary',href:'mailto:laidman.amber@gmail.com?subject='+encodeURIComponent('Feedback on '+TITLE),text:'Email'}), el('a',{class:'btn secondary',href:'https://www.linkedin.com/in/amber-laidman/',target:'_blank',rel:'noopener'},'LinkedIn',el('span',{class:'sronly',text:' (opens in a new tab)'})))), el('p',{class:'bye',text:'You can close this page now.'}) ]); }
 const held=hold.get();
-if(held&&Array.isArray(held.own)){ own=new Set(held.own); car=held.car==='ev'?'ev':'gas'; app=!!held.app; trail.push(sStart,sClose1); go(sClose2); hold.set(); } else go(sStart);
+if(held&&Array.isArray(held.own)){ own=new Set(held.own); car=held.car==='ev'?'ev':'gas'; app=!!held.app; trail.push(sStart,sClose1); tallied.add('finished'); go(sClose2); hold.set(); /* already counted before the reload */ } else go(sStart);
 </script>
 </body>
 </html>
