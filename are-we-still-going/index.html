@@ -487,7 +487,7 @@ const T = {
   driveAlt: "A dark, snowy road between tall pine trees. The lights of another vehicle are far ahead.",
   slideNarr: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
   slideNarrAlt: "On a long curve the back of the car hits black ice, which is almost totally transparent, and slides to one side. If the back of the car slides, ease off the accelerator and steer in the direction of the skid. The car straightens out, you are still more than three hours from Jordan's family, and the snow is still falling.",
-  slideAlt: "A dark road curves through falling snow. A pale patch of ice lies on the curve, and the back of the car has swung to one side.",
+  slideAlt: "A dark, icy road curves into fog between snow-covered trees.",
   /* Both moves: Consumer Reports, 'Steer into a slide' (register row C11, page read Dec 25, 2026) */
   skidPress: "The wheels spin instead of rolling, so they have even less grip, and the back keeps sliding to the left. Try again.",
   skidEase: "You ease off the accelerator, as Consumer Reports advises. The engine stops spinning the wheels, which gives them a chance to grip. The back is still sliding to the left.",
@@ -1080,9 +1080,9 @@ const SLIDE=/^(.*?to one side\.) (If the back.*?skid\.) (The car straightens out
 const slideParts=a=>cut(a?T.slideNarrAlt:T.slideNarr,SLIDE), strandParts=a=>cut(a?T.strandNarrAlt:T.strandNarr,STRAND);
 /* Every step has its own picture. pos is the part of the picture to keep when it is cropped. */
 const PIC={
-  drive:['photo-drive','54% 60%',T.driveAlt], slide:['slide','50% 42%',T.slideAlt],
+  drive:['photo-drive','54% 60%',T.driveAlt], slide:['photo-slide','62% 60%',T.slideAlt],
   gap2:['follow-2','50% 72%','A dark, snowy road. Your car is close behind another car.'], gap3:['follow-3','50% 72%','There is a little more space between your car and the car ahead.'], gap5:['follow-5','50% 72%','There is a lot of space between your car and the car ahead.'], brakes:['follow-brake','50% 72%','The brake lights of the car ahead are on.'],
-  foot:['photo-pedals','50% 50%',''], wheel:['photo-wheel','45% 100%',''], straight:['straight','50% 45%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
+  foot:['photo-pedals','50% 50%',''], wheel:['photo-wheel','45% 100%',''], straight:['photo-drive','54% 60%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
   stuck:['photo-stuck','70% 45%','A dark car at night. Its front wheel is buried in deep snow.']
 };
 /* The story in order: heading, picture and words for each screen. */
@@ -1091,7 +1091,7 @@ const SCENES={
   strand:{title:'Stranded',list:a=>[['stuck',strandParts(a)[0]]],next:a=>go(()=>sSteps(a))}
 };
 /* The electric car has its own copy of every picture that shows the car. */
-const EVPICS=/^(drive|slide|straight|stuck|follow-|outside-)/, still=img=>'stills/'+(car==='ev'&&EVPICS.test(img)?'ev-':'')+img+'.jpg';
+const EVPICS=/^(follow-|outside-)/, still=img=>'stills/'+(car==='ev'&&EVPICS.test(img)?'ev-':'')+img+'.jpg';
 function sceneShell(key,panel,actions,opt={}){
   const [img,pos,alt]=PIC[key], src=still(img);
   show('scene'+(opt.choose?' choose':'')+(opt.cover?' cover':''),[ el('div',{class:'scenepic'}, el('img',{class:'fill',src,alt:''}), el('img',{src,alt,style:'object-position:'+pos,class:'shot '+(opt.shot||'')}), opt.fx||[]), el('div',{class:'scenetext'},panel) ],actions);
