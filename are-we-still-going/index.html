@@ -137,10 +137,7 @@
   /* Choose your car */
   .cars .view{padding-bottom:.4rem}.cars .view>p{margin-bottom:.6rem;line-height:1.35}
   .bay{position:relative;margin:0 0 .8rem;border:2px solid #CFE8F5;border-radius:1rem;overflow:hidden;background:#071525}
-  .stage svg{display:block;width:100%;height:auto;max-height:25vh}
-  .plate{position:absolute;left:0;top:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:.5rem .8rem;pointer-events:none}
-  .pname{font:700 1.9rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000}
-  .pkind{font-weight:700;font-size:.95rem;line-height:1.2;padding:.3rem .7rem;background:#fff;color:#111;border-radius:.4rem}
+  .stage svg{display:block;width:100%;height:auto;max-height:25vh;overflow:visible}
   .picks{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0 0 .8rem}
   .carpick{display:flex;flex-direction:column;align-items:center;min-height:48px;padding:.4rem .5rem .55rem;border:3px solid #8a8a8a;border-radius:.8rem;background:#0F2945;color:#fff;font-size:1rem;line-height:1.3;cursor:pointer}
   .carpick .mini{width:100%;max-width:8.5rem}.carpick svg{display:block;width:100%;height:auto}
@@ -676,8 +673,8 @@ const CARX=12.5, CARY=51.4, CARZ=.26, HUBS={gas:[285,1080,456],ev:[292,1078,462]
 const carSvg=id=>{ const [back,front,y]=HUBS[id], rim=x=>'<g transform="translate('+(CARX+x*CARZ)+' '+(CARY+y*CARZ)+')"><g class="spin"><image href="stills/car-'+id+'-rim.webp" x="-20.8" y="-20.8" width="41.6" height="41.6"/></g></g>';
   return '<g class="ride">'+(id==='gas'?'<g class="puff" fill="#cfd6dd"><circle cx="20" cy="176" r="6"/><circle cx="9" cy="170" r="8"/></g>':'')+'<image href="stills/car-'+id+'-body.webp" x="'+CARX+'" y="'+CARY+'" width="364" height="150.8"/>'+rim(back)+rim(front)+'</g>'; };
 const STAGE=id=>{ const c=id==='ev'?'#7CC4EA':'#E13F24', lamp=id==='ev'?'#dff3ff':'#ffdc9c';
-  return '<svg preserveAspectRatio="xMidYMax slice" viewBox="0 0 390 232" aria-hidden="true"><defs><linearGradient id="gasbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f55"/><stop offset=".45" stop-color="#1d1f22"/><stop offset="1" stop-color="#0d0e10"/></linearGradient><linearGradient id="evbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ea"/><stop offset=".5" stop-color="#3A8DC0"/><stop offset="1" stop-color="#1d5f8c"/></linearGradient><linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#15385c"/></linearGradient><linearGradient id="spot1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+lamp+'" stop-opacity=".85"/><stop offset="1" stop-color="'+lamp+'" stop-opacity="0"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity=".12"/></radialGradient></defs>'
-  +'<rect width="390" height="232" fill="url(#bay)"/><path d="M0 150H390M0 168H390M0 192H390M0 222H390M195 150V232M150 150L70 232M240 150L320 232M105 150L-50 232M285 150L440 232M60 150L-170 232M330 150L560 232" stroke="'+c+'" stroke-width="1" opacity=".35"/><path d="M84 0H140L250 190H20Z M250 0H306L370 190H140Z" fill="url(#spot1)"/>'
+  return '<svg viewBox="0 46 390 184" aria-hidden="true"><defs><linearGradient id="gasbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f55"/><stop offset=".45" stop-color="#1d1f22"/><stop offset="1" stop-color="#0d0e10"/></linearGradient><linearGradient id="evbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ea"/><stop offset=".5" stop-color="#3A8DC0"/><stop offset="1" stop-color="#1d5f8c"/></linearGradient><linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#15385c"/></linearGradient><linearGradient id="spot1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+lamp+'" stop-opacity=".85"/><stop offset="1" stop-color="'+lamp+'" stop-opacity="0"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity=".12"/></radialGradient></defs>'
+  +'<rect x="-400" width="1190" height="232" fill="url(#bay)"/><path d="M-400 150H790M-400 168H790M-400 192H790M-400 222H790M195 150V232M150 150L70 232M240 150L320 232M105 150L-50 232M285 150L440 232M60 150L-170 232M330 150L560 232" stroke="'+c+'" stroke-width="1" opacity=".35"/><path d="M84 0H140L250 190H20Z M250 0H306L370 190H140Z" fill="url(#spot1)"/>'
   +'<ellipse cx="195" cy="203" rx="186" ry="23" fill="#050c15"/><ellipse cx="195" cy="197" rx="186" ry="23" fill="#0c1826"/><ellipse cx="195" cy="197" rx="184" ry="22" fill="url(#disc)"/><ellipse class="ring" cx="195" cy="197" rx="184" ry="22" fill="none" stroke="'+c+'" stroke-width="4"/><ellipse cx="195" cy="196" rx="158" ry="9" fill="#000" opacity=".6"/>'
   +'<g class="flakes" fill="#fff"><circle cx="26" cy="94" r="2"/><circle cx="72" cy="88" r="1.800"/><circle cx="196" cy="58" r="2"/><circle cx="222" cy="50" r="1.600"/><circle cx="322" cy="84" r="2"/><circle cx="366" cy="82" r="1.900"/><circle cx="292" cy="62" r="1.500"/><circle cx="18" cy="118" r="2"/></g>'
   +'<path class="beam" d="'+(id==='ev'?'M357 143 L427 125 V191 L361 157Z':'M356 130 L426 112 V178 L360 144Z')+'" fill="url(#lamp)"/>'+carSvg(id)+'</svg>'; };
@@ -688,14 +685,13 @@ const CARS={
 };
 function sCar(){
   at(1,.04);
-  const stage=el('div',{class:'stage',role:'img'}), plate=el('div',{class:'plate'}), facts=el('dl',{class:'carfacts'}), said=el('p',{class:'sronly',role:'status'});
+  const stage=el('div',{class:'stage',role:'img'}), facts=el('dl',{class:'carfacts'}), said=el('p',{class:'sronly',role:'status'});
   const picks=Object.entries(CARS).map(([id,c])=>{ const b=el('button',{type:'button',class:'carpick '+id,onclick:()=>{ if(car===id) return; car=id; paint(); said.textContent=c.name+', '+c.kind.toLowerCase()+'. '+c.facts.map(f=>f.join(': ')).join('. ')+'.'; }}), i=el('span',{class:'mini','aria-hidden':'true'}); i.innerHTML='<svg preserveAspectRatio="xMidYMax slice" viewBox="20 56 350 146">'+carSvg(id)+'</svg>'; b.append(i,el('b',{text:c.name}),el('span',{text:c.kind})); return b; });
   const take=btn('',()=>{ if(calm.matches) return go(sTodo); take.disabled=true; stage.classList.add('off'); setTimeout(()=>{ if(stage.isConnected) go(sTodo); },900); });
   const paint=()=>{ const c=CARS[car]; stage.className='stage '+car; stage.innerHTML=STAGE(car); stage.setAttribute('aria-label',c.alt);
-    plate.replaceChildren(el('span',{class:'pname',text:c.name}),el('span',{class:'pkind',text:c.kind}));
     facts.replaceChildren(...c.facts.map(([k,v])=>el('div',{},el('dt',{text:k}),el('dd',{text:v}))));
     Object.keys(CARS).forEach((id,i)=>picks[i].setAttribute('aria-pressed',String(id===car))); take.textContent=c.take; };
-  show('dark cars',[ h1('Choose your car'), el('p',{text:'Select each car to compare them. Your choice changes parts of the story.'}), el('div',{class:'bay'},stage,plate), el('div',{class:'picks',role:'group','aria-label':'Cars'},picks), facts, said ],[ take ]);
+  show('dark cars',[ h1('Choose your car'), el('p',{text:'Select each car to compare them. Your choice changes parts of the story.'}), el('div',{class:'bay'},stage), el('div',{class:'picks',role:'group','aria-label':'Cars'},picks), facts, said ],[ take ]);
   paint();
 }
 /* A phone home screen. Reminders and Calendar open in place. Weather carries the alert and moves the story on. */
