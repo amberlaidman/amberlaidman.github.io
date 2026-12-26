@@ -407,7 +407,7 @@
 </main>
 <div id="park" hidden>
   <div id="extras">
-    <footer><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p>
+    <footer><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, app, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p>
       <details class="why"><summary>Sources for the safety advice</summary><ul class="sources">
         <li><a href="https://www.nhtsa.gov/winter-driving-tips" target="_blank" rel="noopener">National Highway Traffic Safety Administration (NHTSA), Winter Driving Tips<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -659,7 +659,7 @@ const PLACE='story-place', place={
 /* Screens are functions. The trail lets Back return to the one before. */
 const trail=[];
 /* A phone can open the PDF over this page. If it reloads on the way back, return to the card, not the title. */
-const HOLD='card-place', hold={ set(){ try{ sessionStorage.setItem(HOLD,JSON.stringify({own:[...own],car})); }catch(e){} }, drop(){ try{ sessionStorage.removeItem(HOLD); }catch(e){} }, get(){ try{ return JSON.parse(sessionStorage.getItem(HOLD)); }catch(e){ return null; } } };
+const HOLD='card-place', hold={ set(){ try{ sessionStorage.setItem(HOLD,JSON.stringify({own:[...own],car,app})); }catch(e){} }, drop(){ try{ sessionStorage.removeItem(HOLD); }catch(e){} }, get(){ try{ return JSON.parse(sessionStorage.getItem(HOLD)); }catch(e){ return null; } } };
 function go(fn){ hold.drop(); trail.push(fn); draw(); }
 function draw(){ here=null; $('park').append($('extras')); trail[trail.length-1](); backBtn.hidden = trail.length<2; }
 backBtn.addEventListener('click',()=>{ hold.drop(); if(trail.length>1){ trail.pop(); draw(); } });
@@ -1282,7 +1282,7 @@ function sClose1(){
 }
 function sClose2(){
   place.drop(); /* the story is finished */
-  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), el('p',{text:'Waymark Roadside can help if you get stuck. Ask for help in the app, or call.'}), keepCard(), $('extras') ],
+  show('dark pair',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), appBar(), keepCard(), $('extras') ],
     [ btn('Start over',()=>{ trail.length=0; own.clear(); place.drop(); go(sStart); },true), btn('Exit',()=>go(sExit)) ]);
 }
 /* Two optional ratings. Each tap is counted once by the site's visit counter, with no name attached.
@@ -1301,7 +1301,7 @@ function rateRow([id,q,low,high]){
 }
 function sExit(){ show('dark end',[ el('img',{class:'realpic',src:'stills/photo-heart.jpg',width:1100,height:603,alt:'A heart drawn in the snow on a car window.'}), h1('You are all done'), el('p',{text:'If you have a moment, select a number for each question. Ratings are optional and anonymous.'}), ...RATE.map(rateRow), el('section',{class:'rating tellme'}, el('h2',{text:'Have more to share?'}), el('p',{text:'Feel free to send feedback.'}), el('div',{class:'tellbtns'}, el('a',{class:'btn secondary',href:'mailto:laidman.amber@gmail.com?subject='+encodeURIComponent('Feedback on '+TITLE),text:'Email'}), el('a',{class:'btn secondary',href:'https://www.linkedin.com/in/amber-laidman/',target:'_blank',rel:'noopener'},'LinkedIn',el('span',{class:'sronly',text:' (opens in a new tab)'})))), el('p',{class:'bye',text:'You can close this page now.'}) ]); }
 const held=hold.get();
-if(held&&Array.isArray(held.own)){ own=new Set(held.own); car=held.car==='ev'?'ev':'gas'; trail.push(sStart,sClose1); go(sClose2); hold.set(); } else go(sStart);
+if(held&&Array.isArray(held.own)){ own=new Set(held.own); car=held.car==='ev'?'ev':'gas'; app=!!held.app; trail.push(sStart,sClose1); go(sClose2); hold.set(); } else go(sStart);
 </script>
 </body>
 </html>
