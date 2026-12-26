@@ -374,6 +374,18 @@
     .scenetext p{font-size:1.3rem}
     .scene .dock{grid-column:2;grid-row:3;padding:.5rem 2.5rem;max-width:26rem}
   }
+  /* A wide but short window, such as a computer at 200% zoom or a phone on its side: picture beside the words, so it is never cut off. */
+  @media (min-width:560px) and (max-height:480px){
+    .device.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;background:var(--black)}
+    .device.scene .topbar{grid-column:1/-1;grid-row:1}
+    .device.scene .view{display:contents}
+    .device.scene .scenepic{grid-column:1;grid-row:2/-1;align-self:start;position:sticky;top:0;height:calc(100vh - 4rem);max-height:none;min-height:0}
+    .device.scene .scenetext{grid-column:2;grid-row:2;border-top:0;padding-bottom:.6rem}
+    .device.scene .dock{grid-column:2;grid-row:3}
+    .scenepic img{object-fit:contain}.cover .scenepic .shot,.scenepic .shot[src*="photo-"]{object-fit:cover}
+    .scenepic .fill{display:block;inset:-3rem;width:calc(100% + 6rem);height:calc(100% + 6rem);object-fit:cover;filter:blur(24px) brightness(.45)}
+    .car .scenepic{display:flex;align-items:center;justify-content:center;background:#0b0c0e}.car .carframe{width:min(100%,calc((100vh - 4rem)*1.2))}
+  }
   .todo{font-weight:700}#extras footer a{color:#fff}
 </style>
 </head>
@@ -1043,7 +1055,7 @@ function sMap(){
   at(3,.88);
   const map=el('div',{class:'mapbox',role:'img','aria-label':T.mapAlt}), detail=el('div',{class:'way',role:'status'}); map.innerHTML=MAP;
   const lab=(x,y,text,cls)=>el('span',{class:'maplabel'+(cls?' '+cls:''),style:'left:'+x+'%;top:'+y+'%',text});
-  map.append(lab(24,82,'Baltimore'), lab(9,47,'New York'), lab(45,20,'Providence','oncoast'), lab(26,17,'Hartford','oninland'), lab(74,42,'Cape Cod'), lab(44,49,'Slow traffic','slow oncoast'), lab(48,9,'Heavier snow','slow oninland'));
+  map.append(lab(24,76,'Baltimore'), lab(9,47,'New York'), lab(45,20,'Providence','oncoast'), lab(26,17,'Hartford','oninland'), lab(74,42,'Cape Cod'), lab(44,49,'Slow traffic','slow oncoast'), lab(48,9,'Heavier snow','slow oninland'));
   let picked;
   const btns=WAYS.map(w=>{ const b=el('button',{type:'button',class:'waybtn','aria-pressed':'false',onclick:()=>{
       picked=w; btns.forEach(o=>o.setAttribute('aria-pressed',String(o===b))); map.className='mapbox '+w.id;
