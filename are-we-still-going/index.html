@@ -911,7 +911,7 @@ function sResults(title,sum,cards,next,redo,tip){
   if(cards.length) card(); else if(tip) box.append(tipBox(tip));
 }
 let trunkDone=false, packedCount=0; /* the last trunk result, shown when the learner is back on the website */
-const listed=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const listed=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
 function sPacked(missed){
   at(2,.62);
   const n=KIT.length-missed.length; trunkDone=!missed.length; packedCount=n;
@@ -919,23 +919,23 @@ function sPacked(missed){
     missed.map(k=>({head:k.label,why:car==='ev'&&k.ev||k.why,img:pic(k.id)})).concat({tag:'Tip',head:'Where to keep your kit',why:'Wisconsin\'s transportation department suggests keeping your kit in the back seat, in case the trunk jams or freezes shut.',img:'stills/back-seat.jpg',scene:true}), sShow, missed.length?()=>go(()=>sPacking(true)):null);
 }
 /* Send the packing list to Jordan, who writes back about the shovel. Nothing is really sent. */
-const THANKS='Thanks for doing that! ';
+const THANKS='Thanks for doing that! '; let asked='';
 function sShow(){
   at(2,.7);
   const said=el('p',{class:'sronly',role:'status'}), items=KIT.filter(k=>kit.has(k.id)).map(k=>k.label.toLowerCase());
-  /* Jordan's text carries the charging news, so it arrives whatever they packed, and even if they skip sending. */
-  const reply=thanks=>{
-    const body=(by('',T.jordanCharge)+(kit.has('shovel')?T.jordanPack:T.jordanAsk).replace(by('',THANKS),'')).replace(thanks?'':THANKS,items.length?'':'We still have time. ');
-    dock.replaceChildren(el('button',{type:'button',class:'banner drop',onclick:()=>go(sWhy)}, el('span',{class:'icon green','aria-hidden':'true'}), el('span',{class:'grow'}, el('span',{class:'from'},'Messages ',el('span',{text:'now'})), el('b',{text:'Jordan'}), el('span',{class:'body',text:items.length?body:body.replace('shovel too?','shovel?')}))));
+  /* Jordan's text carries the charging news, so it arrives whatever they packed. */
+  const reply=()=>{
+    const body=(by('',T.jordanCharge)+(kit.has('shovel')?T.jordanPack:T.jordanAsk).replace(by('',THANKS),'')).replace(items.length?'':THANKS,items.length?'':'We still have time. ');
+    dock.replaceChildren(el('button',{type:'button',class:'banner drop',onclick:()=>go(sWhy)}, el('span',{class:'icon green','aria-hidden':'true'}), el('span',{class:'grow'}, el('span',{class:'from'},'Messages ',el('span',{text:'now'})), el('b',{text:'Jordan'}), el('span',{class:'body',text:asked=items.length?body:body.replace('shovel too?','shovel?')}))));
     said.textContent='New message from Jordan.';
   };
   const send=btn('Send to Jordan',()=>{
     const me=el('p',{class:'bubble me',text:items.length?'The trunk is packed for tonight: '+listed(items)+'.':"I haven't packed the winter kit yet."});
     box.replaceChildren(me); dock.replaceChildren(); focusOn(me);
-    setTimeout(()=>{ if(me.isConnected) reply(items.length>0); },1500);
+    setTimeout(()=>{ if(me.isConnected) reply(); },1500);
   });
   const box=items.length?el('div',{}, el('p',{text:'Send Jordan a list of the kit items you packed.'}), el('ul',{class:'list'},items.map(t=>el('li',{text:t[0].toUpperCase()+t.slice(1)})))):el('div',{}, el('p',{text:'Let Jordan know you have not packed the kit yet.'}));
-  show('light',[ h1(items.length?'Show Jordan what you packed':'Text Jordan'), box, said ],[ send, btn('Skip',()=>reply(false),true) ]);
+  show('light',[ h1(items.length?'Show Jordan what you packed':'Text Jordan'), box, said ],[ send ]);
 }
 /* One item, one reason: the learner says what it is for before the drive. */
 const WHYGAS=[
@@ -965,7 +965,7 @@ function sBack(){
   const said=el('p',{class:'sronly',role:'status'}), log=el('div');
   const mine=(kit.has('shovel')?'':'Yes. ')+by('If we get stuck, we need it to clear snow from the exhaust pipe.','If we get stuck, we need it to clear snow from around the tires.');
   const me=el('p',{class:'bubble me',text:mine}); log.append(me);
-  show('light',[ h1('Jordan','msg-head'), el('p',{class:'bubble',text:kit.has('shovel')?'Why do we need a snow shovel?':'Do we need a snow shovel?'}), log, said ]);
+  show('light',[ h1('Jordan','msg-head'), el('p',{class:'bubble',text:asked||(kit.has('shovel')?'Why do we need a snow shovel?':'Do we need a snow shovel?')}), log, said ]);
   setTimeout(()=>{ if(!me.isConnected) return; log.append(el('p',{class:'bubble',text:T.jordanThanks})); said.textContent='Jordan: '+T.jordanThanks; },2200);
   setTimeout(()=>{ if(!me.isConnected) return;
     dock.append(el('button',{type:'button',class:'banner drop',onclick:()=>go(sParty)}, calIcon(), el('span',{class:'grow'}, el('span',{class:'from'},'Calendar ',el('span',{text:'now'})), el('b',{text:T.schedule[0]}), el('span',{class:'body',text:'Starts in 30 minutes'}))));
@@ -975,7 +975,7 @@ function sBack(){
 /* Marks the time between packing and leaving. */
 function sParty(){
   at(3,.12);
-  show('lock',[ el('p',{class:'clock',text:'5:15 PM'}), h1('Time for the party'), el('p',{text:T.party}) ],[ btn('Continue',()=>go(sReports)) ]);
+  show('lock',[ el('p',{class:'clock',text:'5:15 PM'}), h1('Time for the party'), el('p',{text:packedCount?T.party:T.party.replace('The car is packed, so you','You')}) ],[ btn('Continue',()=>go(sReports)) ]);
 }
 function sReports(){
   at(3,.3);
@@ -1062,7 +1062,7 @@ const slideParts=a=>cut(a?T.slideNarrAlt:T.slideNarr,SLIDE), strandParts=a=>cut(
 /* Every step has its own picture. pos is the part of the picture to keep when it is cropped. */
 const PIC={
   drive:['photo-drive','54% 60%',T.driveAlt], slide:['slide','50% 42%',T.slideAlt],
-  gap2:['follow-2','50% 90%','A dark, snowy road. Your car is close behind another car.'], gap3:['follow-3','50% 90%','There is a little more space between your car and the car ahead.'], gap5:['follow-5','50% 90%','There is a lot of space between your car and the car ahead.'], brakes:['follow-brake','50% 90%','The brake lights of the car ahead are on.'],
+  gap2:['follow-2','50% 72%','A dark, snowy road. Your car is close behind another car.'], gap3:['follow-3','50% 72%','There is a little more space between your car and the car ahead.'], gap5:['follow-5','50% 72%','There is a lot of space between your car and the car ahead.'], brakes:['follow-brake','50% 72%','The brake lights of the car ahead are on.'],
   foot:['photo-pedals','50% 50%',''], wheel:['photo-wheel','45% 100%',''], straight:['straight','50% 45%',''], turn:['photo-turn','54% 60%','A wide, snow-covered street at night, lit by rows of streetlights.'],
   stuck:['photo-stuck','70% 45%','A dark car at night. Its front wheel is buried in deep snow.']
 };
