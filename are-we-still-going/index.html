@@ -231,6 +231,9 @@
   .bubble.applink{display:flex;align-items:center;gap:.7rem;background:#fff;color:#111;border:1px solid #c4c4c9}.applink>span:last-child{min-width:0;overflow-wrap:anywhere}.applink b,.applink span span{display:block;line-height:1.3}.applink span span{font-size:.9rem}
   .pop.waymark{padding:0;overflow:auto}.waymark .apphead{background:#171717;padding:.8rem 1.2rem}.waymark .apphead img{display:block;height:2.4rem;width:auto;margin:0}.waymark .appbody{padding:1rem 1.2rem 1.2rem}
   .waymark dl{margin:.6rem 0 1rem;border:1px solid #c4c4c9;border-radius:.8rem}.waymark dl div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .9rem}.waymark dl div+div{border-top:1px solid #c4c4c9}.waymark dd{margin:0;font-weight:700;text-align:right}
+  .wait .view>:not(.sitehead){margin-left:1rem;margin-right:1rem}.wait .view>h1{margin-top:1rem}
+  .truckmap{border-radius:.8rem;overflow:hidden;margin:.2rem 0 .8rem}.truckmap svg{display:block;width:100%;height:auto}.waitrows{margin:0 0 .9rem;border:1px solid #c4c4c9;border-radius:.8rem}.waitrows div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .9rem}.waitrows div+div{border-top:1px solid #c4c4c9}.waitrows dd{margin:0;font-weight:700;text-align:right}.waitnote{font-weight:700}
+  @media (prefers-reduced-motion:no-preference){.towtruck{animation:tow 1.6s ease-out both}@keyframes tow{from{transform:translateX(-60px)}}}
   .badge{display:block;height:auto}.title .snowlogo{height:auto;width:min(46%,10.5rem)}
   @media (max-height:640px){.title .view{padding-top:.8rem}.title .snowlogo{width:7rem;margin-bottom:.4rem}.title h1{font-size:2rem;margin-top:0}}
   .sitehero.promo{display:grid;grid-template-columns:1fr 7.6rem;align-items:center;gap:.8rem}.sitehero .badge{width:100%}
@@ -412,7 +415,7 @@
 </main>
 <div id="park" hidden>
   <div id="extras">
-    <footer><p>Inspired by a real drive my partner and I made from Baltimore to Cape Cod in December 2026.</p><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, app, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p><p><a href="design-summary/" target="_blank" rel="noopener">Read the design summary<span class="sronly"> (opens in a new tab)</span></a> to learn how this story was made.</p><p>This page counts how many people start, finish, and select the app or the card. It does not collect names.</p>
+    <footer><p>Inspired by a real drive my partner and I made from Baltimore to Cape Cod in December 2026.</p><p>Made for the eLearning Designer's Academy December 2026 challenge, <a href="https://community.elearningacademy.io/c/design-challenges/december-2026-there-s-snow-place-like-home" target="_blank" rel="noopener">There's Snow Place Like Home<span class="sronly"> (opens in a new tab)</span></a>. Waymark Roadside is a fictional company. The websites, app, products, phone number, cars, weather and traffic are made up. Tesla is named because some advice comes from its owner's manual. Tesla did not take part in this page.</p><p><a href="design-summary/" target="_blank" rel="noopener">Explore the design summary<span class="sronly"> (opens in a new tab)</span></a> to learn how this story was made.</p><p>This page counts how many people start, finish, and select the app or the card. It does not collect names.</p>
       <details class="why"><summary>Sources for the safety advice</summary><ul class="sources">
         <li><a href="https://www.nhtsa.gov/winter-driving-tips" target="_blank" rel="noopener">National Highway Traffic Safety Administration (NHTSA), Winter Driving Tips<span class="sronly"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies" target="_blank" rel="noopener">Michigan State Police, winter driving emergencies<span class="sronly"> (opens in a new tab)</span></a></li>
@@ -1313,7 +1316,7 @@ function sSteps(alt){
     focusOn(q);
   };
   PARTS.forEach(x=>{ const [l,t,w,h]=x.box; spots[x.id]=el('button',{type:'button',class:'spot',style:`left:${l}%;top:${t}%;width:${w}%;height:${h}%`,onclick:()=>open(x)},el('span',{text:x.name})); });
-  const finish=btn('Continue',()=>go(()=>sHelp(alt)));
+  const finish=btn('Continue',()=>go(()=>alt?sHelp(alt):sWait()));
   show('scene choose busy car',[ el('div',{class:'scenepic'},frame), el('div',{class:'scenetext'}, h1(alt?'Practice: stuck in the snow':'Stuck in the snow'), says, box, count) ],[]);
   paint();
 }
@@ -1364,6 +1367,16 @@ function recapTexts(alt){
   const had=HAD.filter(x=>kit.has(x[0])), not=FORGOT.filter(x=>!kit.has(x[0]));
   if(alt) return [['me',"Me too! We talked about what we'd do if we ever got stuck."],['','Smart. Is the car packed?'],['me',not.length?'Almost! I never packed '+not.slice(0,2).map(x=>x[2]).join(' or ')+", so I'm doing that before we go anywhere.":"Yes, it's all packed!"],['',"Good! We\u2019ll see you when the roads are better."]];
   return [['me',way==='inland'?"Yes, we're okay! The snow was so bad in the hills, but help is here now.":"Yes, we're okay! It was scary, but help is here now."],['','Oh no. Did you have what you needed?'],['me',had.length?had[0][1]+(not.length?' '+not[0][1]:''):'Not really. I forgot most of the winter stuff, so it was freezing and I had to dig with my hands.'],['',"I'm just glad you're safe. We\u2019ll save you some food!"]];
+}
+/* Waiting for the truck. AAA lets members follow the truck on a map and shows when it will arrive. People who called get the same page from a text. The times are made up. */
+const TRUCKMAP='<svg viewBox="0 0 360 130" aria-hidden="true"><rect width="360" height="130" fill="#dfe8ee"/><path d="M-10 34 C70 10 120 60 180 40 S300 10 370 30" fill="none" stroke="#fff" stroke-width="7"/><path d="M250 -10 C240 40 270 90 262 140" fill="none" stroke="#fff" stroke-width="7"/><path d="M-10 92 C60 112 120 68 190 84 S280 96 318 66" fill="none" stroke="#fff" stroke-width="15"/><path d="M62 96 C120 80 140 72 190 84 S280 96 318 66" fill="none" stroke="#0F2945" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12"/><path d="M318 68 c-13 -17 -19 -24 -19 -33 a19 19 0 0 1 38 0 c0 9 -6 16 -19 33Z" fill="#C23319"/><circle cx="318" cy="35" r="7" fill="#fff"/><g class="towtruck"><circle cx="58" cy="92" r="27" fill="#0F2945" stroke="#fff" stroke-width="3"/><path d="M42 84h17v15h-17zM61 88h7l6 6v5h-13z" fill="#fff"/><circle cx="48" cy="101" r="4" fill="#E89651" stroke="#0F2945" stroke-width="2"/><circle cx="67" cy="101" r="4" fill="#E89651" stroke="#0F2945" stroke-width="2"/></g></svg>';
+function sWait(){
+  at(5,.88);
+  const map=el('div',{class:'truckmap',role:'img','aria-label':'A map with a roadside truck on its way to your car.'}); map.innerHTML=TRUCKMAP;
+  show('light web wait',[ el('div',{class:'sitehead'}, el('img',{class:'logo',src:'logo-white.png',alt:'Waymark Roadside'})), h1('Help is on the way'),
+    el('p',{text:app?'You check the Waymark Roadside app while you wait.':'Waymark Roadside texts you a link so you can follow the truck.'}), map,
+    el('dl',{class:'waitrows'},[['Time now','6:30 AM'],['Truck arrives','About 7:15 AM'],['Your location','Shared']].map(([a,b])=>el('div',{},el('dt',{text:a}),el('dd',{text:b})))),
+    el('p',{class:'waitnote',text:'Stay with the car. In an emergency, call 911.'}) ],[ btn('Continue',()=>go(()=>sHelp(false))) ]);
 }
 /* The phone shows that help arrived, or that you stayed home, before Riley's text opens. */
 function sHelp(alt){
