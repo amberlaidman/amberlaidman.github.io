@@ -118,7 +118,7 @@ button,summary{font-family:inherit}
 .name{text-transform:none;text-align:center;padding:1rem 0;margin:0 -1.1rem 1rem;border-bottom:1px solid #c9c9c6;font-size:1.6rem}
 .log{display:grid;gap:.5rem;margin:0 0 1rem}.bub{margin:0;max-width:82%;padding:.65rem .95rem;border-radius:1.1rem;background:#dededb;justify-self:start}.bub.me{background:#0F2945;color:#fff;justify-self:end}
 .draft{border:2px solid #767676;border-radius:1.1rem;padding:.65rem .95rem;background:#fff;margin:auto 0 .75rem}.draft~.acts{margin-top:0}
-.trunk{position:relative;margin:-1.1rem -1.1rem 1.1rem;overflow:hidden}.trunk{aspect-ratio:1.7;width:calc(100% + 2.2rem)}.trunk .near{position:absolute;left:0;top:0;width:126%;aspect-ratio:16/9}.trunk .bg{display:block;width:100%;height:100%;object-fit:cover}.trunk .in{position:absolute;height:auto;filter:drop-shadow(0 5px 4px rgba(0,0,0,.55));animation:drop .5s calc(var(--i)*.09s) cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+.trunk{position:relative;margin:-1.1rem -1.1rem 1.1rem;overflow:hidden}.trunk{aspect-ratio:1.7;width:calc(100% + 2.2rem)}.trunk .near{position:absolute;left:0;top:0;width:126%;aspect-ratio:16/9}.trunk.sedan{aspect-ratio:16/9}.trunk.sedan .near{width:100%}.trunk .bg{display:block;width:100%;height:100%;object-fit:cover}.trunk .in{position:absolute;height:auto;filter:drop-shadow(0 5px 4px rgba(0,0,0,.55));animation:drop .5s calc(var(--i)*.09s) cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
 .device{position:relative}.bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bits i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;background:var(--c);animation:bits 2.6s calc(.5s + var(--d)) ease-in both}.bits i:nth-child(3n){border-radius:50%;height:9px}@keyframes bits{from{transform:none;opacity:1}85%{opacity:1}to{transform:translate(var(--x),46rem) rotate(var(--r));opacity:0}}
 .party h1{font-size:2.3rem}[aria-disabled=true].btn{background:#fff;border-color:#767676}
 .shop{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.5rem}.shop button{width:100%;min-height:52px;display:grid;grid-template-columns:2.8rem 1fr auto;gap:.75rem;align-items:center;text-align:left;border:2px solid #767676;border-radius:.7rem;background:#fff;color:#171717;font:600 1rem/1.25 'Manrope',sans-serif;padding:.3rem .8rem;cursor:pointer}.shop img{width:2.8rem;height:2.4rem;object-fit:contain}.shop .tag{visibility:hidden;font-size:.95rem}.shop [aria-pressed=true]{background:#CFE8F5;border-color:#0F2945}.shop [aria-pressed=true] .tag{visibility:visible}.shop [aria-pressed=true] .tag::before{content:"\2713  "}
@@ -257,7 +257,7 @@ const SHOTS=[
  {part:'A commercial',ad:1,t:'You unpacked and set up the holiday lights.',d:'A woman in a holiday sweater hangs an ornament on a tree. Small lights blink red and green.',s:2.72,v:'[Music] You unpacked and set up the holiday lights.',h:pic('film-lights')+cap('You unpacked and set up the holiday lights.')},
  {part:'A commercial',ad:1,t:'You even left early.',d:'The music stops. Snow is wiped off a windshield and a car drives down a snowy road.',s:3.12,v:'[Music stops. Wind blows.] You even left early.',h:pic('film-road')+cap('You even left early.')},
  {part:'A commercial',ad:1,t:'You can still get stuck.',d:'A wheel spins in the snow, and the car does not move.',s:2.32,v:'[A wheel spins] You can still get stuck.',h:pic('film-wheel')+cap('You can still get stuck.')},
- {part:'A commercial',ad:1,t:'Did you pack warning lights?',d:'A car is stopped in the snow with its lights blinking. Then a hand sets a red warning triangle on the road.',s:5.4,v:'[Hazard lights click] Did you pack warning lights?',h:pic('film-tri')+cap('Did you pack warning lights?')},
+ {part:'A commercial',ad:1,t:'Did you pack flares or a reflective triangle?',d:'A car is stopped in the snow with its lights blinking. Then a hand sets a red warning triangle on the road.',s:5.4,v:'[Hazard lights click] Did you pack flares or a reflective triangle?',h:pic('film-tri')+cap('Did you pack flares or a reflective triangle?')},
  {part:'A commercial',ad:1,qr:1,t:'If you get stuck, ask for help in the app.',d:'The music comes back. A phone has the Waymark Roadside app open, and a truck moves along a map.',s:3.4,v:'[Music] If you get stuck, ask for help in the app.',c:'split',h:pic('film-car')+'<div class="ph"><div class="hd"><img src="img/logo-white.png" alt=""></div><div class="mp">'+TRUCKMAP+'</div><p>Help is on the way</p></div>'+cap('If you get stuck, ask for help in the app.')},
  {part:'A commercial',ad:1,qr:1,t:'Waymark Roadside. Be ready before you go.',d:'The Waymark Roadside logo over a snowy street at night.',s:3.4,v:'[Music] Waymark Roadside. Be ready before you go.',c:'end',h:pic('film-end')+'<img class="lg" src="img/logo-white.png" alt="">'+cap('Be ready before you go.')},
  {part:'The next show',t:'Up next: the holiday movie "Jingle Bells."',d:'A snowy neighborhood at night with holiday lights.',s:4.6,v:'[“Jingle Bells” plays] Next, tonight’s holiday movie.',h:pic('film-show')+line('<small>Up next, the holiday movie</small>Jingle Bells')}
@@ -551,7 +551,7 @@ function appCard(done,label){
   el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
 }
 function toggle(){ paused=!paused; room.classList.toggle('paused',paused); hold.textContent=paused?'Play':'Pause'; if(stage==='tail'){ stopped=paused; return; } if(room.classList.contains('playing')) paused?film.pause():film.play(); else if(paused){ clearTimeout(timer); left-=Date.now()-began; } else run(); }
-const ITEMS=[['blanket','Blanket',1],['gifts','Holiday gifts',0],['shovel','Snow shovel',1],['flash','Flashlight',1],['sand','Sand or kitty litter',1],['sled','Sled',0],['scraper','Ice scraper',1],['flares','Warning lights or triangle',1],['cables','Jumper cables',1],['warm','Gloves and a hat',1],['food','Water and food',1],['charger','Phone charger',1]];
+const ITEMS=[['blanket','Blanket',1],['gifts','Holiday gifts',0],['shovel','Snow shovel',1],['flash','Flashlight',1],['sand','Sand or kitty litter',1],['sled','Sled',0],['scraper','Ice scraper',1],['flares','Flares or reflective triangle',1],['cables','Jumper cables',1],['warm','Gloves and a hat',1],['food','Water and food',1],['charger','Phone charger',1]];
 function phone(cls,...nodes){ screen(true,...nodes); room.hidden=true; document.querySelector('.device').className='device '+cls; scrollTo(0,0); }
 const brand=()=>el('div',{class:'head'},el('img',{src:'img/logo-white.png',alt:'Waymark Roadside'}));
 /* Where each item sits in the trunk photo. */
@@ -584,7 +584,15 @@ const kitAll=ITEMS.filter(k=>k[2]), nameOf=k=>ITEMS.find(x=>x[0]===k)[1], low=t=
 const HOME=['blanket','warm','flash','food','charger'], fresh=()=>({trunk:new Set(['scraper','shovel','cables','sand']),checked:false,late:false,practice:false});
 let trip=fresh();
 /* The same trunk picture as the TV, moved in close, so both screens match. */
-const trunkPic=(set,alt)=>el('div',{class:'trunk'},el('div',{class:'near'},el('img',{class:'bg',src:'img/trunk.jpg',alt}),...packedIn(set)));
+const trunkPic=(set,alt)=>sedan(el('div',{class:'trunk'},el('div',{class:'near'},el('img',{class:'bg',src:by('img/trunk.jpg','img/trunk-sedan.jpg'),alt}),...packedIn(set))));
+/* The electric car is a sedan, so it gets its own trunk picture. Items sit inside each trunk, placed on the picture itself: middle, bottom edge and width in picture pixels. */
+const FLOOR={gas:{sand:[300,285,90],blanket:[300,335,135],shovel:[670,300,60],cables:[405,272,95],scraper:[565,300,55],charger:[575,330,70],flares:[698,336,95],warm:[425,340,110],food:[505,334,46],flash:[625,345,110]},
+ ev:{sand:[345,400,125],blanket:[338,482,168],shovel:[728,385,76],cables:[498,376,124],scraper:[630,402,70],charger:[636,430,82],flares:[720,394,106],warm:[468,478,132],food:[572,454,58],flash:[390,510,140]}};
+const sedan=p=>{ const ev=car==='ev'; if(ev) p.classList.add('sedan');
+ /* The gas picture is wider than its box, so its sides are cut off. */
+ const [off,k,h]=ev?[0,100/1100,619]:[-17.11,134.22/1100,461];
+ p.querySelectorAll('.in').forEach(i=>{ const [x,b,w]=FLOOR[car][i.getAttribute('src').slice(4,-4)]; i.style.left=off+(x-w/2)*k+'%'; i.style.top='auto'; i.style.bottom=(h-b)/h*100+'%'; i.style.width=w*k+'%'; });
+ return p; };
 const pageH=t=>el('h1',{tabindex:'-1',text:t}), para=t=>el('p',{text:t}), at=(a,b)=>trip.late?b:a;
 /* Feedback sits under the heading and above the choices, as it does in The Long Drive. */
 function show(theme,...nodes){ phone(theme,...nodes); say.textContent=''; const up=words.querySelector('.lift'); if(up) words.querySelector('h1').after(up); words.querySelector('h1').focus({preventScroll:true}); }
@@ -600,24 +608,24 @@ function choose(note){
  show('',scene('s-living','The holiday tree in your living room, with lights and red ornaments.'),pageH('What do you do next?'),para(typeof note==='string'?note:'Nobody has checked the trunk yet. The party starts at 7:30.'),
   ...pickOne('What do you do next?',[['Check the trunk',check1],...(hasApp?[]:[['Get the Waymark app',()=>openApp(()=>choose('The Waymark app is on your phone. Nobody has checked the trunk yet.'),'Close the app')]]),['Get ready for the party',home]]));
 }
-/* Four things are in the trunk. You add what the house has, then Jordan picks up the warning lights. */
+/* Four things are in the trunk. You add what the house has, then Jordan picks up a reflective triangle. */
 function check1(){
  trip.checked=true;
  const take=new Set(), count=el('p',{class:'count',role:'status',text:'Nothing added yet'});
- show('light',trunkPic(trip.trunk,'An open trunk with an ice scraper, a snow shovel, jumper cables and a bag of sand.'),pageH('The trunk has 4 of 10'),para('There are no warning lights, and you do not have any in the house. You can ask Jordan to pick some up.'),para('What do you bring from the house?'),count,
+ show('light',trunkPic(trip.trunk,'An open trunk with an ice scraper, a snow shovel, jumper cables and a bag of sand.'),pageH('The trunk has 4 of 10'),para('The trunk has no flares or reflective triangle, and you do not have either in the house. You can ask Jordan to pick one up.'),para('What do you bring from the house?'),count,
   el('div',{class:'grid',role:'group','aria-label':'Things in the house'},...HOME.map(k=>el('button',{type:'button','aria-pressed':'false',on:e=>{ take.has(k)?take.delete(k):take.add(k); e.currentTarget.setAttribute('aria-pressed',String(take.has(k))); count.textContent=take.size?take.size+' of 5 added':'Nothing added yet'; }},el('img',{src:'img/'+k+'.png',alt:''}),el('span',{text:nameOf(k)})))),
   el('div',{class:'acts'},btn('Close the trunk',()=>{ take.forEach(k=>trip.trunk.add(k)); lights(); })));
 }
 /* Jordan is still on the way home, so the missing lights can be fixed before you leave. */
 function lights(){
- const me='I checked the trunk. We don\'t have any warning lights. Can you pick some up on your way home?', them='Oh, I thought we had some! Yes, I\'ll stop at the store.';
+ const me='I checked the trunk. We don\'t have flares or a reflective triangle. Can you pick one up on your way home?', them='Oh, I thought we had one! Yes, I\'ll stop at the store.';
  const log=el('div',{class:'log'}), h=el('h1',{class:'name',tabindex:'-1',text:'Jordan'}), acts=el('div',{class:'acts'}), draft=el('p',{class:'draft',text:me});
  const add=(t,who)=>{ log.append(el('p',{class:'bub '+who},el('span',{class:'sronly',text:who?'You: ':'Jordan: '}),t)); say.textContent=(who?'You: ':'Jordan: ')+t; };
  acts.append(btn('Send',e=>{ e.currentTarget.remove(); draft.remove(); add(me,'me'); h.focus({preventScroll:true}); setTimeout(()=>{ if(!log.isConnected) return; trip.trunk.add('flares'); add(them,''); acts.append(btn('Continue',home)); },1600); }));
  show('light',h,log,draft,acts);
 }
 function home(){
- show('',scene('s-home','A house at night with holiday lights and snow in the yard.'),pageH('7:05 PM, Jordan is home'),para('There is still snow on the ground from last week, and it just started to snow again. The party is about 15 minutes away, and you both know the way.'),...(trip.checked?[para('Jordan put the new warning lights in the trunk.')]:[]),
+ show('',scene('s-home','A house at night with holiday lights and snow in the yard.'),pageH('7:05 PM, Jordan is home'),para('There is still snow on the ground from last week, and it just started to snow again. The party is about 15 minutes away, and you both know the way.'),...(trip.checked?[para('Jordan put the new reflective triangle in the trunk.')]:[]),
   ...pickOne('Do you go to the party?',[['Go now',()=>{ trip.went=true; drive(); }],['Wait and check the roads again',wait8],['Stay home',stay]]));
 }
 function wait8(){
@@ -691,7 +699,7 @@ function track(){
 /* Nothing here is a guess. Waymark says what each thing is for, and what to do if you do not have it. */
 /* An electric car has no exhaust pipe or engine. Its steps are the ones The Long Drive gives. */
 const jobs=()=>[{use:['shovel'],icon:by('pipe','tire'),job:by('Clear the exhaust pipe','Clear the snow around the tires'),with:'Use a snow shovel'},
- {use:['flares'],icon:'tri',job:'Help other drivers notice you',with:'Use warning lights or a triangle',name:'warning lights',no:'Turn on the dome light instead.'},
+ {use:['flares'],icon:'tri',job:'Help other drivers notice you',with:'Use flares or a reflective triangle',name:'flares or triangle',no:'Turn on the dome light instead.'},
  {use:['blanket','warm'],icon:'warmth',job:'Stay warm',with:'Use a blanket, gloves and a hat',name:'blanket or gloves',no:by('Run the engine now and then instead.','Use the seat heaters instead.')},
  {use:['charger'],icon:'battery',job:'Keep your phone on for the driver',with:'Use a phone charger',name:'phone charger',no:'Save your phone battery for the driver.'}];
 const away=min=>el('div',{class:'away'},el('p',{},'The truck is about ',el('b',{text:min+' minutes'}),' away'),raw('div',{class:'lane','aria-hidden':'true'},'<i style="width:'+(100-min*2)+'%">'+svg(ICON.help)+'</i>'));
@@ -715,7 +723,7 @@ function getin(){
  const lit=trip.took.has('flares');
  show('',scene(by('s-clear','ev-clear'),by('The back of a car in the snow at night. The exhaust pipe is clear, and the light inside is on.','The back of a blue car in the snow at night. The snow around a tire is cleared, and the light inside is on.')),pageH('Before you get in'),
   el('ul',{class:'did'},el('li',{},el('b',{text:by('The exhaust pipe is clear. ','The tires are clear. ')}),by('NHTSA says this helps prevent carbon monoxide poisoning.','AAA says to remove ice and snow from around your tires. An electric car has no exhaust pipe to clear.')),
-   el('li',{},el('b',{text:lit?'The warning lights are out. ':'The dome light is on. '}),lit?'The dome light is on too. NHTSA says to keep it on.':'NHTSA says to keep it on and put bright markers on the windows.')),
+   el('li',{},el('b',{text:lit?'You set out your reflective triangle. ':'The dome light is on. '}),'Tie something bright to your antenna, door or window and keep the dome light on.')),
   el('div',{class:'acts'},btn('Get in the car',()=>inside(0))));
 }
 const needs=()=>[
@@ -780,7 +788,7 @@ function mine(){
    return el('button',{type:'button',class:'act','aria-pressed':String(own.has(k)),on:e=>{ own.has(k)?own.delete(k):own.add(k); e.currentTarget.setAttribute('aria-pressed',String(own.has(k))); add.textContent=own.has(k)?'Added: '+item:''; tell(); }},el('b',{text:who}),add); })),
   out,remindBox(),el('div',{class:'acts'},btn('Next',stranded)));
 }
-const STEPS=['Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you.','Stay with your car.','Put bright markers on the windows and keep the dome light on.'];
+const STEPS=['Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you.','Stay with your car.','Tie something bright to your antenna, door or window and keep the dome light on.'];
 const GAS='lear the snow from the exhaust pipe';
 /* The card is the same one The Long Drive gives, for gas and electric cars. */
 const CARD='card/snow-kit-and-safety-steps';
@@ -788,7 +796,7 @@ let cardFile=null;
 fetch(CARD+'.png').then(r=>r.ok?r.blob():null).then(b=>{ if(b) cardFile=new File([b],'snow-kit-and-safety-steps.png',{type:'image/png'}); }).catch(()=>{});
 const lines=a=>a.map(x=>'- '+x).join('\n');
 /* The same words as the card, so the text message works with no link to open. */
-const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+lines(ownNames())+'\n\n':'')+'If you are stranded:\n'+lines([...STEPS,'Gas car: C'+GAS+', and run the engine only now and then.','Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.'])+'\n\nKeep in the car:\n'+lines(MINE.map(k=>k[0]==='flares'?'Flares or bright markers':k[1]))+'\n\nBefore you leave: Check the local weather and traffic reports.';
+const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+lines(ownNames())+'\n\n':'')+'If you are stranded:\n'+lines([...STEPS,'Gas car: C'+GAS+', and run the engine only now and then.','Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.'])+'\n\nKeep in the car:\n'+lines(MINE.map(k=>k[0]==='flares'?'Flares or reflective triangle':k[1]))+'\n\nBefore you leave: Check the local weather and traffic reports.';
 function shareCard(){
  const said=el('p',{class:'said',role:'status'}), text=cardText(), d=el('dialog',{class:'pop light','aria-labelledby':'poph'});
  const copy=btn('Copy the text',async()=>{
@@ -811,7 +819,7 @@ function stranded(){
   el('section',{class:'keep','aria-labelledby':'keeph'},el('img',{src:CARD+'.png',alt:''}),el('div',{},el('h2',{id:'keeph',text:'Snow Kit and Safety Steps'}),el('p',{text:'Keep these steps and the packing list on your phone.'}),...(own.size?[el('p',{class:'mine',text:'Your text will also list what you still need to pack: '+ownNames().join(', ').toLowerCase()+'.'})]:[])),
    el('div',{class:'keepbtns'},btn('Share the card',shareCard),el('a',{class:'btn plain',href:CARD+'.pdf',download:'snow-kit-and-safety-steps.pdf',text:'Download as a PDF'}))),
   el('div',{class:'acts'},btn('Next',done5)),
-  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/','Consumer Reports, winter driving tips'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
+  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/','Consumer Reports, winter driving tips'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
 }
 /* Two optional ratings, the same as The Long Drive. The counter is only on the live page, so nothing is counted in a preview. */
 const RATE=[['ready','How ready are you for a winter drive?','Not ready','Very ready'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']], rated={};
