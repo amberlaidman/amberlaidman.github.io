@@ -660,7 +660,7 @@ function goNow(){
 }
 function wait8(){
  trip.late=true;
- show('',scene('s-plow','A plow and a truck clear snow from a street at night.'),pageH('8:00 PM, you check again'),para('The main roads are plowed. The back roads still have snow.'),para('Checking first is a good call. NHTSA says to look at weather and traffic reports before you leave.'),
+ show('',scene('s-plow','A plow and a truck clear snow from a street at night.'),pageH('8:00 PM, you check again'),para('The main roads are plowed and traffic is light. The back roads still have snow.'),para('Checking first is a good call. NHTSA says to look at weather and traffic reports before you leave.'),
   ...pickOne('Do you go to the party?',[['Go now',()=>{ trip.went=true; drive(); }],['Stay home',stay]]));
 }
 function stay(){
