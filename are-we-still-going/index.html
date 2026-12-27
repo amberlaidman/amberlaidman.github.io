@@ -627,6 +627,8 @@ const sayNo=(says,t,tag)=>{ const cut=tag?0:t.indexOf('. ')+1; says.classList.ad
 const land=n=>{ n.tabIndex=-1; n.focus({preventScroll:true}); n.scrollIntoView({block:'nearest'}); };
 function pickOne(label,opts){
  const says=el('p',{class:'says lift',role:'status'}), box=el('div',{class:'acts opts',role:'group','aria-label':label},...opts.map(([t,go])=>el('button',{type:'button',class:'act',text:t,on:()=>{ if(typeof go==='string')sayNo(says,go); else go(); }})));
+ const key={'What do you do next?':'next','Do you go to the party?':'go','How do you drive?':'drive','How do you stop?':'stop','What do you do first?':'stuck'}[label];
+ if(key) box.setAttribute('data-q',key);
  return [says,box];
 }
 function choose(note){
@@ -853,6 +855,12 @@ function stranded(){
   el('div',{class:'acts'},btn('Next',done5)),
   el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.mass.gov/service-details/safe-winter-driving-tips','Commonwealth of Massachusetts, safe winter driving tips'],['https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/','Consumer Reports, winter driving tips'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
 }
+/* The first answer picked on each question, counted once per visit with no name attached. */
+const FIRSTPICK=new Set();
+function firstPick(key,q,a){ if(FIRSTPICK.has(key)||!(window.goatcounter&&window.goatcounter.count)) return; FIRSTPICK.add(key);
+  const slug=a.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+  window.goatcounter.count({path:'are-we-still-going-party-first-'+key+'-'+slug,title:'The party nearby, first answer to "'+q+'": '+a,event:true}); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button'), g=b&&b.closest('[data-q]'); if(g) firstPick(g.dataset.q,g.getAttribute('aria-label'),b.textContent); },true);
 /* The same four counts as The Long Drive. Each is sent once per visit to the page, with no name attached. */
 const TALLY={started:'Started the story',finished:'Finished the story',app:'Selected the Waymark app',card:'Selected the Snow Kit card'}, tallied=new Set();
 function tally(id){

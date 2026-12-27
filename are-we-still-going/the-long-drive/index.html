@@ -1037,7 +1037,7 @@ const WHYEV=[
 ];
 function sWhy(){
   at(2,.78);
-  const says=el('p',{class:'whysays',role:'status'}), opts=el('div',{role:'group','aria-label':'Reasons'});
+  const says=el('p',{class:'whysays',role:'status'}), opts=el('div',{role:'group','aria-label':'Reasons','data-q':'why'});
   by(WHYGAS,WHYEV).forEach(w=>{ const b=el('button',{type:'button',class:'act',text:w.t,onclick:()=>{
     says.textContent=w.f; b.disabled=true;
     if(w.ok){ opts.querySelectorAll('button').forEach(o=>{ if(o!==b&&!o.disabled) o.remove(); }); b.prepend('\u2713 '); dock.replaceChildren(btn('Text Jordan back',()=>go(sBack))); }
@@ -1139,7 +1139,7 @@ const REPLIES_NEXT={
 };
 function sThread(){
   at(3,.5);
-  const box=el('div'), opts=el('div',{role:'group','aria-label':'Your choices'});
+  const box=el('div'), opts=el('div',{role:'group','aria-label':'Your choices','data-q':'reply'});
   REPLIES.forEach(r=>opts.append(el('button',{type:'button',class:'reply',text:r.t,onclick:()=>{
     const me=el('p',{class:'bubble me',text:r.t});
     const nodes=[me, el('div',{class:'feedback'},el('p',{text:FB[r.id]}))];
@@ -1199,7 +1199,7 @@ function sMap(){
     }}, el('b',{class:'eta',text:w.time}), el('span',{text:w.name})); return b; });
   /* The inland route is a poor choice tonight, but it is theirs to make. The drive changes to match. */
   const leave=()=>{ way=picked.id; go(sStop); };
-  const take=()=>{ if(picked.id==='coast') return leave(); const ask=el('p',{class:'pick',text:T.inland}); detail.replaceChildren(ask); dock.replaceChildren(btn('Take I-84',leave),btn('Compare again',()=>btns[0].click(),true)); focusOn(ask); };
+  const take=()=>{ firstPick('route','Which route do you take?',picked.name); if(picked.id==='coast') return leave(); const ask=el('p',{class:'pick',text:T.inland}); detail.replaceChildren(ask); dock.replaceChildren(btn('Take I-84',leave),btn('Compare again',()=>btns[0].click(),true)); focusOn(ask); };
   show('light map',[ map, el('div',{class:'sheet'}, h1('Directions to Cape Cod','maphead'), el('p',{class:'etasub',text:T.compare}), el('div',{class:'ways',role:'group','aria-label':'Routes'},btns), detail) ]);
 }
 /* Scenes: the picture takes over the screen and the narration moves one part at a time. */
@@ -1234,7 +1234,7 @@ function sScene(key,alt,i){
 }
 function sTurn(alt){
   at(4,.86);
-  const box=el('div'), opts=el('div',{role:'group','aria-label':'Your choices'});
+  const box=el('div'), opts=el('div',{role:'group','aria-label':'Your choices','data-q':'keep-going'});
   opts.append(
     el('button',{type:'button',class:'reply',text:TURN[0],onclick:()=>{ const f=el('p',{text:by(FB.back,FB.back.replace('Your car','Jordan\'s car'))}); box.replaceChildren(f);
       dock.replaceChildren(btn('Continue',REPLIES_NEXT.hotel)); focusOn(f); }}),
@@ -1249,7 +1249,7 @@ function sSpeed(alt){
   sceneShell('behind',[ h1('A car behind you'), says, box ],[],{choose:true});
   const say=t=>{ says.textContent=t; view.querySelector('.scenetext').scrollTop=0; };
   const done=()=>{ say(T.speedStay); box.replaceChildren(); dock.replaceChildren(btn('Continue',()=>go(()=>sFollow(alt)))); focusOn(says); };
-  box.append(el('p',{text:T.speedNarr}),el('p',{class:'prompt',text:q}),el('div',{role:'group','aria-label':q},[['Speed up to the speed limit',()=>say(T.speedLimit)],['Match the speed of the car behind us',()=>say(T.speedMatch)],['Stay at 35',done]].map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn}))));
+  box.append(el('p',{text:T.speedNarr}),el('p',{class:'prompt',text:q}),el('div',{role:'group','aria-label':q,'data-q':'speed'},[['Speed up to the speed limit',()=>say(T.speedLimit)],['Match the speed of the car behind us',()=>say(T.speedMatch)],['Stay at 35',done]].map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn}))));
 }
 /* Space and braking behind another car. The gap in the picture changes with each choice. */
 const CONDS=[['Falling snow makes it hard to see',true],['The road is straight',false],['The road is slick',true]];
@@ -1258,7 +1258,7 @@ function sFollow(alt){
   const says=el('p',{class:'says',role:'status',text:''}), box=el('div'), intro=el('div',{},el('p',{text:T.gapRule}));
   sceneShell('gap2',[ h1('A car ahead'), says, intro, box ],[],{choose:true});
   const say=t=>{ says.textContent=t; view.querySelector('.scenetext').scrollTop=0; };
-  const ask=(q,opts)=>{ const t=el('p',{class:'prompt',text:q}); box.replaceChildren(t,el('div',{role:'group','aria-label':q},opts.map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn})))); return t; };
+  const ask=(q,opts)=>{ const t=el('p',{class:'prompt',text:q}); box.replaceChildren(t,el('div',{role:'group','aria-label':q,'data-q':'brake'},opts.map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn})))); return t; };
   const done=()=>{ say(T.brakeGentle); box.replaceChildren(); dock.replaceChildren(btn('Continue',()=>go(()=>sScene('drive',alt,1)))); focusOn(says); };
   const brake=()=>{ dock.replaceChildren(); setPic('brakes'); says.textContent='';
     focusOn(ask('The brake lights ahead come on. How should Jordan slow down?',[['Wait, then brake hard',()=>say(T.brakeHard)],['Brake early and gently',done],['Steer around the car',()=>say(T.brakeSteer)]])); };
@@ -1271,7 +1271,7 @@ function sFollow(alt){
       if(found.size<2){ says.textContent=''; focusOn(total); return; }
       intro.remove(); say(T.gap5); box.replaceChildren(total,el('p',{text:T.count})); dock.replaceChildren(btn('Continue',brake)); focusOn(says);
     }}); return b; };
-  box.append(el('p',{class:'prompt',text:T.gapAsk}),total,el('div',{role:'group','aria-label':T.gapAsk},CONDS.map(cond)));
+  box.append(el('p',{class:'prompt',text:T.gapAsk}),total,el('div',{role:'group','aria-label':T.gapAsk,'data-q':'gap'},CONDS.map(cond)));
 }
 /* Handle the slide: one move for your feet, one for the wheel. The car reacts to each. */
 function sSkid(alt){
@@ -1280,7 +1280,7 @@ function sSkid(alt){
   sceneShell('foot',[ h1('The car is sliding'), says, box ],[],{shot:'sliding',choose:true,cover:true});
   ['wheel','straight'].forEach(k=>{ new Image().src=still(PIC[k][0]); });
   const shot=view.querySelector('.shot'), wrong=why=>()=>{ shot.className='shot worse'; says.textContent=why; };
-  const ask=(q,opts,cls)=>{ const t=el('p',{class:'prompt',text:q}); box.replaceChildren(t,el('div',{class:cls,role:'group','aria-label':q},opts.map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn})))); return t; };
+  const ask=(q,opts,cls)=>{ const t=el('p',{class:'prompt',text:q}); box.replaceChildren(t,el('div',{class:cls,role:'group','aria-label':q,'data-q':cls==='wheel'?'skid-steer':'skid-pedal'},opts.map(([text,fn])=>el('button',{type:'button',class:'act',text,onclick:fn})))); return t; };
   const steer=()=>{ setPic('wheel','sliding'); says.textContent=by(T.skidEase,T.skidEaseEv);
     focusOn(ask('Which way should Jordan steer?',[['Steer left',done],['Steer right',wrong(T.skidRight)]],'wheel')); };
   const done=()=>{ setPic('straight'); says.textContent='Jordan steers to the left, in the direction of the skid, and the car straightens out.'; const f=el('p',{text:T.skidLeft}); box.replaceChildren(f);
@@ -1322,7 +1322,7 @@ function sSteps(alt){
     if(wait){ says.classList.add('bad'); says.replaceChildren(el('strong',{text:'Not yet.'}),' '+wait); box.replaceChildren(...(dock.children.length?[]:[el('p',{class:'todo',text:'Select another part of the car.'})])); focusOn(says); return; }
     if(done.has(x.id)){ says.textContent=x.yes; box.replaceChildren(); focusOn(says); return; }
     const q=el('h2',{class:'askh',tabindex:'-1',text:x.q}), opts=[[x.wrong,timeLeft(x.no),x.id==='call'?'Not first.':'Not safe.'],[x.alt,x.noAlt,x.altSays]]; opts.splice(x.at,0,[x.right]);
-    box.replaceChildren(q,el('div',{role:'group','aria-label':x.q},opts.map(([text,no,tag])=>el('button',{type:'button',class:'act',text,onclick:()=>{
+    box.replaceChildren(q,el('div',{role:'group','aria-label':x.q,'data-q':'stuck-'+x.id},opts.map(([text,no,tag])=>el('button',{type:'button',class:'act',text,onclick:()=>{
       if(no){ slips.add(x.id); says.classList.add('bad'); says.replaceChildren(el('strong',{text:tag}),' '+no); focusOn(says); return; }
       done.add(x.id); now=null; paint(); const u=USE[car==='ev'&&x.id==='sporadic'?'heat':x.id], left=PARTS.filter(y=>!done.has(y.id)), here=left.some(y=>y.place===where&&!early(y));
       says.classList.remove('bad'); says.textContent=(x.id==='call'?(app?'You ask Waymark Roadside for help in the app. ':'You call Waymark Roadside. '):'')+(u?(kit.has(u[0])?u[1]:u[2])+' ':'')+x.yes;
@@ -1459,6 +1459,12 @@ function sClose2(){
   show('dark',[ logo(), h1('If you are stranded'), el('ul',{class:'list'},by(T.close2,T.close2Ev).map(t=>el('li',{text:t}))), keepCard(), $('extras') ],
     [ btn('Next',()=>go(sExit)) ]);
 }
+/* The first answer picked on each question, counted once per visit with no name attached. */
+const FIRSTPICK=new Set();
+function firstPick(key,q,a){ if(FIRSTPICK.has(key)||!(window.goatcounter&&window.goatcounter.count)) return; FIRSTPICK.add(key);
+  const slug=a.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+  window.goatcounter.count({path:'are-we-still-going-first-'+key+'-'+slug,title:'The long drive, first answer to "'+q+'": '+a,event:true}); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button'), g=b&&b.closest('[data-q]'); if(g) firstPick(g.dataset.q,g.getAttribute('aria-label'),b.textContent); },true);
 /* Four counts for the site's visit counter: started, finished, app and card. Each is sent once per visit to the page, with no name attached. */
 const TALLY={started:'Started the story',finished:'Finished the story',app:'Selected Get for the app',card:'Selected the Snow Kit card'}, tallied=new Set();
 function tally(id){
