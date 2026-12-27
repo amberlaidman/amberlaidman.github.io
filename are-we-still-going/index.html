@@ -364,12 +364,11 @@ let shown=false;
 function roi(){
  const part=(name,...body)=>el('p',{},el('b',{text:name+': '}),...body);
  return el('details',{class:'roi'},el('summary',{text:'What Waymark gets'}),
-  part('Goal','More members, and fewer of them stranded in a storm.'),
-  part('Return','What new and kept members pay, compared with what the stories cost to build and update.'),
+  part('Return','What new and kept members pay, compared with what the ad and website cost to make and run.'),
   el('h3',{text:'How you would know'}),
-  el('ul',{},...['Visits that start and finish a story','App and Snow Kit card selections','New members from a story','For signed-in members who agree, renewals and storm day calls'].map(t=>el('li',{text:t}))),
-  part('Safety',el('a',{href:'https://www.sciencedirect.com/science/article/abs/pii/S0001457511000030',target:'_blank',rel:'noopener'},'A review of 67 studies',newTab()),' found road safety campaigns cut accidents about 9% on average. A test would show whether these stories help too.'),
-  part('Next step','For one winter, offer it to some members and compare them with the rest.'));
+  el('ul',{},...['Website visits, and how many go all the way through','App and Snow Kit card selections','New members from the website or the ad\u2019s QR code','Renewals, and calls for help in snow or ice'].map(t=>el('li',{text:t}))),
+  part('Safety',el('a',{href:'https://www.sciencedirect.com/science/article/abs/pii/S0001457511000030',target:'_blank',rel:'noopener'},'A review of 67 studies',newTab()),' found road safety campaigns cut accidents about 9% on average. A test would show what this ad and website do.'),
+  part('Next step','Run the ad and website in a few areas for one winter, and compare them with similar areas.'));
 }
 function cover(){
  trail.length=0; $('topbar').hidden=true;
