@@ -367,8 +367,8 @@ function cover(){
   el('p',{text:'You are hired to help Waymark customers plan ahead and drive with caution this winter.'}),
   el('p',{text:'The approach starts with how they find Waymark. Some people search before a trip. Others are not thinking about it until an ad comes on.'}),
   el('div',{class:shown?'pick':'pick late'},el('h2',{text:'Now you are the customer. How do you find Waymark?'}),
-  card('a',{href:'the-long-drive/'},'photo-title-close','By search','The long drive','You look up what to pack for an overnight trip.'),
-  card('button',{type:'button',on:()=>before()},'s-home','By TV commercial','The party nearby','You turn on the weather before a short drive.')),
+  card('a',{href:'the-long-drive/'},'photo-title-close','By search','The Long Drive','You look up what to pack for an overnight trip.'),
+  card('button',{type:'button',on:()=>before()},'s-home','By TV commercial','The Party Nearby','You turn on the weather before a short drive.')),
   el('p',{class:'by',text:'Prepared by Amber Laidman'}),el('p',{class:'by fict',text:'Waymark Roadside is a fictional company.'}));
  shown=true;
  return h;
@@ -724,7 +724,7 @@ function help(){
 }
 function finish(){
  const gone=trip.practice||!trip.went; const miss=kitAll.filter(k=>!trip.trunk.has(k[0])).map(k=>k[1]);
- show('',scene('s-friends','Friends pass food around a candlelit holiday dinner table.'),pageH(gone?'Be ready next time':'You made it to the party'),para(gone?'Your friends miss you, but you and Jordan are safe at home.':'You are late, but everyone saved you a seat.'),
+ show('',scene('s-friends','Friends pass food around a candlelit holiday dinner table.'),pageH(gone?'Safe at home':'You made it to the party'),para(gone?'Your friends miss you, but you and Jordan are safe at home.':'You are late, but everyone saved you a seat.'),
   ...(miss.length?[el('p',{class:'now',text:'Still missing from your trunk'}),el('ul',{class:'miss'},...miss.map(t=>el('li',{text:t})))]:[el('p',{class:'now',text:'Your trunk has all 10 things.'})]),
   el('div',{class:'acts'},btn('Continue',mine)));
 }
@@ -841,7 +841,7 @@ function thanks5(){
 const SCRAPER='<svg viewBox="-8 -23 58 46" width="58" height="46"><g transform="rotate(-8)"><path d="M-3 -14 h8 l3 5 v18 l-3 5 h-8z" fill="#E13F24" stroke="#171717"/><path d="M-3 -14 h3.500 v28 h-3.500z" fill="#fff"/><path d="M8 -4.500 L34 -3.500 Q39 0 34 3.500 L8 4.500Z" fill="#E13F24" stroke="#171717"/><path d="M18 -5 h15 q5 5 0 10 h-15z" fill="#0c0c0c" stroke="#E7E7E5"/></g><g fill="#fff" stroke="#7fb4d2" stroke-width=".7"><circle cx="13" cy="-11" r="2.600"/><circle cx="20" cy="-9" r="1.600"/><circle cx="12" cy="11" r="2"/><circle cx="19" cy="10" r="1.500"/></g></svg>';
 $('ice').append(el('div',{class:'icebar'},...STAGES.map((_,k)=>el('span',{class:'seg',style:'left:'+k*20+'%'})),el('span',{class:'frost'})),raw('span',{class:'scraper'},SCRAPER));
 function track5(part,far){
- $('topbar').hidden=false; $('topbar').classList.toggle('plain',far===null); $('part').textContent='Part '+part+' of 5: '+STAGES[part-1]; $('ice').style.setProperty('--at',((part-1+far)*20).toFixed(1));
+ $('topbar').hidden=false; $('topbar').classList.toggle('plain',far===null); $('part').textContent='Part '+part+' of 5: '+(part===5&&!trip.went&&!trip.practice?'The end':STAGES[part-1]); $('ice').style.setProperty('--at',((part-1+far)*20).toFixed(1));
  const been=new Set(trail.map(t=>t.part)); $('ice').querySelectorAll('.seg').forEach((n,k)=>{ n.innerHTML=(k+1<part||far===1)&&been.has(k+1)?'<svg viewBox="0 0 15 13"><path d="M2 7l4 4 7-9" fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':''; });
 }
 const copyTrip=t=>({...t,trunk:new Set(t.trunk),took:new Set(t.took||[])});
@@ -853,7 +853,7 @@ const first=before;
 before=step5(1,null,before); pickCar=step5(1,null,pickCar); start=step5(1,0,start); watch=step5(1,from=>from>=APP?.6:.15,watch); game=step5(1,.4,game); next=step5(1,.8,next); texts=step5(1,.9,texts);
 choose=step5(2,.1,choose); check1=step5(2,.4,check1); lights=step5(2,.75,lights);
 home=step5(3,.2,home); wait8=step5(3,.55,wait8); stay=step5(3,.8,stay); drive=step5(3,.85,drive);
-stuck=step5(4,.05,stuck); request=step5(4,n=>.25+n*.18,request); joinLate=step5(4,.78,joinLate); track=step5(4,.9,track);
+stuck=step5(4,.05,stuck); request=step5(4,n=>.25+n*.16,request); joinLate=step5(4,.78,joinLate); track=step5(4,.9,track);
 tips=step5(5,.05,tips); outside=step5(5,.2,outside); getin=step5(5,.4,getin); inside=step5(5,n=>n?.7:.55,inside); help=step5(5,.85,help); finish=step5(5,.92,finish); mine=step5(5,.95,mine); stranded=step5(5,.98,stranded); done5=step5(5,1,done5); thanks5=step5(5,1,thanks5);
 /* From the app, or a call, Back returns to the screen that opened it. Otherwise it goes one screen back. */
 $('back').addEventListener('click',()=>{
