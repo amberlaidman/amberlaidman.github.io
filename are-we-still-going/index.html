@@ -380,6 +380,7 @@ function before(){
  show('',pageH('Before you start'),el('img',{class:'beforepic',src:'img/photo-before.jpg',alt:'A house at night, with holiday lights along the roof and the front path.'}),
   el('p',{text:'Tonight, you and your partner Jordan plan to drive to a holiday party a few miles away.'}),
   el('p',{text:'You will practice packing a winter kit, deciding when to go, driving in snow, and staying safe if you get stuck.'}),
+  el('p',{text:'It takes about 10 minutes.'}),
   el('label',{class:'confirm',for:'parked'},box,el('span',{text:'I am not driving right now.'})),err,
   el('div',{class:'acts'},btn('Start the story',()=>{ if(box.checked) return pickCar(); err.textContent='Select the box to confirm you are not driving, then start the story.'; box.setAttribute('aria-invalid','true'); box.focus(); })));
 }
