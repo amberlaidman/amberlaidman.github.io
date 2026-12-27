@@ -172,6 +172,8 @@ button,summary{font-family:inherit}
 .truckmap.tall{background:#dfe8ee}.truckmap.tall svg{height:auto!important}.area,.truckmap.tall{position:relative;flex:none;width:calc(100% + 2.2rem);height:11rem;margin:0 -1.1rem;overflow:hidden}.truckmap.tall{height:auto}.area svg,.truckmap.tall svg{display:block;width:100%;height:100%}.area p{position:absolute;left:50%;top:14%;transform:translateX(-50%);margin:0;background:#0F2945;color:#fff;font-weight:700;font-size:.95rem;padding:.2rem .8rem;border-radius:2rem;white-space:nowrap}
 .area.inset{width:100%;height:9rem;margin:.25rem 0 1rem;border-radius:1rem}.sheet{position:relative;flex:1;display:flex;flex-direction:column;margin:-1.3rem -1.1rem 0;padding:1.2rem 1.1rem 0;background:#f4f4f2;border-radius:1.4rem 1.4rem 0 0}
 .sos{display:flex;align-items:center;justify-content:center;gap:.75rem;width:100%;min-height:4.2rem;margin:.25rem 0 1rem;border:0;border-radius:1.1rem;background:#C23319;color:#fff;font:700 1.25rem/1.2 'Manrope',sans-serif;cursor:pointer}.sos svg{width:2.1rem;height:2.1rem}
+.area:not(.inset){height:9rem}.tipsrow small{display:block;font-weight:400;font-size:.9375rem}.bar2 .joinpill{min-height:44px;padding:.4rem 1.1rem;border:0;border-radius:2rem;background:#fff;color:#171717;font:700 1rem 'Manrope',sans-serif;cursor:pointer}.tipsrow{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3rem;margin:0 0 .75rem;padding:.4rem .9rem;border:2px solid #767676;border-radius:1.1rem;background:#fff;color:#171717;font:700 1.0625rem/1.3 'Manrope',sans-serif;text-align:left;cursor:pointer}.tipsrow svg{width:1.8rem;height:1.8rem;color:#0F2945}.tipsrow i{margin-left:auto;font-style:normal;font-size:1.5rem}
+.snowtips{list-style:none;margin:0 0 1rem;padding:0}.snowtips li{border-top:1px solid #c4c4c9;padding:1rem 0}.snowtips li:first-child{border:0;padding-top:0}.snowtips h2{margin:0 0 .25rem;font-size:1.25rem}.snowtips p{margin:0}.snowtips .from{font-size:.95rem;color:#55555c;margin-top:.25rem}
 .halves{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0 0 1rem}.half{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;min-height:6.4rem;padding:.8rem .9rem;border:2px solid #767676;border-radius:1.1rem;background:#fff;color:#171717;font:400 .9375rem/1.3 'Manrope',sans-serif;text-align:left;cursor:pointer}.half svg{width:1.8rem;height:1.8rem;color:#0F2945;margin-bottom:.25rem}.half b{font-size:1.0625rem}.four .half{align-items:center;justify-content:center;text-align:center;min-height:7rem}.four svg{width:2.4rem;height:2.4rem}
 .dock{position:sticky;bottom:0;z-index:3;margin:auto -1.1rem -1.4rem;background:#fff}.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #767676}.tabs button{min-height:3.9rem;padding:.45rem .1rem;border:0;border-top:4px solid transparent;background:#fff;color:#171717;font:600 .8125rem/1.1 'Manrope',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;cursor:pointer}.tabs [aria-current]{color:#C23319;border-top-color:#C23319;font-weight:800}
 .shut{display:block;width:100%;min-height:3rem;border:0;background:var(--black);color:#fff;font:700 1rem/1 'Manrope',sans-serif;cursor:pointer}.light .tabs :focus-visible,.light .shut:focus-visible{outline-offset:-5px;box-shadow:inset 0 0 0 3px #fff}.light .shut:focus-visible{outline-color:#fff;box-shadow:none}
@@ -508,7 +510,7 @@ function game(){
 }
 /* The code opens a page to get the app. The app makes the shopping list. */
 /* Scanning the code puts the app on the phone and opens it for the first time. After that it opens on its home screen. */
-function getapp(){ const t=trail[trail.length-1]; if(t&&t.a[0]===AD||t&&t.a[0]===0) t.a=[APP]; openApp(()=>next(true),'Close the app'); }
+function getapp(){ const t=trail[trail.length-1]; if(t&&t.a[0]===AD||t&&t.a[0]===0) t.a=[APP]; openApp(()=>next(true),'Close the app and continue'); }
 function openApp(done,label){
  if(hasApp) return appHome(done,label);
  hasApp=true; tally('app');
@@ -529,19 +531,28 @@ const svg=(d,x='')=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none"
 const raw=(tag,a,html)=>{ const n=el(tag,a); n.innerHTML=html; return n; };
 const ICON={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',help:'<path d="M2 7h10v9H2zM12 10h5l4 3.500V16h-9z"/><circle cx="6.500" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/>',kit:'<path d="M4 9h16v11H4zM9 9V5h6v4M4 14h16"/>',card:'<path d="M3 6h18v13H3zM3 10h18M7 15h4"/>',stuck:'<path d="M12 2v20M4 7l16 10M20 7 4 17"/>',battery:'<path d="M3 8h18v11H3zM6 8V5h3v3M15 8V5h3v3M6 13h4M14 13h4M16 11v4"/>',tire:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>',key:'<circle cx="7" cy="12" r="4"/><path d="M11 12h10v4M17 12v3"/>'};
 const AREA='<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="170" fill="#dfe8ee"/><path d="M0 0h95v48H0zM240 105h120v65H240z" fill="#cfe0d4"/><g fill="none" stroke="#fff"><path d="M-10 62C70 40 120 95 190 82S300 40 370 58" stroke-width="16"/><path d="M118-10C105 60 150 110 138 180M262-10C250 50 285 100 272 180" stroke-width="9"/><path d="M-10 130C60 118 90 140 140 134S260 122 370 140" stroke-width="7"/></g><circle cx="190" cy="82" r="30" fill="#3A8DC0" opacity=".25"/><circle cx="190" cy="82" r="11" fill="#fff"/><circle cx="190" cy="82" r="7.500" fill="#0F2945"/></svg>';
-const appHead=()=>hasApp?el('div',{class:'head bar2'},el('img',{src:'img/logo-white.png',alt:'Waymark Roadside'}),el('span',{text:member?'Member':'Not a member yet'})):brand();
+const appHead=act=>hasApp?el('div',{class:'head bar2'},el('img',{src:'img/logo-white.png',alt:'Waymark Roadside'}),act&&(member||!trip.stuck)?el('button',{type:'button',class:'joinpill',text:member?'Member card':'Join Waymark',on:act}):el('span',{text:member?'Member':'Not a member yet'})):brand();
 function appPage(tab,done,label,...nodes){
  const go={Home:()=>appHome(done,label),Help:()=>appHelp(done,label),'Winter kit':()=>appKit(done,label),Account:()=>appCard(done,label)};
  const tabs=el('nav',{class:'tabs','aria-label':'Waymark app'},...[['Home','home'],['Help','help'],['Winter kit','kit'],['Account','card']].map(([t,k])=>{ const b=raw('button',{type:'button',on:go[t]},svg(ICON[k],'<span>'+t+'</span>')); if(t===tab) b.setAttribute('aria-current','page'); return b; }));
- show('light app',appHead(),...nodes,
+ show('light app',appHead(tab==='Account'?null:()=>appCard(done,label)),...nodes,
   el('div',{class:'dock'},tabs,el('button',{type:'button',class:'shut',text:label,on:()=>{ if(kitOpen) need=kitAll.filter(k=>!owned.has(k[0])).map(k=>k[1]); done(); }})));
 }
 function appHome(done,label){
- const to=(f)=>()=>f(done,label), box=(k,name,text,on)=>raw('button',{type:'button',class:'half',on},svg(ICON[k],'<b>'+name+'</b><span>'+text+'</span>'));
+ const to=(f)=>()=>f(done,label);
  appPage('Home',done,label,raw('div',{class:'area',role:'img','aria-label':'A map with a dot where you are.'},AREA+'<p>You are here</p>'),
   el('div',{class:'sheet'},pageH('How can we help?'),raw('button',{type:'button',class:'sos',on:to(appHelp)},svg(ICON.help,'<span>Ask for help</span>')),
    el('p',{class:'wxnote'},el('b',{text:'Weather alert'}),trip.stuck?'It is snowing near you.':'Snow is expected near you tonight.'),
-   el('div',{class:'halves'},box('kit','Winter kit',kitOpen?owned.size+' of 10 in your car':'Check your car',to(appKit)),box('card',member?'Your card':trip.stuck?'Account':'Join Waymark',member?'You are a member':'Not a member yet',to(appCard)))));
+   raw('button',{type:'button',class:'tipsrow',on:to(appTips)},svg(ICON.stuck,'<span>Driving in snow</span><i aria-hidden="true">\u203A</i>')),
+   raw('button',{type:'button',class:'tipsrow',on:to(appKit)},svg(ICON.kit,'<span>Winter kit<small>'+(kitOpen?owned.size+' of 10 in your car':'Check your car')+'</small></span><i aria-hidden="true">\u203A</i>'))));
+}
+const SNOWTIPS=[
+  ['Slow down','Posted speed limits are for dry pavement. Drive slower in snow, because a car is harder to control and stop.','NHTSA and the Commonwealth of Massachusetts'],
+  ['Leave more room','Leave extra space behind the car in front, so you have time to stop.','NHTSA'],
+  ['Be gentle','Avoid sudden braking and sudden acceleration. Driving smoothly helps your tires keep their grip.','Consumer Reports']
+];
+function appTips(done,label){
+ appPage('Home',done,label,pageH('Driving in snow'),el('ul',{class:'snowtips'},...SNOWTIPS.map(([t,d,src])=>el('li',{},el('h2',{text:t}),el('p',{text:d}),el('p',{class:'from',text:'Source: '+src})))));
 }
 function appHelp(done,label){
  if(trip.stuck) return request(0);
@@ -620,7 +631,7 @@ function pickOne(label,opts){
 }
 function choose(note){
  show('',scene('s-living','The holiday tree in your living room, with lights and red ornaments.'),pageH('What do you do next?'),para(typeof note==='string'?note:'Nobody has checked the trunk yet. The party starts at 7:30.'),
-  ...pickOne('What do you do next?',[['Check the trunk',check1],...(hasApp?[]:[['Get the Waymark app',()=>openApp(()=>choose('The Waymark app is on your phone. Nobody has checked the trunk yet.'),'Close the app')]]),['Get ready for the party',home]]));
+  ...pickOne('What do you do next?',[['Check the trunk',check1],...(hasApp?[]:[['Get the Waymark app',()=>openApp(()=>choose('The Waymark app is on your phone. Nobody has checked the trunk yet.'),'Close the app and go back')]]),['Get ready for the party',home]]));
 }
 /* Four things are in the trunk. You add what the house has, then Jordan picks up a reflective triangle. */
 function check1(){
@@ -683,7 +694,7 @@ function stuck(){
 function later(ms,go){ const h=words.querySelector('h1'); setTimeout(()=>{ if(h.isConnected) go(); },ms); }
 function reopen(){
  show('splash',el('div',{class:'icon'},el('img',{src:'img/logo-white.png',alt:''})),pageH('Waymark Roadside'),para('Opening the app'),el('div',{class:'load1 fast','aria-hidden':'true'},el('i')));
- later(1500,()=>appHome(stuck,'Close the app'));
+ later(1500,()=>appHome(stuck,'Close the app and go back'));
 }
 function call(){
  show('splash',el('div',{class:'icon'},el('img',{src:'img/logo-white.png',alt:''})),pageH('Waymark Roadside'),para('Calling'));
@@ -840,7 +851,7 @@ function stranded(){
   el('section',{class:'keep','aria-labelledby':'keeph'},el('img',{src:CARD+'.png',alt:''}),el('div',{},el('h2',{id:'keeph',text:'Snow Kit and Safety Steps'}),el('p',{text:'Keep these steps and the packing list on your phone.'}),...(own.size?[el('p',{class:'mine',text:'Your text will also list what you still need to pack: '+ownNames().join(', ').toLowerCase()+'.'})]:[])),
    el('div',{class:'keepbtns'},btn('Share the card',shareCard),el('a',{class:'btn plain',href:CARD+'.pdf',download:'snow-kit-and-safety-steps.pdf',on:()=>tally('card'),text:'Download as a PDF'}))),
   el('div',{class:'acts'},btn('Next',done5)),
-  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/','Consumer Reports, winter driving tips'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
+  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.mass.gov/service-details/safe-winter-driving-tips','Commonwealth of Massachusetts, safe winter driving tips'],['https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/','Consumer Reports, winter driving tips'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
 }
 /* The same four counts as The Long Drive. Each is sent once per visit to the page, with no name attached. */
 const TALLY={started:'Started the story',finished:'Finished the story',app:'Selected the Waymark app',card:'Selected the Snow Kit card'}, tallied=new Set();
