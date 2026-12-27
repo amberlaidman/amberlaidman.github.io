@@ -115,6 +115,7 @@ button,summary{font-family:inherit}
 .story{display:grid;grid-template-columns:6.4rem 1fr;gap:1rem;align-items:center;width:100%;border:2px solid #8a8a8a;border-radius:.9rem;background:#232323;color:var(--gray);text-align:left;text-decoration:none;font:400 1rem/1.4 'Manrope',sans-serif;padding:0;overflow:hidden;cursor:pointer;margin:0 0 .75rem}
 .story:hover{border-color:var(--orange)}.story img{width:100%;height:100%;min-height:8rem;object-fit:cover;display:block}.story span span{display:block}.story>span{padding:.8rem .8rem .8rem 0}.story b{display:block;font:700 1.45rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 .25rem;color:#fff}
 .cover h2{font-size:1.0625rem;margin:.25rem 0 .75rem}.story .nm{font-weight:700;color:#fff}@media (prefers-reduced-motion:no-preference){.late{animation:late .8s 3s both}}@keyframes late{from{visibility:hidden;opacity:0;transform:translateY(12px)}to{visibility:visible;opacity:1;transform:none}}.by{margin:.75rem 0 0;font-size:.95rem}.fict{margin-top:.25rem}
+.cover .roi{margin:1rem 0 .25rem;border:2px solid #8a8a8a;border-radius:.8rem;padding:0 1rem}.cover .roi summary{font-weight:700;font-size:1.0625rem;min-height:44px;padding:.75rem 0;cursor:pointer}.cover .roi h3{font-size:1.0625rem;margin:1rem 0 .25rem}.cover .roi ul{margin:0 0 1rem;padding-left:1.2rem}.cover .roi li{margin:0 0 .3rem}.cover .roi a{color:var(--orange)}.cover .roi[open] summary{margin-bottom:.5rem}.cover .roi p{margin:0 0 .75rem}
 .name{text-transform:none;text-align:center;padding:1rem 0;margin:0 -1.1rem 1rem;border-bottom:1px solid #c9c9c6;font-size:1.6rem}
 .log{display:grid;gap:.5rem;margin:0 0 1rem}.bub{margin:0;max-width:82%;padding:.65rem .95rem;border-radius:1.1rem;background:#dededb;justify-self:start}.bub.me{background:#0F2945;color:#fff;justify-self:end}
 .draft{border:2px solid #767676;border-radius:1.1rem;padding:.65rem .95rem;background:#fff;margin:auto 0 .75rem}.draft~.acts{margin-top:0}
@@ -359,6 +360,17 @@ const STAGES=['Watch TV','Check the trunk','Decide when to go','Ask for help','W
 let drawing=false, aside=false; /* aside: a screen that is not a step, such as the app */
 /* The proposal comes first. A moment later the reader chooses how the customer finds Waymark. The wait happens once, and never with reduced motion. */
 let shown=false;
+/* The executive summary of the proposal: closed until selected. */
+function roi(){
+ const part=(name,...body)=>el('p',{},el('b',{text:name+': '}),...body);
+ return el('details',{class:'roi'},el('summary',{text:'What Waymark gets'}),
+  part('Goal','More members, and fewer of them stranded in a storm.'),
+  part('Return','What new and kept members pay, compared with what the stories cost to build and update.'),
+  el('h3',{text:'How you would know'}),
+  el('ul',{},...['Visits that start and finish a story','App and Snow Kit card selections','New members from a story','For signed-in members who agree, renewals and storm day calls'].map(t=>el('li',{text:t}))),
+  part('Safety',el('a',{href:'https://www.sciencedirect.com/science/article/abs/pii/S0001457511000030',target:'_blank',rel:'noopener'},'A review of 67 studies',newTab()),' found road safety campaigns cut accidents about 9% on average. A test would show whether these stories help too.'),
+  part('Next step','For one winter, offer it to some members and compare them with the rest.'));
+}
 function cover(){
  trail.length=0; $('topbar').hidden=true;
  const h=el('h1',{tabindex:'-1',text:'Are we still going?'});
@@ -368,7 +380,8 @@ function cover(){
   el('p',{text:'The approach starts with how they find Waymark. Some people search before a trip. Others are not thinking about it until an ad comes on.'}),
   el('div',{class:shown?'pick':'pick late'},el('h2',{text:'Now you are the customer. How do you find Waymark?'}),
   card('a',{href:'the-long-drive/'},'photo-title-close','By search','The Long Drive','You look up what to pack for an overnight trip.'),
-  card('button',{type:'button',on:()=>before()},'s-home','By TV commercial','The Party Nearby','You are watching TV when a Waymark commercial comes on.')),
+  card('button',{type:'button',on:()=>before()},'s-home','By TV commercial','The Party Nearby','You are watching TV when a Waymark commercial comes on.'),
+  roi()),
   el('p',{class:'by',text:'Prepared by Amber Laidman'}),el('p',{class:'by fict',text:'Waymark Roadside is a fictional company.'}));
  shown=true;
  return h;
