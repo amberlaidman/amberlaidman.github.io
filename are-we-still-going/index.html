@@ -374,7 +374,7 @@ function before(){
 }
 function start(){
  hasApp=member=kitOpen=false; owned=new Set(); own=new Set(); need=null; trip=fresh();
- i=0; put(-1); say.textContent='';
+ i=0; put(-1); tv.classList.remove('brand'); say.textContent='';
  document.querySelector('.device').className='device'; room.hidden=false;
  const h=el('h1',{tabindex:'-1',text:'5:30 PM at home'});
  screen(true,h,el('p',{text:'You sit down for a few minutes and turn on the weather.'}),el('div',{class:'acts'},...(calm.matches?[btn('Turn on the TV',()=>watch(0))]:[btn('Turn on the TV with sound',()=>{ sound=true; watch(0); }),btn('Turn it on without sound',()=>{ sound=false; watch(0); },true)])));
