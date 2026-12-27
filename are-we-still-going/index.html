@@ -684,7 +684,7 @@ function inside(n){
  show('',n?scene('s-phone','A phone in a holder on the dashboard. Its battery is at 10%.'):scene('s-inside','The front seats of a car at night, with deep snow outside.'),away(N.min),pageH(N.q),says,el('div',{class:'note'},el('b',{text:'Waymark Roadside'}),el('span',{text:N.t})),box);
 }
 function help(){
- show('',trip.practice?scene('s-inside','The front seats of a car at night, with snow on the windshield.'):scene('s-road','A plowed road at night, with snow on both sides.'),pageH(trip.practice?'Help would be here':at('8:05 PM','9:00 PM')+', help is here'),para(trip.practice?'In the story, the driver pulls the car out of the snow. You practiced it from home.':'The driver pulls your car out of the snow. A plow has cleared the road, so you drive the rest of the way.'),
+ show('',trip.practice?scene('s-inside','The front seats of a car at night, with snow on the windshield.'):scene('s-road','A plowed road at night, with snow on both sides.'),pageH(trip.practice?'Help would be here':at('8:05 PM','9:00 PM')+', help is here'),para(trip.practice?'In the story, the driver pulls the car out of the snow. You practiced it from home.':'The driver pulls your car out of the snow. By the time you are ready to go, a plow has cleared the road.'),
   para('Jordan says, '+(trip.checked?'“I’m glad you checked the trunk.”':'“Ah, next time we gotta check what we have.”')),el('div',{class:'acts'},btn('Continue',finish)));
 }
 function finish(){
