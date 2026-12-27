@@ -608,7 +608,7 @@ function drive(){
 function stuck(){
  trip.stuck=true;
  show('',scene('s-stuck2','The back of a car at night, stuck in deep snow beside the woods.'),pageH(trip.practice?'Practice: the car is stuck':at('7:20 PM','8:15 PM')+', the car is stuck'),para((trip.practice?'Imagine you went. You turn onto the road to the party. It has not been plowed yet, and the':'The')+' car slides into the deep snow along the edge. The wheels spin, but the car will not move. Nobody is hurt.'),el('p',{class:'todo',text:'What do you do first?'}),
-  ...pickOne('What do you do first?',[['Keep pressing the gas','That can make it worse. AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'],[hasApp?'Ask for help in the Waymark app':'Call Waymark Roadside',hasApp?reopen:call],['Walk to the party','Not safe. The party is a few miles away. Michigan State Police say to stay with your car unless a safe place is in sight. Try again.']]));
+  ...pickOne('What do you do first?',[['Keep pressing the gas','That can make it worse. AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'],[hasApp?'Ask for help in the Waymark app':'Call Waymark Roadside',hasApp?reopen:call],['Walk to the party','Not safe. The party is still too far to walk in the snow. Michigan State Police say to stay with your car unless a safe place is in sight. Try again.']]));
 }
 /* The app opens to its home screen first. A call rings, then someone answers. */
 function later(ms,go){ const h=words.querySelector('h1'); setTimeout(()=>{ if(h.isConnected) go(); },ms); }
