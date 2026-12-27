@@ -1466,7 +1466,7 @@ function tally(id){
 }
 /* Two optional ratings. Each tap is counted once by the site's visit counter, with no name attached.
    The counter is only on the live page, so nothing is counted in a preview. */
-const RATE=[['use','How easy was this to use?','Hard','Easy'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']];
+const RATE=[['use','How easy or difficult was this to use?','Very difficult','Very easy'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']];
 const rated={};
 function rateRow([id,q,low,high],at,next){
   const row=el('div',{class:'rate',role:'group','aria-labelledby':'q-'+id});
