@@ -600,14 +600,14 @@ function stay(){
 function drive(){
  const set=el('p',{text:at('Snow is starting to cover the road.','The road is plowed, but it is still slick.')+' There is a car ahead of you.'}), ask=el('p',{class:'todo',text:'How do you drive?'});
  const [says,box]=pickOne('How do you drive?',[
-  ['Slow down and leave more space',()=>{ says.classList.remove('bad'); says.textContent='You have more time to stop. NHTSA says to slow down and increase your following distance on snowy roads.'; ask.remove(); set.textContent='A few minutes later, you turn onto the road to your friends\' house. It goes through the woods, and it is not plowed yet.'; box.before(set); box.replaceChildren(btn('Keep going',stuck)); land(says); }],
+  ['Slow down and leave more space',()=>{ says.classList.remove('bad'); says.textContent='You have more time to stop. NHTSA says to slow down and increase your following distance on snowy roads.'; ask.remove(); set.textContent='A few minutes later, you turn onto the road to the party. It has not been plowed yet.'; box.before(set); box.replaceChildren(btn('Keep going',stuck)); land(says); }],
   ['Keep your speed so you are not late','A car is harder to control and stop on snowy roads. NHTSA says to slow down. Try again.'],
   ['Follow close behind to stay in the tire tracks','You would not have enough room to stop. NHTSA says to increase your following distance. Try again.']]);
  show('',scene('s-drive','A street at night with snow on the road and street lights on both sides.'),pageH(at('7:12 PM','8:07 PM')+', on the way'),set,ask,says,box);
 }
 function stuck(){
  trip.stuck=true;
- show('',scene('s-stuck2','The back of a car at night, stuck in deep snow beside the woods.'),pageH(trip.practice?'Practice: the car is stuck':at('7:20 PM','8:15 PM')+', the car is stuck'),para((trip.practice?'Imagine you went. You turn onto the road to your friends\' house. It is not plowed yet, and the':'The')+' car slides into the deep snow along the edge. The wheels spin, but the car will not move. Nobody is hurt.'),el('p',{class:'todo',text:'What do you do first?'}),
+ show('',scene('s-stuck2','The back of a car at night, stuck in deep snow beside the woods.'),pageH(trip.practice?'Practice: the car is stuck':at('7:20 PM','8:15 PM')+', the car is stuck'),para((trip.practice?'Imagine you went. You turn onto the road to the party. It has not been plowed yet, and the':'The')+' car slides into the deep snow along the edge. The wheels spin, but the car will not move. Nobody is hurt.'),el('p',{class:'todo',text:'What do you do first?'}),
   ...pickOne('What do you do first?',[['Keep pressing the gas','That can make it worse. AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'],[hasApp?'Ask for help in the Waymark app':'Call Waymark Roadside',hasApp?reopen:call],['Walk to the party','Not safe. The party is a few miles away. Michigan State Police say to stay with your car unless a safe place is in sight. Try again.']]));
 }
 /* The app opens to its home screen first. A call rings, then someone answers. */
@@ -684,7 +684,7 @@ function inside(n){
  show('',n?scene('s-phone','A phone in a holder on the dashboard. Its battery is at 10%.'):scene('s-inside','The front seats of a car at night, with deep snow outside.'),away(N.min),pageH(N.q),says,el('div',{class:'note'},el('b',{text:'Waymark Roadside'}),el('span',{text:N.t})),box);
 }
 function help(){
- show('',trip.practice?scene('s-inside','The front seats of a car at night, with snow on the windshield.'):scene('s-road','A plowed road at night, with snow on both sides.'),pageH(trip.practice?'Help would be here':at('8:05 PM','9:00 PM')+', help is here'),para(trip.practice?'In the story, the driver pulls the car out of the snow. You practiced it from home.':'The driver pulls your car out of the snow. The road is plowed now, so you can drive the rest of the way.'),
+ show('',trip.practice?scene('s-inside','The front seats of a car at night, with snow on the windshield.'):scene('s-road','A plowed road at night, with snow on both sides.'),pageH(trip.practice?'Help would be here':at('8:05 PM','9:00 PM')+', help is here'),para(trip.practice?'In the story, the driver pulls the car out of the snow. You practiced it from home.':'The driver pulls your car out of the snow. A plow has cleared the road, so you drive the rest of the way.'),
   para((trip.practice?'':'In the car, ')+'Jordan says, '+(trip.checked?'“I really thought we had most of that. I’m glad you checked.”':'“Okay, we did not have most of that.”')),el('div',{class:'acts'},btn('Continue',finish)));
 }
 function finish(){
