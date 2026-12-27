@@ -685,7 +685,7 @@ function inside(n){
 }
 function help(){
  show('',trip.practice?scene('s-inside','The front seats of a car at night, with snow on the windshield.'):scene('s-road','A plowed road at night, with snow on both sides.'),pageH(trip.practice?'Help would be here':at('8:05 PM','9:00 PM')+', help is here'),para(trip.practice?'In the story, the driver pulls the car out of the snow. You practiced it from home.':'The driver pulls your car out of the snow. By the time you are ready to go, a plow has cleared the road.'),
-  para('Jordan says, '+(trip.checked?'“I’m glad you checked the trunk.”':'“Ah, next time we gotta check what we have.”')),el('div',{class:'acts'},btn('Continue',finish)));
+  para('Jordan says, '+(trip.checked?'“I’m glad you checked the items to have in the car.”':'“Ah, next time we gotta check what we have.”')),el('div',{class:'acts'},btn('Continue',finish)));
 }
 function finish(){
  const gone=trip.practice||!trip.went; const miss=kitAll.filter(k=>!trip.trunk.has(k[0])).map(k=>k[1]);
