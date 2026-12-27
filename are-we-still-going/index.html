@@ -364,7 +364,7 @@ function cover(){
  const h=el('h1',{tabindex:'-1',text:'Are we still going?'});
  const card=(tag,a,img,way,name,text)=>el(tag,{class:'story',...a},el('img',{src:'img/'+img+'.jpg',alt:''}),el('span',{},el('b',{text:way}),el('span',{class:'nm',text:name}),el('span',{text})));
  phone('cover',el('img',{class:'logo',src:'img/logo-white.png',alt:'Waymark Roadside'}),el('p',{class:'kick',text:'A business proposal'}),h,
-  el('p',{text:'You are hired to help Waymark customers plan ahead and drive with caution this winter.'}),
+  el('p',{text:'You are an instructional designer working for Waymark Roadside, helping its customers plan ahead and drive with caution this winter.'}),
   el('p',{text:'The approach starts with how they find Waymark. Some people search before a trip. Others are not thinking about it until an ad comes on.'}),
   el('div',{class:shown?'pick':'pick late'},el('h2',{text:'Now you are the customer. How do you find Waymark?'}),
   card('a',{href:'the-long-drive/'},'photo-title-close','By search','The Long Drive','You look up what to pack for an overnight trip.'),
@@ -382,7 +382,7 @@ function before(){
   el('p',{text:'You will practice packing a winter kit, deciding when to go, driving in snow, and staying safe if you get stuck.'}),
   el('p',{text:'It takes about 10 minutes.'}),
   el('label',{class:'confirm',for:'parked'},box,el('span',{text:'I am not driving right now.'})),err,
-  el('div',{class:'acts'},btn('Start the story',()=>{ if(box.checked) return pickCar(); err.textContent='Select the box to confirm you are not driving, then start the story.'; box.setAttribute('aria-invalid','true'); box.focus(); })));
+  el('div',{class:'acts'},btn('Start the story',()=>{ if(box.checked){ tally('started'); return pickCar(); } err.textContent='Select the box to confirm you are not driving, then start the story.'; box.setAttribute('aria-invalid','true'); box.focus(); })));
 }
 /* The same car choice as The Long Drive, drawn from the same code (build.py copies it in). Jordan is out in the other car, so both choices are yours. */
 let car='gas';
@@ -498,7 +498,7 @@ function game(){
 function getapp(){ const t=trail[trail.length-1]; if(t&&t.a[0]===AD||t&&t.a[0]===0) t.a=[APP]; openApp(()=>next(true),'Close the app'); }
 function openApp(done,label){
  if(hasApp) return appHome(done,label);
- hasApp=true;
+ hasApp=true; tally('app');
  show('splash',el('div',{class:'icon'},el('img',{src:'img/logo-white.png',alt:''})),pageH('Waymark Roadside'),para('Opening the app for the first time'),el('div',{class:'load1','aria-hidden':'true'},el('i')));
  const h=words.querySelector('h1'); setTimeout(()=>{ if(h.isConnected) welcome(done,label); },2200);
 }
@@ -627,7 +627,12 @@ function lights(){
 }
 function home(){
  show('',scene('s-home','A house at night with holiday lights and snow in the yard.'),pageH('7:05 PM, Jordan is home'),para('There is still snow on the ground from last week, and it just started to snow again. The party is about 15 minutes away, and you both know the way.'),...(trip.checked?[para('Jordan put the new reflective triangle in the trunk.')]:[]),
-  ...pickOne('Do you go to the party?',[['Go now',()=>{ trip.went=true; drive(); }],['Wait and check the roads again',wait8],['Stay home',stay]]));
+  ...goNow());
+}
+/* Leaving at 7:05 is their choice. It gets an answer first, the way The Long Drive answers it. */
+function goNow(){
+ const [says,box]=pickOne('Do you go to the party?',[['Go now',()=>{ says.classList.remove('bad'); says.textContent='You leave without checking the roads again. The forecast has 3 to 5 inches of snow by midnight, so the roads may be worse on the way home. NHTSA says to look at weather and traffic reports before you leave.'; box.replaceChildren(btn('Keep going',()=>{ trip.went=true; drive(); })); land(says); }],['Wait and check the roads again',wait8],['Stay home',stay]]);
+ return [says,box];
 }
 function wait8(){
  trip.late=true;
@@ -797,8 +802,9 @@ let cardFile=null;
 fetch(CARD+'.png').then(r=>r.ok?r.blob():null).then(b=>{ if(b) cardFile=new File([b],'snow-kit-and-safety-steps.png',{type:'image/png'}); }).catch(()=>{});
 const lines=a=>a.map(x=>'- '+x).join('\n');
 /* The same words as the card, so the text message works with no link to open. */
-const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+lines(ownNames())+'\n\n':'')+'If you are stranded:\n'+lines([...STEPS,'Gas car: C'+GAS+', and run the engine only now and then.','Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.'])+'\n\nKeep in the car:\n'+lines(MINE.map(k=>k[0]==='flares'?'Flares or reflective triangle':k[1]))+'\n\nBefore you leave: Check the local weather and traffic reports.';
+const cardText=()=>'Snow Kit and Safety Steps, from Waymark Roadside\n\n'+(own.size?'I still need to pack:\n'+lines(ownNames())+'\n\n':'')+'If you are stranded:\n'+lines([...STEPS,'Gas car: C'+GAS+', and run the engine only now and then. While it runs, open a window a little for fresh air to help prevent carbon monoxide poisoning.','Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.'])+'\n\nKeep in the car:\n'+lines(MINE.map(k=>k[0]==='flares'?'Flares or reflective triangle':k[1]))+'\n\nBefore you leave: Check the local weather and traffic reports.';
 function shareCard(){
+ tally('card');
  const said=el('p',{class:'said',role:'status'}), text=cardText(), d=el('dialog',{class:'pop light','aria-labelledby':'poph'});
  const copy=btn('Copy the text',async()=>{
   let ok=false;
@@ -815,12 +821,19 @@ function shareCard(){
  document.querySelector('.device').append(d); d.showModal(); d.querySelector('h2').focus();
 }
 function stranded(){
+ tally('finished');
  show('',el('img',{class:'logo2',src:'img/logo-white.png',alt:'Waymark Roadside'}),pageH('If you are stranded'),
-  el('ul',{class:'steps5'},...[...STEPS,'Gas car: C'+GAS+', and run the engine only now and then.','Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.'].map(t=>el('li',{text:t}))),
+  el('ul',{class:'steps5'},...[...STEPS,'Gas car: C'+GAS+', and run the engine only now and then. While it runs, open a window a little for fresh air to help prevent carbon monoxide poisoning.','Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.'].map(t=>el('li',{text:t}))),
   el('section',{class:'keep','aria-labelledby':'keeph'},el('img',{src:CARD+'.png',alt:''}),el('div',{},el('h2',{id:'keeph',text:'Snow Kit and Safety Steps'}),el('p',{text:'Keep these steps and the packing list on your phone.'}),...(own.size?[el('p',{class:'mine',text:'Your text will also list what you still need to pack: '+ownNames().join(', ').toLowerCase()+'.'})]:[])),
-   el('div',{class:'keepbtns'},btn('Share the card',shareCard),el('a',{class:'btn plain',href:CARD+'.pdf',download:'snow-kit-and-safety-steps.pdf',text:'Download as a PDF'}))),
+   el('div',{class:'keepbtns'},btn('Share the card',shareCard),el('a',{class:'btn plain',href:CARD+'.pdf',download:'snow-kit-and-safety-steps.pdf',on:()=>tally('card'),text:'Download as a PDF'}))),
   el('div',{class:'acts'},btn('Next',done5)),
-  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/','Consumer Reports, winter driving tips'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
+  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.consumerreports.org/cars/winter-driving/winter-driving-tips-from-consumer-reports-experts-a8223951679/','Consumer Reports, winter driving tips'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.weather.gov/safety/winter-during','National Weather Service, What To Do If You\'re Caught in a Winter Storm'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
+}
+/* The same four counts as The Long Drive. Each is sent once per visit to the page, with no name attached. */
+const TALLY={started:'Started the story',finished:'Finished the story',app:'Selected the Waymark app',card:'Selected the Snow Kit card'}, tallied=new Set();
+function tally(id){
+ if(tallied.has(id)||!(window.goatcounter&&window.goatcounter.count)) return; tallied.add(id);
+ window.goatcounter.count({path:'are-we-still-going-party-'+id,title:'The party nearby: '+TALLY[id],event:true});
 }
 /* Two optional ratings, the same as The Long Drive. The counter is only on the live page, so nothing is counted in a preview. */
 const RATE=[['ready','How ready are you for a winter drive?','Not ready','Very ready'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']], rated={};
