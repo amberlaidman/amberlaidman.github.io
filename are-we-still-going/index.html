@@ -699,7 +699,7 @@ function outside(){
   if(!mine.length) return el('li',{},el('div',{class:'out2'},el('span',{class:'tk'},el('b',{text:'No '+j.name+' in your trunk'}),j.no)));
   const go=el('em',{text:'Take'}), b=el('button',{type:'button','aria-pressed':'false',on:()=>{ const on=!took.has(mine[0]); mine.forEach(k=>{ on?took.add(k):took.delete(k); art[shown.indexOf(k)].classList.toggle('gone',on); }); b.setAttribute('aria-pressed',String(on)); go.textContent=on?'\u2713 Taken':'Take'; says.textContent=''; }},el('img',{src:'img/'+mine[0]+'.png',alt:''}),el('span',{class:'tk'},el('b',{text:names}),j.job),go);
   rows.push([mine[0],b,names]); return el('li',{},b); }));
- show('dark2',pic,pageH('You and Jordan open the trunk'),says,para('It is dark and still snowing. Take these, and you only need one trip.'),list,
+ show('dark2',pic,pageH('You and Jordan open the trunk'),says,para('It is dark and still snowing. Take what you need for the wait.'),list,
   el('div',{class:'acts'},btn(by('Clear the exhaust pipe','Clear the snow around the tires'),()=>{ const left=rows.filter(x=>!took.has(x[0])); if(!left.length) return getin(); says.textContent='Take everything on the list first, so you can stay in the car.'; land(says); })));
 }
 function getin(){
