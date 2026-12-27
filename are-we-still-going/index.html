@@ -672,7 +672,7 @@ function drive(){
  const set=el('p',{text:at('Snow is starting to cover the road.','The road is plowed, but it is still slick.')+' There is a car ahead of you.'}), ask=el('p',{class:'todo',text:'How do you drive?'});
  const [says,box]=pickOne('How do you drive?',[
   ['Slow down and leave more space',()=>{ says.classList.remove('bad'); says.textContent='NHTSA says to slow down and leave extra following distance so you have time to stop for the car ahead.'; ask.remove(); box.replaceChildren(btn('Keep going',stopSign)); land(says); }],
-  ['Keep your speed so you are not late','A car is harder to control and stop on snowy roads. NHTSA says to slow down. Try again.'],
+  ['Drive at the speed limit','Posted speed limits are for dry pavement, and this road has snow on it. Try again.'],
   ['Follow close behind to stay in the tire tracks','Following close leaves less time to stop. NHTSA says to leave extra following distance. Try again.']]);
  show('',scene('s-drive','A street at night with snow on the road and street lights on both sides.'),pageH(at('7:12 PM','8:07 PM')+', on the way'),set,ask,says,box);
 }
