@@ -183,6 +183,8 @@ button,summary{font-family:inherit}
 .device,.device.first{overflow:clip}html{scroll-padding-top:5rem}
 .topbar{position:sticky;top:0;z-index:6;flex:none;display:flex;align-items:center;min-height:48px;padding:env(safe-area-inset-top) .4rem 0;background:var(--black);color:var(--gray)}.topbar[hidden]{display:none}.topbar.plain>:not(.back){visibility:hidden}
 .light .riders .act{display:block;width:100%;margin:0 0 .75rem;text-align:left}.riders b,.riders span{display:block}.riders .adds:not(:empty){margin-top:.25rem;font-weight:600}.light .riders [aria-pressed=true]{border-color:#0F2945;box-shadow:inset 0 0 0 2px #0F2945;background:#CFE8F5}
+.remind :focus-visible{outline-color:#111;box-shadow:none}.remind{background:#fff;color:#171717;border-radius:14px;padding:1rem;margin:1rem 0 .5rem}.remind h2{display:flex;gap:.5rem;align-items:center;margin:0 0 .5rem;color:#171717}.remind p{margin:0 0 .75rem;color:#171717}.remind label{display:block;font-weight:700;margin-bottom:.25rem}.remind input{display:block;width:100%;min-height:48px;font:inherit;color:#171717;background:#fff;border:2px solid #0F2945;border-radius:10px;padding:.5rem .7rem;margin-bottom:.75rem;color-scheme:light;-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;max-width:100%;text-align:left}.remind input::-webkit-date-and-time-value{text-align:left}@supports (-webkit-touch-callout:none){.remind input.empty::before{content:"Choose a day";color:#4a4a50}}.remind .remindsaid:empty{display:none}.remind .btn[hidden]{display:none}
+.own .btn.plain{color:inherit}.own .shop{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}.own .shop button{display:flex;gap:.5rem;height:100%;min-height:56px;padding:.4rem .7rem;background:#0F2945;color:#fff;border-color:#8a8a8a;font-size:.95rem}.own .shop img{width:2.2rem;height:2.2rem;flex:none}.own .shop .tag{display:none}.own .riders .act{background:#0F2945}.own .shop [aria-pressed=true],.own .riders [aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#111}.own .shop [aria-pressed=true] span:not(.tag)::before,.own .riders [aria-pressed=true] b::before{content:"\2713  "}.own .count:empty{display:none}.own .remind .btn{width:100%}.own .riders .act{display:block;width:100%;margin:0 0 .75rem;text-align:left}.own .remind .btn{color:#171717}.own .remind h2{font-size:1.3rem;line-height:1.3}
 .trip{font-size:1.3rem;line-height:1.3;margin:1.5rem 0 .5rem}
 .beforepic{display:block;width:100%;height:auto;border-radius:.7rem;margin:0 0 1rem}
 .confirm{display:flex;align-items:center;gap:.75rem;min-height:48px;margin:0;padding:.6rem .8rem;border:2px solid #8a8a8a;border-radius:.7rem;font-weight:700;cursor:pointer}
@@ -217,6 +219,15 @@ a.btn{display:block;text-align:center;text-decoration:none}.logo2{display:block;
 .fin .bye{margin:0 0 2rem}.fin .tellme h2{margin-bottom:.75rem}
 .fin #credits{margin-top:2rem}.fin #credits footer{border:0;padding:0;font-size:1.0625rem}.fin #credits p{margin:0}.fin .made{margin:2rem 0 0}.fin .made a{font-weight:400}
 .fin #credits p+p,.fin .made+.made{margin:.75rem 0 0}.fin #credits .why,.fin .made+.made+.more{margin:.75rem 0 0}
+/* Choose your car: the same look as The Long Drive. */
+.cars p{margin-bottom:.5rem}.bay{margin:0 0 .75rem;border:2px solid #CFE8F5;border-radius:1rem;overflow:hidden;background:#071525}.stage svg{display:block;width:100%;height:auto;max-height:25vh;overflow:visible}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 .75rem}
+.carpick{display:flex;flex-direction:column;align-items:center;min-height:48px;padding:.4rem .5rem .55rem;border:3px solid #8a8a8a;border-radius:.8rem;background:var(--navy);color:#fff;font-size:1.0625rem;line-height:1.3;cursor:pointer}.carpick .mini{width:100%;max-width:8.5rem}.carpick svg{display:block;width:100%;height:auto}
+.carpick[aria-pressed="true"]{background:var(--orange);border-color:#fff;color:#111}.carpick[aria-pressed="true"] b::before{content:"\2713  "}
+.carfacts{margin:0 0 1rem;border-top:1px solid #5b5b5b}.carfacts div{display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:.4rem 0;border-bottom:1px solid #5b5b5b}.carfacts dt{color:#CFE8F5;min-width:8.4rem}.carfacts dd{margin:0;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.stage .ride{animation:cararrive .7s cubic-bezier(.15,.8,.3,1) both}.stage .spin{animation:carroll .7s cubic-bezier(.15,.8,.3,1) both}.stage .beam{animation:carlamp .35s .65s ease both}.stage .ring{animation:carpulse 1s .3s ease-in-out 2 both}.stage .puff{animation:carpuff 1.2s .6s ease-out 2 both}
+.stage.off .ride,.stage.off .beam{animation:carleave .85s cubic-bezier(.6,0,.9,.5) forwards}.stage.off .spin{animation:carroll2 .85s cubic-bezier(.6,0,.9,.5) forwards}
+@keyframes cararrive{from{transform:translateX(-390px)}}@keyframes carleave{to{transform:translateX(420px)}}@keyframes carroll{from{transform:rotate(-720deg)}}@keyframes carroll2{to{transform:rotate(900deg)}}@keyframes carlamp{from{opacity:0}}@keyframes carpulse{50%{opacity:.4}}@keyframes carpuff{from{opacity:.8;transform:none}to{opacity:0;transform:translate(-14px,-12px)}}}
 </style>
 </head>
 <body>
@@ -370,11 +381,35 @@ function before(){
   el('p',{text:'Tonight, you and your partner Jordan plan to drive to a holiday party a few miles away.'}),
   el('p',{text:'You will practice packing a winter kit, deciding when to go, driving in snow, and staying safe if you get stuck.'}),
   el('label',{class:'confirm',for:'parked'},box,el('span',{text:'I am not driving right now.'})),err,
-  el('div',{class:'acts'},btn('Start the story',()=>{ if(box.checked) return start().focus({preventScroll:true}); err.textContent='Select the box to confirm you are not driving, then start the story.'; box.setAttribute('aria-invalid','true'); box.focus(); })));
+  el('div',{class:'acts'},btn('Start the story',()=>{ if(box.checked) return pickCar(); err.textContent='Select the box to confirm you are not driving, then start the story.'; box.setAttribute('aria-invalid','true'); box.focus(); })));
+}
+/* The same car choice as The Long Drive, drawn from the same code (build.py copies it in). Jordan is out in the other car, so both choices are yours. */
+let car='gas';
+const by=(gas,electric)=>car==='ev'?electric:gas;
+const CARX=12.5, CARY=51.4, CARZ=.26, HUBS={gas:[325,1116.5,461],ev:[289.6,1197.3,463.8]};
+const carSvg=id=>{ const [back,front,y]=HUBS[id], rim=x=>'<g transform="translate('+(CARX+x*CARZ)+' '+(CARY+y*CARZ)+')"><g class="spin"><image href="img/car-'+id+'-rim.webp" x="-20.8" y="-20.8" width="41.6" height="41.6"/></g></g>';
+  return '<g class="ride">'+(id==='gas'?'<g class="puff" fill="#cfd6dd"><circle cx="20" cy="176" r="6"/><circle cx="9" cy="170" r="8"/></g>':'')+'<image href="img/car-'+id+'-body.webp" x="'+CARX+'" y="'+CARY+'" width="364" height="150.8"/>'+rim(back)+rim(front)+'</g>'; };
+const STAGE=id=>{ const c=id==='ev'?'#7CC4EA':'#E13F24', lamp=id==='ev'?'#dff3ff':'#ffdc9c';
+  return '<svg viewBox="0 46 390 184" aria-hidden="true"><defs><linearGradient id="gasbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f55"/><stop offset=".45" stop-color="#1d1f22"/><stop offset="1" stop-color="#0d0e10"/></linearGradient><linearGradient id="evbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ea"/><stop offset=".5" stop-color="#3A8DC0"/><stop offset="1" stop-color="#1d5f8c"/></linearGradient><linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#15385c"/></linearGradient><linearGradient id="spot1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+lamp+'" stop-opacity=".85"/><stop offset="1" stop-color="'+lamp+'" stop-opacity="0"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity=".12"/></radialGradient></defs>'
+  +'<rect x="-400" width="1190" height="232" fill="url(#bay)"/><path d="M-400 150H790M-400 168H790M-400 192H790M-400 222H790M195 150V232M150 150L70 232M240 150L320 232M105 150L-50 232M285 150L440 232M60 150L-170 232M330 150L560 232" stroke="'+c+'" stroke-width="1" opacity=".35"/><path d="M84 0H140L250 190H20Z M250 0H306L370 190H140Z" fill="url(#spot1)"/>'
+  +'<ellipse cx="195" cy="203" rx="186" ry="23" fill="#050c15"/><ellipse cx="195" cy="197" rx="186" ry="23" fill="#0c1826"/><ellipse cx="195" cy="197" rx="184" ry="22" fill="url(#disc)"/><ellipse class="ring" cx="195" cy="197" rx="184" ry="22" fill="none" stroke="'+c+'" stroke-width="4"/><ellipse cx="195" cy="196" rx="158" ry="9" fill="#000" opacity=".6"/>'
+  +'<g class="flakes" fill="#fff"><circle cx="26" cy="94" r="2"/><circle cx="72" cy="88" r="1.800"/><circle cx="196" cy="58" r="2"/><circle cx="222" cy="50" r="1.600"/><circle cx="322" cy="84" r="2"/><circle cx="366" cy="82" r="1.900"/><circle cx="292" cy="62" r="1.500"/><circle cx="18" cy="118" r="2"/></g>'
+  +'<path class="beam" d="'+(id==='ev'?'M360 150 L427 134 V198 L364 158Z':'M343 124 L427 108 V176 L347 134Z')+'" fill="url(#lamp)"/>'+carSvg(id)+'</svg>'; };
+
+const MYCARS={gas:{name:'Gas car',take:'Choose the gas car',alt:'A dark gray SUV on a glowing round platform.',facts:[['Runs on','Gas'],['Before you go','Fill the gas tank'],['In cold weather','It can be harder to start']]},
+ ev:{name:'Electric car',take:'Choose the electric car',alt:'A blue electric car on a glowing round platform.',facts:[['Runs on','Electricity'],['Before you go','Charge the battery'],['In cold weather','You may need to charge more often']]}};
+function pickCar(){
+ const stage=el('div',{class:'stage',role:'img'}), facts=el('dl',{class:'carfacts'}), go=()=>start().focus({preventScroll:true});
+ const picks=Object.entries(MYCARS).map(([id,c])=>el('button',{type:'button',class:'carpick',on:()=>{ if(car===id) return; car=id; paint(); say.textContent=c.name+'. '+c.facts.map(f=>f.join(': ')).join('. ')+'.'; }},raw('span',{class:'mini','aria-hidden':'true'},'<svg preserveAspectRatio="xMidYMax slice" viewBox="20 56 350 146">'+carSvg(id)+'</svg>'),el('b',{text:c.name})));
+ const take=btn('',()=>{ if(calm.matches) return go(); take.disabled=true; stage.classList.add('off'); setTimeout(()=>{ if(stage.isConnected) go(); },900); });
+ const paint=()=>{ const c=MYCARS[car]; stage.className='stage '+car; stage.innerHTML=STAGE(car); stage.setAttribute('aria-label',c.alt); take.textContent=c.take;
+  facts.replaceChildren(...c.facts.map(([k,v])=>el('div',{},el('dt',{text:k}),el('dd',{text:v})))); Object.keys(MYCARS).forEach((id,n)=>picks[n].setAttribute('aria-pressed',String(id===car))); };
+ show('cars',pageH('Choose your car'),para('Select each car to compare them. Your choice changes parts of the story.'),el('div',{class:'bay'},stage),el('div',{class:'picks',role:'group','aria-label':'Cars'},...picks),facts,el('div',{class:'acts'},take));
+ paint();
 }
 function start(){
  hasApp=member=kitOpen=false; owned=new Set(); own=new Set(); need=null; trip=fresh();
- i=0; put(-1); say.textContent='';
+ i=0; put(-1); tv.classList.remove('brand'); say.textContent='';
  document.querySelector('.device').className='device'; room.hidden=false;
  const h=el('h1',{tabindex:'-1',text:'5:30 PM at home'});
  screen(true,h,el('p',{text:'You sit down for a few minutes and turn on the weather.'}),el('div',{class:'acts'},...(calm.matches?[btn('Turn on the TV',()=>watch(0))]:[btn('Turn on the TV with sound',()=>{ sound=true; watch(0); }),btn('Turn it on without sound',()=>{ sound=false; watch(0); },true)])));
@@ -473,7 +508,7 @@ function welcome(done,label){
  show('first',el('img',{class:'pic',src:'img/app-welcome.jpg',alt:''}),el('img',{class:'mark',src:'img/logo-white.png',alt:'Waymark Roadside'}),pageH('Ready for the road ahead'),
   el('ul',{class:'gets'},...[['help','Ask for help in a few steps'],['pin','Follow the truck to your car'],['kit','Check your winter kit']].map(([k,t])=>raw('li',{},svg(k==='pin'?PIN:ICON[k],'<span>'+t+'</span>')))),
   para('Join now, and you skip the extra fee for joining while you are stuck.'),
-  el('div',{class:'acts'},btn('Join Waymark',()=>{ member=true; go(); }),btn('Not now',go,true)),el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
+  el('div',{class:'acts'},btn('Join Waymark',()=>{ member=true; appCard(done,label); }),btn('Not now',go,true)),el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
 }
 /* The app has four tabs that all work. Closing it is part of the phone, so that button sits under the tabs. */
 const svg=(d,x='')=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'+x;
@@ -582,7 +617,7 @@ function lights(){
  show('light',h,log,draft,acts);
 }
 function home(){
- show('',scene('s-home','A house at night with holiday lights and snow in the yard.'),pageH('7:05 PM, Jordan is home'),para('There is still snow on the ground from last week, and it just started to snow again. The party is about 15 minutes away.'),...(trip.checked?[para('Jordan put the new warning lights in the trunk.')]:[]),
+ show('',scene('s-home','A house at night with holiday lights and snow in the yard.'),pageH('7:05 PM, Jordan is home'),para('There is still snow on the ground from last week, and it just started to snow again. The party is about 15 minutes away, and you both know the way.'),...(trip.checked?[para('Jordan put the new warning lights in the trunk.')]:[]),
   ...pickOne('Do you go to the party?',[['Go now',()=>{ trip.went=true; drive(); }],['Wait and check the roads again',wait8],['Stay home',stay]]));
 }
 function wait8(){
@@ -596,16 +631,17 @@ function stay(){
 }
 /* On the way: the one choice about driving with caution. The right answer gets a reason too. */
 function drive(){
+ const set=el('p',{text:at('Snow is starting to cover the road.','The road is plowed, but it is still slick.')+' There is a car ahead of you.'}), ask=el('p',{class:'todo',text:'How do you drive?'});
  const [says,box]=pickOne('How do you drive?',[
-  ['Slow down and leave more space',()=>{ says.classList.remove('bad'); says.textContent='You have more time to stop. NHTSA says to slow down and increase your following distance on snowy roads.'; box.replaceChildren(btn('Keep going',stuck)); land(says); }],
+  ['Slow down and leave more space',()=>{ says.classList.remove('bad'); says.textContent='You have more time to stop. NHTSA says to slow down and increase your following distance on snowy roads.'; ask.remove(); set.textContent='A few minutes later, you turn onto the road to the party. It has not been plowed yet.'; box.before(set); box.replaceChildren(btn('Keep going',stuck)); land(says); }],
   ['Keep your speed so you are not late','A car is harder to control and stop on snowy roads. NHTSA says to slow down. Try again.'],
   ['Follow close behind to stay in the tire tracks','You would not have enough room to stop. NHTSA says to increase your following distance. Try again.']]);
- show('',scene('s-drive','A street at night with snow on the road and street lights on both sides.'),pageH(at('7:12 PM','8:07 PM')+', on the way'),para(at('Snow is starting to cover the road.','The road is plowed, but it is still slick.')+' There is a car ahead of you.'),el('p',{class:'todo',text:'How do you drive?'}),says,box);
+ show('',scene('s-drive','A street at night with snow on the road and street lights on both sides.'),pageH(at('7:12 PM','8:07 PM')+', on the way'),set,ask,says,box);
 }
 function stuck(){
  trip.stuck=true;
- show('',scene('s-stuck2','The back of a car at night, stuck in deep snow beside the woods.'),pageH(trip.practice?'Practice: the car is stuck':at('7:20 PM','8:15 PM')+', the car is stuck'),para((trip.practice?'Imagine you went. ':'')+'You turn onto a back road through the woods, and the car slides into the deep snow along the edge. The wheels spin, but the car will not move. Nobody is hurt.'),el('p',{class:'todo',text:'What do you do first?'}),
-  ...pickOne('What do you do first?',[['Keep pressing the gas','That can make it worse. AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'],[hasApp?'Ask for help in the Waymark app':'Call Waymark Roadside',hasApp?reopen:call],['Walk to the party','Not safe. The party is a few miles away. Michigan State Police say to stay with your car unless a safe place is in sight. Try again.']]));
+ show('',scene(by('s-stuck2','ev-stuck'),by('The back of a car','The back of a blue car')+' at night, stuck in deep snow beside the woods.'),pageH(trip.practice?'Practice: the car is stuck':at('7:20 PM','8:15 PM')+', the car is stuck'),para((trip.practice?'Imagine you went. You turn onto the road to the party. It has not been plowed yet, and the':'The')+' car slides into the deep snow along the edge. The wheels spin, but the car will not move. Nobody is hurt.'),el('p',{class:'todo',text:'What do you do first?'}),
+  ...pickOne('What do you do first?',[[by('Keep pressing the gas','Keep pressing the accelerator'),'That can make it worse. AAA says spinning the wheels too much can melt the snow and turn it to ice. Try again.'],[hasApp?'Ask for help in the Waymark app':'Call Waymark Roadside',hasApp?reopen:call],['Walk to the party','Not safe. The party is still too far to walk in the snow. Michigan State Police say to stay with your car unless a safe place is in sight. Try again.']]));
 }
 /* The app opens to its home screen first. A call rings, then someone answers. */
 function later(ms,go){ const h=words.querySelector('h1'); setTimeout(()=>{ if(h.isConnected) go(); },ms); }
@@ -617,12 +653,13 @@ function call(){
  show('splash',el('div',{class:'icon'},el('img',{src:'img/logo-white.png',alt:''})),pageH('Waymark Roadside'),para('Calling'));
  later(2200,()=>show('splash',el('div',{class:'icon'},el('img',{src:'img/logo-white.png',alt:''})),pageH('Waymark Roadside'),para('“Thank you for calling Waymark Roadside. I have a few questions so I can send help.”'),el('div',{class:'acts'},btn('Continue',()=>request(0)))));
 }
-/* Asking for help: is everyone safe, where you are, what happened. The app and the phone call ask the same three things. */
-const askTop=n=>{ const of=member&&n<4?3:4; return [el('p',{class:'steps',text:(hasApp?'Ask for help':'On the phone with Waymark')+', '+n+' of '+of}),...(hasApp?[el('div',{class:'segs','aria-hidden':'true'},...Array.from({length:of},(_,k)=>el('i',{class:k<n?'on':''})))]:[])]; };
+/* Asking for help: is everyone safe, where you are, which car, what happened. The app and the phone call ask the same things. The car decides which tips Waymark gives. */
+const askTop=n=>{ const of=member&&n<5?4:5; return [el('p',{class:'steps',text:(hasApp?'Ask for help':'On the phone with Waymark')+', '+n+' of '+of}),...(hasApp?[el('div',{class:'segs','aria-hidden':'true'},...Array.from({length:of},(_,k)=>el('i',{class:k<n?'on':''})))]:[])]; };
 function request(n){
  const again=()=>request(n+1), Q=[
   ['Is everyone safe?',[['Yes, everyone is safe',again],['No, someone is hurt',()=>hurt(again)]]],
   ['Where are you?',hasApp?[['Share my location',again],['Type "near the party"','The driver needs an exact spot. Your phone can share it for you. Try again.']]:[['Give the street and the nearest cross street',again],['Say you are close to the party','The driver needs an exact spot to find you. Try again.']]],
+  ['What kind of car do you have?',[['Gas car',car==='ev'?'You chose the electric car for this trip. Try again.':again],['Electric car',car==='ev'?again:'You chose the gas car for this trip. Try again.']]],
   ['What happened?',[['Dead battery','The car still runs. The wheels spin in the snow. Try again.'],['Stuck in snow',member?track:joinLate],['Flat tire','The tires are fine. They spin because of the snow. Try again.']]]][n];
  const [says,box]=pickOne(Q[0],Q[1]);
  const hurt=go=>{ says.classList.remove('bad'); says.replaceChildren(hasApp?'Call 911 first. Then come back here to ask for a truck.':'“Please hang up and call 911 first. Call us back when you can, and we will send a truck.”',el('span',{class:'aside2',text:'In this story, everyone is safe.'})); box.replaceChildren(btn('Continue',go)); land(says); };
@@ -632,7 +669,7 @@ function request(n){
 function joinLate(){
  const join=()=>{ member=true; track(); };
  const [says,box]=pickOne('Do you want to join?',[['Join now and send a truck',join],['Check if I already have roadside help',()=>{ says.classList.remove('bad'); says.textContent='Some car insurance, phone plans and credit cards include roadside help. In this story, yours do not. Before your next trip, check what you have.'; box.replaceChildren(btn('Join now and send a truck',join)); land(says); }]]);
- show('light',appHead(),...askTop(4),pageH('Do you want to join?'),para('You have not joined yet, but you can join now. It costs more than joining before you need help.'),says,box,el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
+ show('light',appHead(),...askTop(5),pageH('Do you want to join?'),para('You have not joined yet, but you can join now. It costs more than joining before you need help.'),says,box,el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
 }
 function track(){
  const map=raw('div',{class:'truckmap tall',role:'img','aria-label':'A map with a roadside truck on its way to your car.'},TRUCKMAP.replace('viewBox="0 0 360 130"','viewBox="0 -12 360 165"'));
@@ -643,46 +680,47 @@ function track(){
 }
 /* While you wait: Waymark gives the tips, you make one trip to the trunk, then you wait in the car. What you brought in is what you have. */
 /* Nothing here is a guess. Waymark says what each thing is for, and what to do if you do not have it. */
-const JOBS=[{use:['shovel'],icon:'pipe',job:'Clear the exhaust pipe',with:'Use a snow shovel'},
+/* An electric car has no exhaust pipe or engine. Its steps are the ones The Long Drive gives. */
+const jobs=()=>[{use:['shovel'],icon:by('pipe','tire'),job:by('Clear the exhaust pipe','Clear the snow around the tires'),with:'Use a snow shovel'},
  {use:['flares'],icon:'tri',job:'Help other drivers notice you',with:'Use warning lights or a triangle',name:'warning lights',no:'Turn on the dome light instead.'},
- {use:['blanket','warm'],icon:'warmth',job:'Stay warm',with:'Use a blanket, gloves and a hat',name:'blanket or gloves',no:'Run the engine now and then instead.'},
+ {use:['blanket','warm'],icon:'warmth',job:'Stay warm',with:'Use a blanket, gloves and a hat',name:'blanket or gloves',no:by('Run the engine now and then instead.','Use the seat heaters instead.')},
  {use:['charger'],icon:'battery',job:'Keep your phone on for the driver',with:'Use a phone charger',name:'phone charger',no:'Save your phone battery for the driver.'}];
 const away=min=>el('div',{class:'away'},el('p',{},'The truck is about ',el('b',{text:min+' minutes'}),' away'),raw('div',{class:'lane','aria-hidden':'true'},'<i style="width:'+(100-min*2)+'%">'+svg(ICON.help)+'</i>'));
 function tips(){
  show('light app',appHead(),pageH('Make one trip outside'),away(40),para('AAA says the safest place is in the car. Get what you need from the trunk, then stay inside.'),
-  el('ul',{class:'tips'},...JOBS.map(j=>raw('li',{},svg(TIP[j.icon]||ICON[j.icon],'<span>'+j.job+'<small>'+j.with+'</small></span>')))),
+  el('ul',{class:'tips'},...jobs().map(j=>raw('li',{},svg(TIP[j.icon]||ICON[j.icon],'<span>'+j.job+'<small>'+j.with+'</small></span>')))),
   el('div',{class:'acts'},btn('Go to the trunk',outside)));
 }
 const TIP={pipe:'<path d="M2 12h9M2 17h9M11 10v9M15 13c2-2 0-4 2-6M19 15c2-2 0-4 2-6"/>',tri:'<path d="M12 3 22 20H2zM12 9v5M12 17v.2"/>',warmth:'<path d="M14 14V5a2 2 0 0 0-4 0v9a4.500 4.500 0 1 0 4 0zM12 9v9"/>'};
 function outside(){
  const took=trip.took=new Set(), says=el('p',{class:'says lift',role:'status'}), pic=trunkPic(trip.trunk,'Your open trunk at night.'); pic.classList.add('night');
  const shown=Object.keys(SPOTS).filter(k=>trip.trunk.has(k)), art=[...pic.querySelectorAll('.in')], rows=[];
- const list=el('ul',{class:'take'},...JOBS.map(j=>{ const mine=j.use.filter(k=>trip.trunk.has(k)), names=mine.map((k,i)=>i?low(nameOf(k)):nameOf(k)).join(', ');
+ const list=el('ul',{class:'take'},...jobs().map(j=>{ const mine=j.use.filter(k=>trip.trunk.has(k)), names=mine.map((k,i)=>i?low(nameOf(k)):nameOf(k)).join(', ');
   if(!mine.length) return el('li',{},el('div',{class:'out2'},el('span',{class:'tk'},el('b',{text:'No '+j.name+' in your trunk'}),j.no)));
   const go=el('em',{text:'Take'}), b=el('button',{type:'button','aria-pressed':'false',on:()=>{ const on=!took.has(mine[0]); mine.forEach(k=>{ on?took.add(k):took.delete(k); art[shown.indexOf(k)].classList.toggle('gone',on); }); b.setAttribute('aria-pressed',String(on)); go.textContent=on?'\u2713 Taken':'Take'; says.textContent=''; }},el('img',{src:'img/'+mine[0]+'.png',alt:''}),el('span',{class:'tk'},el('b',{text:names}),j.job),go);
   rows.push([mine[0],b,names]); return el('li',{},b); }));
- show('dark2',pic,pageH('You open the trunk'),says,para('It is dark and still snowing. Take these, and you only need one trip.'),list,
-  el('div',{class:'acts'},btn('Clear the exhaust pipe',()=>{ const left=rows.filter(x=>!took.has(x[0])); if(!left.length) return getin(); says.textContent='Take everything on the list first, so you can stay in the car.'; land(says); })));
+ show('dark2',pic,pageH('You and Jordan open the trunk'),says,list,
+  el('div',{class:'acts'},btn(by('Clear the exhaust pipe','Clear the snow around the tires'),()=>{ const left=rows.filter(x=>!took.has(x[0])); if(!left.length) return getin(); says.textContent='Take everything on the list first, so you can stay in the car.'; land(says); })));
 }
 function getin(){
  const lit=trip.took.has('flares');
- show('',scene('s-clear','The back of a car in the snow at night. The exhaust pipe is clear, and the light inside is on.'),pageH('Before you get in'),
-  el('ul',{class:'did'},el('li',{},el('b',{text:'The exhaust pipe is clear. '}),'NHTSA says this helps prevent carbon monoxide poisoning.'),
+ show('',scene(by('s-clear','ev-clear'),by('The back of a car in the snow at night. The exhaust pipe is clear, and the light inside is on.','The back of a blue car in the snow at night. The snow around a tire is cleared, and the light inside is on.')),pageH('Before you get in'),
+  el('ul',{class:'did'},el('li',{},el('b',{text:by('The exhaust pipe is clear. ','The tires are clear. ')}),by('NHTSA says this helps prevent carbon monoxide poisoning.','AAA says to remove ice and snow from around your tires. An electric car has no exhaust pipe to clear.')),
    el('li',{},el('b',{text:lit?'The warning lights are out. ':'The dome light is on. '}),lit?'The dome light is on too. NHTSA says to keep it on.':'NHTSA says to keep it on and put bright markers on the windows.')),
   el('div',{class:'acts'},btn('Get in the car',()=>inside(0))));
 }
-const NEEDS=[
- {q:'The car is getting cold',min:25,t:'Run the engine only now and then.',use:['blanket','warm'],yes:'You both warm up. NHTSA says to run the engine just long enough to stay warm.',no:'You have nothing warm with you, so you get cold between turns with the engine. NHTSA says to run it just long enough to stay warm.'},
+const needs=()=>[
+ {q:'The car is getting cold',min:25,t:by('Run the engine only now and then.','Use the seat heaters and keep the cabin heat low.'),use:['blanket','warm'],yes:by('You both warm up. NHTSA says to run the engine just long enough to stay warm.','You both warm up. Tesla says seat heaters use less energy than the cabin heater.'),no:by('You have nothing warm with you, so you get cold between turns with the engine. NHTSA says to run it just long enough to stay warm.','You have nothing warm with you, so you use the seat heaters. Tesla says they use less energy than the cabin heater.')},
  {q:'Your phone is at 10%',min:10,t:'Keep your phone on. The driver may call you.',use:['charger'],yes:'Your phone is charging, so the driver can reach you.',no:'You have no charger, so you stop using the phone and save the battery for the driver.'}];
 function inside(n){
- const N=NEEDS[n], says=el('p',{class:'says lift',role:'status'}), mine=N.use.filter(k=>trip.took.has(k));
+ const N=needs()[n], says=el('p',{class:'says lift',role:'status'}), mine=N.use.filter(k=>trip.took.has(k));
  const more=btn(n?'Continue':'Keep waiting',()=>n?help():inside(1)), box=el('div',{class:'acts'});
  if(mine.length) box.append(btn('Use the '+mine.map(k=>low(nameOf(k))).join(', '),()=>{ says.textContent=N.yes; box.replaceChildren(more); land(says); })); else { says.textContent=N.no; box.append(more); }
  show('',n?scene('s-phone','A phone in a holder on the dashboard. Its battery is at 10%.'):scene('s-inside','The front seats of a car at night, with deep snow outside.'),away(N.min),pageH(N.q),says,el('div',{class:'note'},el('b',{text:'Waymark Roadside'}),el('span',{text:N.t})),box);
 }
 function help(){
- show('',trip.practice?scene('s-inside','The front seats of a car at night, with snow on the windshield.'):scene('s-road','A plowed road at night, with snow on both sides.'),pageH(trip.practice?'Help would be here':at('8:05 PM','9:00 PM')+', help is here'),para(trip.practice?'In the story, the driver pulls the car out of the snow. You practiced it from home.':'The driver pulls your car out of the snow. You take the plowed roads the rest of the way.'),
-  para((trip.practice?'':'In the car, ')+'Jordan says, '+(trip.checked?'“I really thought we had most of that. I’m glad you checked.”':'“Okay, we did not have most of that.”')),el('div',{class:'acts'},btn('Continue',finish)));
+ show('',trip.practice?scene('s-inside','The front seats of a car at night, with snow on the windshield.'):scene('s-road','A plowed road at night, with snow on both sides.'),pageH(trip.practice?'Help would be here':at('8:05 PM','9:00 PM')+', help is here'),para(trip.practice?'In the story, the driver pulls the car out of the snow. You practiced it from home.':'The driver pulls your car out of the snow. By the time you are ready to go, a plow has cleared the road.'),
+  para('Jordan says, '+(trip.checked?'“I’m glad you checked the items to have in the car.”':'“Ah, next time we gotta check what we have.”')),el('div',{class:'acts'},btn('Continue',finish)));
 }
 function finish(){
  const gone=trip.practice||!trip.went; const miss=kitAll.filter(k=>!trip.trunk.has(k[0])).map(k=>k[1]);
@@ -697,15 +735,41 @@ const MINE=[...ITEMS.filter(k=>k[2]).map(([k,n])=>[k,n]),['firstaid','First aid 
 const RIDERS=[['riders','Other passengers','At least one gallon of water per person for 24 hours'],['meds','Someone who takes medicine','Any necessary personal medicines']];
 const ownNames=()=>[...MINE.filter(k=>own.has(k[0])).map(k=>k[1]),...RIDERS.filter(k=>own.has(k[0])).map(k=>k[2])];
 const newTab=()=>el('span',{class:'sronly',text:' (opens in a new tab)'});
+/* A reminder for the reader's own calendar, the same as in The Long Drive. The file is made on this device and nothing is saved or sent. */
+const pad=n=>String(n).padStart(2,'0'), ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()), iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let tripDay='';
+function remindFile(day){
+  const next=new Date(day); next.setDate(next.getDate()+1);
+  const esc=t=>t.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'), notes=(own.size?'Still to pack:\n'+ownNames().map(x=>'- '+x).join('\n')+'\n\n':'')+'Check your local weather and traffic reports before you leave.';
+  const fold=l=>l.replace(/(.{70})(?=.)/g,'$1\r\n ');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Waymark Roadside//Are We Still Going//EN','BEGIN:VEVENT','UID:'+Date.now()+'@are-we-still-going','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+ymd(day),'DTEND;VALUE=DATE:'+ymd(next),'SUMMARY:Check my winter car kit','DESCRIPTION:'+esc(notes),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Check my winter car kit','TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+}
+function remindBox(){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const when=el('input',{type:'date',id:'tripday',min:iso(today),value:tripDay,'aria-describedby':'remindsaid'}), out=el('p',{class:'remindsaid',id:'remindsaid',role:'status'});
+  const pick=()=>{ if(!when.value) return null; const [y,m,d]=when.value.split('-').map(Number), t=new Date(y,m-1,d); return isNaN(t)?null:t; };
+  const tell=()=>{ tripDay=when.value; const t=pick(); when.classList.toggle('empty',!when.value); add.hidden=false; if(!t){ out.textContent=''; return; }
+    if(t<today){ add.hidden=true; out.textContent='Choose today or a later day.'; return; }
+    if(+t===+today){ add.hidden=true; out.textContent='You leave today, so check your car kit now.'; return; }
+    const b=new Date(t); b.setDate(b.getDate()-1); out.textContent='Your reminder will be on '+b.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', the day before you leave. It is not in your calendar yet.'; };
+  const add=btn('Add it to my calendar',()=>{ const t=pick(); if(!t){ out.textContent='Choose the day you leave first.'; when.focus(); return; } const b=new Date(t); b.setDate(b.getDate()-1);
+    const a=el('a',{href:URL.createObjectURL(new Blob([remindFile(b)],{type:'text/calendar'})),download:'check-my-winter-car-kit.ics'}); document.querySelector('.device').append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    out.textContent='Your calendar should ask you to add the reminder. If it does not, open the file that was just downloaded. The reminder is saved once you select Add.'; },true);
+  when.addEventListener('change',tell);
+  const box=el('section',{class:'remind','aria-labelledby':'remindh'}, el('h2',{id:'remindh'},el('span',{text:'When is your next winter drive?'})), el('p',{text:'Choose the day and get a reminder to check your car kit.'}), el('label',{for:'tripday',text:'Day you leave'}), when, out, add);
+  tell(); return box;
+}
 function mine(){
  const out=el('p',{role:'status',class:'count'}), tell=()=>{ const n=own.size; out.textContent=n?(n===1?'1 thing':n+' things')+' to pack':''; };
  tell();
- show('light',brand(),pageH('What is your car missing?'),para('Select each item you do not have in your car yet.'),
+ show('own',el('img',{class:'logo2',src:'img/logo-white.png',alt:'Waymark Roadside'}),pageH('Before your own trip'),para('The story ends here. Now think about the car you drive.'),el('img',{class:'realpic',src:'img/photo-scrape.jpg',width:1100,height:688,alt:'Gloved hands scrape ice off a windshield.'}),
+  el('ul',{class:'steps5'},...['Check your local weather and traffic reports.','Postpone non-essential travel if your roads are not in good shape.'].map(t=>el('li',{text:t}))),
+  el('h2',{class:'trip',text:'What is your car missing?'}),para('Select each item you do not have in your car yet.'),
   el('ul',{class:'shop'},...MINE.map(([k,n])=>el('li',{},el('button',{type:'button','aria-pressed':String(own.has(k)),on:e=>{ own.has(k)?own.delete(k):own.add(k); e.currentTarget.setAttribute('aria-pressed',String(own.has(k))); tell(); }},el('img',{src:'img/'+k+'.png',alt:''}),el('span',{text:n}),el('span',{class:'tag',text:'Need it'}))))),
   el('h2',{class:'trip',id:'triph',text:'Who is on your trip?'}),para('Select any that fit. Each one adds an item to your list.'),
   el('div',{class:'riders',role:'group','aria-labelledby':'triph'},...RIDERS.map(([k,who,item])=>{ const add=el('span',{class:'adds',text:own.has(k)?'Added: '+item:''});
    return el('button',{type:'button',class:'act','aria-pressed':String(own.has(k)),on:e=>{ own.has(k)?own.delete(k):own.add(k); e.currentTarget.setAttribute('aria-pressed',String(own.has(k))); add.textContent=own.has(k)?'Added: '+item:''; tell(); }},el('b',{text:who}),add); })),
-  out,el('div',{class:'acts'},btn('Next',stranded)));
+  out,remindBox(),el('div',{class:'acts'},btn('Next',stranded)));
 }
 const STEPS=['Call 911 or a roadside service, tell them you are stranded, and ask how long it will take to get to you.','Stay with your car.','Put bright markers on the windows and keep the dome light on.'];
 const GAS='lear the snow from the exhaust pipe';
@@ -734,14 +798,14 @@ function shareCard(){
 }
 function stranded(){
  show('',el('img',{class:'logo2',src:'img/logo-white.png',alt:'Waymark Roadside'}),pageH('If you are stranded'),
-  el('ul',{class:'steps5'},...[...STEPS,'C'+GAS+'.','Run the engine only now and then.'].map(t=>el('li',{text:t}))),
+  el('ul',{class:'steps5'},...[...STEPS,'Gas car: C'+GAS+', and run the engine only now and then.','Electric car: Clear the snow from around the tires, use the seat heaters and keep the cabin heat low.'].map(t=>el('li',{text:t}))),
   el('section',{class:'keep','aria-labelledby':'keeph'},el('img',{src:CARD+'.png',alt:''}),el('div',{},el('h2',{id:'keeph',text:'Snow Kit and Safety Steps'}),el('p',{text:'Keep these steps and the packing list on your phone.'}),...(own.size?[el('p',{class:'mine',text:'Your text will also list what you still need to pack: '+ownNames().join(', ').toLowerCase()+'.'})]:[])),
    el('div',{class:'keepbtns'},btn('Share the card',shareCard),el('a',{class:'btn plain',href:CARD+'.pdf',download:'snow-kit-and-safety-steps.pdf',text:'Download as a PDF'}))),
   el('div',{class:'acts'},btn('Next',done5)),
-  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
+  el('details',{class:'src'},el('summary',{text:'Safety sources'}),el('ul',{},...[['https://www.nhtsa.gov/winter-driving-tips','NHTSA, winter driving tips'],['https://www.michigan.gov/msp/divisions/ohsp/safety-programs/winter-driving/know-how-to-handle-winter-driving-emergencies','Michigan State Police, winter driving emergencies'],['https://www.aaa.com/autorepair/articles/how-to-get-unstuck-from-snow','AAA, how to get unstuck from snow'],['https://mwg.aaa.com/via/car/what-to-do-when-your-car-breaks-down','AAA, what to do when your car breaks down'],['https://www.redcross.org/take-a-class/resources/articles/car-emergency-kit-what-to-include','American Red Cross, car emergency kit'],['https://www.tesla.com/ownersmanual/model3/en_us/','Tesla, Model 3 owner\'s manual, 2024 and newer']].map(([u,t])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t},el('span',{class:'sronly',text:' (opens in a new tab)'})))))));
 }
 /* Two optional ratings, the same as The Long Drive. The counter is only on the live page, so nothing is counted in a preview. */
-const RATE=[['use','How easy was this to use?','Hard','Easy'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']], rated={};
+const RATE=[['ready','How ready are you for a winter drive?','Not ready','Very ready'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']], rated={};
 function rateRow([id,q,low,high],at,next){
   const row=el('div',{class:'rate',role:'group','aria-labelledby':'q-'+id});
   for(let n=1;n<=5;n++) row.append(el('button',{type:'button',text:String(n),'aria-label':n+' of 5'+(n===1?', '+low:n===5?', '+high:''),on:()=>{
@@ -781,12 +845,12 @@ function track5(part,far){
  const been=new Set(trail.map(t=>t.part)); $('ice').querySelectorAll('.seg').forEach((n,k)=>{ n.innerHTML=(k+1<part||far===1)&&been.has(k+1)?'<svg viewBox="0 0 15 13"><path d="M2 7l4 4 7-9" fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':''; });
 }
 const copyTrip=t=>({...t,trunk:new Set(t.trunk),took:new Set(t.took||[])});
-const snap=()=>({hasApp,member,kitOpen,need,owned:new Set(owned),trip:copyTrip(trip)});
+const snap=()=>({car,hasApp,member,kitOpen,need,owned:new Set(owned),trip:copyTrip(trip)});
 function draw(t){ drawing=true; aside=false; try{ const h=t.f(...t.a); track5(t.part,typeof t.far==='function'?t.far(...t.a):t.far); return h; } finally{ drawing=false; } }
 /* step() puts a screen on the trail, with what was packed and chosen before it, so Back undoes the last choice. */
 const step5=(part,far,f)=>(...a)=>{ if(f===first) trail.length=0; const last=trail[trail.length-1], again=aside&&last&&last.f===f, t={f,a,part,far,was:snap()}; if(again) trail.pop(); trail.push(t); return draw(t); };
 const first=before;
-before=step5(1,null,before); start=step5(1,0,start); watch=step5(1,from=>from>=APP?.6:.15,watch); game=step5(1,.4,game); next=step5(1,.8,next); texts=step5(1,.9,texts);
+before=step5(1,null,before); pickCar=step5(1,null,pickCar); start=step5(1,0,start); watch=step5(1,from=>from>=APP?.6:.15,watch); game=step5(1,.4,game); next=step5(1,.8,next); texts=step5(1,.9,texts);
 choose=step5(2,.1,choose); check1=step5(2,.4,check1); lights=step5(2,.75,lights);
 home=step5(3,.2,home); wait8=step5(3,.55,wait8); stay=step5(3,.8,stay); drive=step5(3,.85,drive);
 stuck=step5(4,.05,stuck); request=step5(4,n=>.25+n*.18,request); joinLate=step5(4,.78,joinLate); track=step5(4,.9,track);
@@ -795,7 +859,7 @@ tips=step5(5,.05,tips); outside=step5(5,.2,outside); getin=step5(5,.4,getin); in
 $('back').addEventListener('click',()=>{
  if(!aside) trail.pop();
  const t=trail[trail.length-1]; if(!t) return cover().focus({preventScroll:true});
- if(!aside) ({hasApp,member,kitOpen,need}=t.was,owned=new Set(t.was.owned),trip=copyTrip(t.was.trip));
+ if(!aside) ({car,hasApp,member,kitOpen,need}=t.was,owned=new Set(t.was.owned),trip=copyTrip(t.was.trip));
  const h=draw(t); if(h&&h.focus) h.focus({preventScroll:true});
 });
 /* A direct link to this story: add #the-party-nearby to the address. */

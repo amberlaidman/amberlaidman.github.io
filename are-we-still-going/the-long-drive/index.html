@@ -927,7 +927,7 @@ function askApp(then){
   d.append(el('div',{class:'apphead'},logo()),body);
   d.addEventListener('close',()=>{ d.remove(); then(); });
   device.append(d); d.showModal();
-  screen('Roadside help',rows([['What happened','Stuck in snow'],['Your location','Shared']]),btn('Send request',()=>screen('Request sent',el('p',{text:'Waymark Roadside knows where you are. Stay with the car.'}),el('p',{text:'In an emergency, call 911.'}),btn('Back to the car',()=>d.close()))));
+  screen('Roadside help',rows([['What happened','Stuck in snow'],['Type of car',by('Gas','Electric')],['Your location','Shared']]),btn('Send request',()=>screen('Request sent',el('p',{text:'Waymark Roadside knows where you are. Stay with the car.'}),el('p',{text:'In an emergency, call 911.'}),btn('Back to the car',()=>d.close()))));
 }
 function sSite(){
   at(2,.28);
@@ -1466,7 +1466,7 @@ function tally(id){
 }
 /* Two optional ratings. Each tap is counted once by the site's visit counter, with no name attached.
    The counter is only on the live page, so nothing is counted in a preview. */
-const RATE=[['use','How easy was this to use?','Hard','Easy'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']];
+const RATE=[['ready','How ready are you for a winter drive?','Not ready','Very ready'],['check','How likely are you to check your car kit before your next winter drive?','Not likely','Very likely']];
 const rated={};
 function rateRow([id,q,low,high],at,next){
   const row=el('div',{class:'rate',role:'group','aria-labelledby':'q-'+id});
