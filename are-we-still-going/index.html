@@ -473,7 +473,7 @@ function welcome(done,label){
  show('first',el('img',{class:'pic',src:'img/app-welcome.jpg',alt:''}),el('img',{class:'mark',src:'img/logo-white.png',alt:'Waymark Roadside'}),pageH('Ready for the road ahead'),
   el('ul',{class:'gets'},...[['help','Ask for help in a few steps'],['pin','Follow the truck to your car'],['kit','Check your winter kit']].map(([k,t])=>raw('li',{},svg(k==='pin'?PIN:ICON[k],'<span>'+t+'</span>')))),
   para('Join now, and you skip the extra fee for joining while you are stuck.'),
-  el('div',{class:'acts'},btn('Join Waymark',()=>{ member=true; go(); }),btn('Not now',go,true)),el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
+  el('div',{class:'acts'},btn('Join Waymark',()=>{ member=true; appCard(done,label); }),btn('Not now',go,true)),el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
 }
 /* The app has four tabs that all work. Closing it is part of the phone, so that button sits under the tabs. */
 const svg=(d,x='')=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'+x;
