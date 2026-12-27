@@ -927,7 +927,7 @@ function askApp(then){
   d.append(el('div',{class:'apphead'},logo()),body);
   d.addEventListener('close',()=>{ d.remove(); then(); });
   device.append(d); d.showModal();
-  screen('Roadside help',rows([['What happened','Stuck in snow'],['Your location','Shared']]),btn('Send request',()=>screen('Request sent',el('p',{text:'Waymark Roadside knows where you are. Stay with the car.'}),el('p',{text:'In an emergency, call 911.'}),btn('Back to the car',()=>d.close()))));
+  screen('Roadside help',rows([['What happened','Stuck in snow'],['Type of car',by('Gas','Electric')],['Your location','Shared']]),btn('Send request',()=>screen('Request sent',el('p',{text:'Waymark Roadside knows where you are. Stay with the car.'}),el('p',{text:'In an emergency, call 911.'}),btn('Back to the car',()=>d.close()))));
 }
 function sSite(){
   at(2,.28);

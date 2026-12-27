@@ -653,12 +653,13 @@ function call(){
  show('splash',el('div',{class:'icon'},el('img',{src:'img/logo-white.png',alt:''})),pageH('Waymark Roadside'),para('Calling'));
  later(2200,()=>show('splash',el('div',{class:'icon'},el('img',{src:'img/logo-white.png',alt:''})),pageH('Waymark Roadside'),para('“Thank you for calling Waymark Roadside. I have a few questions so I can send help.”'),el('div',{class:'acts'},btn('Continue',()=>request(0)))));
 }
-/* Asking for help: is everyone safe, where you are, what happened. The app and the phone call ask the same three things. */
-const askTop=n=>{ const of=member&&n<4?3:4; return [el('p',{class:'steps',text:(hasApp?'Ask for help':'On the phone with Waymark')+', '+n+' of '+of}),...(hasApp?[el('div',{class:'segs','aria-hidden':'true'},...Array.from({length:of},(_,k)=>el('i',{class:k<n?'on':''})))]:[])]; };
+/* Asking for help: is everyone safe, where you are, which car, what happened. The app and the phone call ask the same things. The car decides which tips Waymark gives. */
+const askTop=n=>{ const of=member&&n<5?4:5; return [el('p',{class:'steps',text:(hasApp?'Ask for help':'On the phone with Waymark')+', '+n+' of '+of}),...(hasApp?[el('div',{class:'segs','aria-hidden':'true'},...Array.from({length:of},(_,k)=>el('i',{class:k<n?'on':''})))]:[])]; };
 function request(n){
  const again=()=>request(n+1), Q=[
   ['Is everyone safe?',[['Yes, everyone is safe',again],['No, someone is hurt',()=>hurt(again)]]],
   ['Where are you?',hasApp?[['Share my location',again],['Type "near the party"','The driver needs an exact spot. Your phone can share it for you. Try again.']]:[['Give the street and the nearest cross street',again],['Say you are close to the party','The driver needs an exact spot to find you. Try again.']]],
+  ['What kind of car do you have?',[['Gas car',car==='ev'?'You chose the electric car for this trip. Try again.':again],['Electric car',car==='ev'?again:'You chose the gas car for this trip. Try again.']]],
   ['What happened?',[['Dead battery','The car still runs. The wheels spin in the snow. Try again.'],['Stuck in snow',member?track:joinLate],['Flat tire','The tires are fine. They spin because of the snow. Try again.']]]][n];
  const [says,box]=pickOne(Q[0],Q[1]);
  const hurt=go=>{ says.classList.remove('bad'); says.replaceChildren(hasApp?'Call 911 first. Then come back here to ask for a truck.':'“Please hang up and call 911 first. Call us back when you can, and we will send a truck.”',el('span',{class:'aside2',text:'In this story, everyone is safe.'})); box.replaceChildren(btn('Continue',go)); land(says); };
@@ -668,7 +669,7 @@ function request(n){
 function joinLate(){
  const join=()=>{ member=true; track(); };
  const [says,box]=pickOne('Do you want to join?',[['Join now and send a truck',join],['Check if I already have roadside help',()=>{ says.classList.remove('bad'); says.textContent='Some car insurance, phone plans and credit cards include roadside help. In this story, yours do not. Before your next trip, check what you have.'; box.replaceChildren(btn('Join now and send a truck',join)); land(says); }]]);
- show('light',appHead(),...askTop(4),pageH('Do you want to join?'),para('You have not joined yet, but you can join now. It costs more than joining before you need help.'),says,box,el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
+ show('light',appHead(),...askTop(5),pageH('Do you want to join?'),para('You have not joined yet, but you can join now. It costs more than joining before you need help.'),says,box,el('p',{class:'fine',text:'This is practice. You will not join or pay for anything.'}));
 }
 function track(){
  const map=raw('div',{class:'truckmap tall',role:'img','aria-label':'A map with a roadside truck on its way to your car.'},TRUCKMAP.replace('viewBox="0 0 360 130"','viewBox="0 -12 360 165"'));
