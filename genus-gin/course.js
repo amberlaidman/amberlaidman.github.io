@@ -9,12 +9,45 @@
   const menuBtn = bySel('menu-btn'), menuList = bySel('menu-list'), menuLabel = bySel('menu-label');
   const courseTitle = document.title;
   function closeMenu() { menuList.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+  /* The place and the finished chapters are kept on this device only, and only if the browser allows it */
+  const KEY = 'genus-gin';
+  let mem = { at: {}, done: [] }, kept = false;
+  try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (err) { /* storage is off */ }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(mem)); kept = true; } catch (err) { kept = false; }
+    bySel('saved').hidden = !kept || !mem.last;
+  }
+  const links = n => $$('#menu-list > li > a, .toc a').filter(a => a.hash === '#chapter-' + n);
+  function marks() {
+    views.forEach(v => links(v.dataset.n).forEach(a => {
+      const on = mem.done.includes(v.dataset.n), had = $('.tick', a);
+      if (on && !had) a.insertAdjacentHTML('beforeend', '<span class="tick"><b aria-hidden="true">✓</b><span class="sr">, finished</span></span>');
+      if (!on && had) had.remove();
+    }));
+    const k = mem.done.length;
+    bySel('tally').textContent = k + ' of 6 chapters finished.' + (k < 6 ? ' The Chapters menu marks the ones you’ve finished.' : '');
+  }
+  function finish(n) { if (!mem.done.includes(n)) { mem.done.push(n); save(); marks(); } }
   /* Remembers the section, so the title page can offer the way back to it */
   function place(view, at) {
     const go = bySel('resume'), n = view.dataset.n;
     view.dataset.at = at;
     go.href = '#' + view.id + (at ? '-' + (at + 1) : ''); go.hidden = false; bySel('begin').hidden = true;
     go.textContent = 'Return to Chapter ' + n + (at ? ', ' + $$('.chunk', view)[at].dataset.name : '');
+    mem.last = view.dataset.n; mem.at[mem.last] = at; save();
+    subs(view);
+  }
+  /* The open chapter lists its sections in the menu */
+  function subs(view) {
+    $$('.subs', menuList).forEach(x => x.remove());
+    const a = links(view.dataset.n).find(x => menuList.contains(x));
+    const ol = document.createElement('ol'); ol.className = 'subs'; ol.setAttribute('aria-label', 'Sections in Chapter ' + view.dataset.n);
+    $$('.chunk', view).forEach(c => { const li = document.createElement('li'), l = document.createElement('a'); l.href = '#' + c.id; l.textContent = c.dataset.name; li.append(l); ol.append(li); });
+    a.after(ol);
+  }
+  function here() {
+    const seen = $$('.view.on .chunk').filter(c => c.classList.contains('on') && c.getBoundingClientRect().top < innerHeight / 3).pop() || $('.view.on .chunk');
+    $$('.subs a').forEach(l => { if (seen && l.hash === '#' + seen.id) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
   }
   function land(chunk) {
     const h = $('h2, p', chunk);
@@ -28,8 +61,9 @@
     $$('dialog[open]').forEach(d => d.close());
     views.forEach(v => v.classList.toggle('on', v === target));
     const n = target.dataset.n;
-    menuLabel.textContent = n ? 'Chapter ' + n + ' of 6' : 'Chapters';
+    menuLabel.innerHTML = n ? '<span class="lg">Chapter ' + n + ' of 6</span><span class="sm">Ch. ' + n + ' of 6</span>' : 'Chapters';
     document.title = n ? 'Chapter ' + n + ': ' + target.dataset.title + ' — The Genus Gin' : courseTitle;
+    $$('.subs', menuList).forEach(x => x.remove());
     $$('a', menuList).forEach(a => {
       if (a.hash === '#' + target.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -42,6 +76,7 @@
   window.addEventListener('hashchange', () => { if (location.hash !== '#main') show(true); });
   menuBtn.addEventListener('click', () => {
     const open = menuList.hidden;
+    if (open) here();
     menuList.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
   });
   $('.skip').addEventListener('click', e => { e.preventDefault(); $('.view.on h1').focus(); });
@@ -61,6 +96,19 @@
     $('[data-cont]', bar).addEventListener('click', () => open([all[i + 1]]));
     $('[data-all]', bar).addEventListener('click', () => open(all));
   }));
+
+  /* A chapter counts as finished once its last section is open and its end is on screen */
+  if ('IntersectionObserver' in window) {
+    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) finish(e.target.closest('.view').dataset.n); }));
+    $$('.pager').forEach(p => eye.observe(p));
+  }
+  bySel('over').addEventListener('click', () => {
+    mem = { at: {}, done: [] };
+    try { localStorage.removeItem(KEY); } catch (err) { /* storage is off */ }
+    $$('.chunk.on').forEach(c => c.classList.remove('on')); views.forEach(v => { delete v.dataset.at; });
+    bySel('saved').hidden = true; bySel('resume').hidden = true; bySel('begin').hidden = false; marks();
+    bySel('over-n').textContent = 'Your place and finished chapters are cleared.'; bySel('begin').focus();
+  });
 
   /* Accordions open one entry at a time; reveal cards open independently */
   function setOpen(b, open) { b.setAttribute('aria-expanded', String(open)); bySel(b.getAttribute('aria-controls')).hidden = !open; }
@@ -82,6 +130,103 @@
   $$('dialog').forEach(d => {
     $('.close', d).addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  });
+
+  /* Search: looks through the course text on the page. Quiz, pour and scenario answers are left out so it can't give them away */
+  const find = bySel('find'), findQ = bySel('find-q'), findN = bySel('find-n'), findR = bySel('find-r');
+  const SKIP = '.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.finish,.rate,.tell,.panel[hidden]:not([role]),.sr,svg,template,script';
+  const LIKE = [['gin and tonic', 'g&t'], ['genever', 'jenever'], ['vapor', 'vapour'], ['flavor', 'flavour'], ['color', 'colour']];
+  const SMALL = new Set('a an and are between can do does for from how i in is it make made of on or the to what when which who why with'.split(' '));
+  let units;
+  function words(el) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, t => t.parentElement.closest(SKIP + ',.close') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+    let o = ''; while (w.nextNode()) o += ' ' + w.currentNode.data;
+    return o.replace(/\s+/g, ' ').replace(/ ([.,;:!?’”)])/g, '$1').trim();
+  }
+  const name = n => { const k = n.cloneNode(true); $$('i,em,.chev,svg', k).forEach(x => x.remove()); return words(k); };
+  function index() {
+    units = [];
+    $$('.chunk').forEach(c => {
+      const add = (title, text, el, open) => { if (text) units.push({ title: title || c.dataset.name, text, el, open, c }); };
+      let head = '', group = null;
+      $$('h2,.acc-item,.rcard,[role=tabpanel],[data-dialog],p,li,figcaption', c).forEach(el => {
+        if (el.closest(SKIP)) return;
+        const box = el.closest('.acc-item,.rcard,[role=tabpanel],[data-dialog]');
+        if (box && box !== el) return;
+        if (el.matches('h2')) { head = words(el); group = null; return; }
+        if (!box) {
+          if (el.matches('.label') || el.parentElement.closest('li')) return;
+          if (group) group.text += ' ' + words(el); else { add(head, words(el), el); group = units[units.length - 1]; }
+          return;
+        }
+        if (el.matches('.acc-item,.rcard')) { const b = $('button', el), n = $('.rback .rname', el) || $('.aname,.rname', b), y = $('.when b', b); add((y ? words(y) + ': ' : '') + name(n || b), words(el), b, () => { if (b.getAttribute('aria-expanded') !== 'true') b.click(); }); }
+        else if (el.matches('[role=tabpanel]')) add(words($('h3', el)), words(el), $('h3', el), () => bySel(el.getAttribute('aria-labelledby')).click());
+        else { const d = bySel(el.dataset.dialog); add(words($('h2', d)), words(d), el, () => el.click()); }
+      });
+    });
+  }
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function parts(q) {
+    q = q.toLowerCase().replace(/[’']s\b/g, '').replace(/[?!.,"“”]/g, ' ').replace(/\bg ?(&|and|n) ?t\b/g, 'g&t');
+    const out = [];
+    LIKE.forEach(p => { const hit = p.find(x => q.includes(x)); if (hit) { q = q.replace(hit, ' '); out.push(p); } });
+    const w = q.split(/\s+/).filter(Boolean), main = w.filter(x => !SMALL.has(x));
+    (main.length || out.length ? main : w).forEach(x => out.push([x.length > 4 ? x.replace(/s$/, '') : x]));
+    return out.map(p => new RegExp('(?<![\\p{L}\\p{N}])(?:' + p.map(esc).join('|') + ')', 'iu'));
+  }
+  function marked(text, res) {
+    const all = new RegExp(res.map(r => r.source).join('|'), 'giu'), at = Math.max(0, text.search(all) - 50);
+    let from = at ? text.indexOf(' ', at) + 1 : 0, s = text.slice(from, from + 170);
+    if (from + 170 < text.length) s = s.replace(/\s\S*$/, '') + '…';
+    const p = document.createElement('span'); p.className = 'bit'; if (from) p.append('…');
+    let k = 0; for (const m of s.matchAll(all)) { const e = document.createElement('mark'); e.textContent = m[0]; p.append(s.slice(k, m.index), e); k = m.index + m[0].length; }
+    p.append(s.slice(k)); return p;
+  }
+  function openUnit(u) {
+    find.close();
+    if (location.hash !== '#' + u.c.id) history.pushState(null, '', '#' + u.c.id);
+    show(false);
+    if (u.open) u.open();
+    if (find.open || $('dialog[open]')) return;
+    const e = u.el; if (!e.matches('button')) e.tabIndex = -1;
+    e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'center' });
+  }
+  function search() {
+    const q = findQ.value.trim(); findR.textContent = '';
+    const terms = $$('.terms > div', find);
+    if (q.length < 2) { findN.textContent = ''; terms.forEach(t => { t.hidden = false; }); bySel('find-terms').hidden = false; return; }
+    if (!units) index();
+    const res = parts(q), count = t => res.filter(r => r.test(t)).length;
+    let hits = units.map((u, i) => ({ u, i, n: count(u.title + ' ' + u.text), t: count(u.title) })).filter(h => h.n);
+    const best = Math.max(0, ...hits.map(h => h.n)); hits = hits.filter(h => h.n === best).sort((a, b) => b.t - a.t || a.i - b.i)
+      .filter((h, i, all) => all.findIndex(x => x.u.title === h.u.title && x.u.c === h.u.c) === i);
+    const top = hits.slice(0, 12);
+    top.forEach(({ u }) => {
+      const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), w = document.createElement('i');
+      b.type = 'button'; t.textContent = u.title; w.textContent = 'Chapter ' + u.c.closest('.view').dataset.n + (u.title === u.c.dataset.name ? '' : ', ' + u.c.dataset.name);
+      b.append(t, w, marked(u.text, res)); b.addEventListener('click', () => openUnit(u)); li.append(b); findR.append(li);
+    });
+    let k = 0; terms.forEach(t => { t.hidden = hits.length > 0 && count($('dt', t).textContent) < res.length; if (!t.hidden) k++; });
+    bySel('find-terms').hidden = !k;
+    findN.textContent = !hits.length ? 'Nothing in the course matches “' + q + '”. These key terms may help.' : hits.length > 12 ? 'Showing the first 12 of ' + hits.length + ' results.' : hits.length + (hits.length === 1 ? ' result.' : ' results.');
+  }
+  bySel('find-btn').addEventListener('click', () => { closeMenu(); find.showModal(); find.scrollTop = 0; findQ.focus(); findQ.select(); });
+  findQ.addEventListener('input', search);
+  findQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('button', findR); if (f) f.focus(); } });
+  find.addEventListener('click', e => { const a = e.target.closest('.terms a'); if (a) { find.close(); if (a.hash === location.hash) show(true); } });
+
+  /* Closing questions: counted without a name by the site's visit counter, which only runs on the live page */
+  const rate = bySel('rate');
+  rate.addEventListener('submit', e => {
+    e.preventDefault();
+    const fb = bySel('rate-fb'), picks = $$('input:checked', rate), gc = window.goatcounter;
+    if (!picks.length) { fb.className = 'fb mid'; fb.textContent = 'Both questions are optional. Select an answer to send one.'; return; }
+    if (!(gc && gc.count)) { fb.className = 'fb mid'; fb.textContent = 'Your answers couldn’t be sent from this page. The form below still works.'; return; }
+    picks.forEach(i => {
+      const f = i.closest('fieldset'), c = rate.dataset.course;
+      gc.count({ path: c + '-' + f.dataset.q + '-' + i.value, title: courseTitle.split(' — ')[0] + ': ' + $('legend', f).textContent + ' ' + $('span', i.parentElement).firstChild.data, event: true });
+    });
+    fb.className = 'fb'; fb.textContent = 'Thank you. Your answers were sent with no name attached.'; rate.hidden = true; fb.focus();
   });
 
   /* Chapter 1 reflection, kept only in this open page */
@@ -232,5 +377,13 @@
     go(0);
   });
 
+  /* Opens each chapter as it was left; the title page still comes first, with the way back on it */
+  views.forEach(v => {
+    const at = mem.at[v.dataset.n];
+    if (at) { v.dataset.at = at; $$('.chunk', v).slice(0, at + 1).forEach(c => c.classList.add('on')); }
+  });
+  const last = views.find(v => mem.last && v.dataset.n === String(mem.last));
+  if (last) place(last, +last.dataset.at || 0);
+  marks();
   show(false);
 }());
