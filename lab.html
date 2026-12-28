@@ -249,6 +249,16 @@
         </ul>
       </div>
 
+      <!-- LIBRARY -->
+      <div class="lab-category-group">
+        <div class="lab-category-heading">Library</div>
+        <ul class="lab-project-list" role="tablist" aria-label="Library">
+          <li role="presentation">
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="library">Finished projects</button>
+          </li>
+        </ul>
+      </div>
+
       <!-- JOURNAL -->
       <div class="lab-category-group">
         <div class="lab-category-heading">Journal</div>
@@ -279,10 +289,38 @@
           <optgroup label="Thinking">
             <option value="feedback">Feedback</option>
           </optgroup>
+          <optgroup label="Library">
+            <option value="library">Finished projects</option>
+          </optgroup>
           <optgroup label="Journal">
             <option value="journal">Journal</option>
           </optgroup>
         </select>
+      </div>
+
+      <!-- Library panel -->
+      <div class="project-panel" data-panel="library" role="tabpanel" hidden>
+        <div class="project-header">
+          <h3 class="project-title">Library</h3>
+          <p class="project-description">Projects I've finished, newest first.</p>
+        </div>
+        <div class="lab-library">
+          <h4>2026</h4>
+          <ul>
+            <li><a href="case-studies/are-we-still-going.html">Are We Still Going?</a><span>Winter driving stories, eLearning Designer's Academy challenge</span></li>
+            <li><a href="#embr">EMBR Medical Spa: Inquiry Intake</a><span>Sales discovery practice, eLearning Designer's Academy challenge</span></li>
+            <li><a href="case-studies/we-should-hang-out-soon.html">We Should Hang Out Soon</a><span>Behavioral-science course, iSpring contest award winner</span></li>
+            <li><a href="case-studies/gin.html">The Genus Gin</a><span>Field-journal course on gin, personal project</span></li>
+          </ul>
+          <h4>2025</h4>
+          <ul>
+            <li><a href="case-studies/ice-scream.html">Ice SCREAM Onboarding</a><span>Story-driven onboarding course, contest winner</span></li>
+          </ul>
+          <h4>2024</h4>
+          <ul>
+            <li><a href="case-studies/mindfulness.html">Mindfulness &amp; Stress Management in the Workplace</a><span>Workplace mindfulness course, graduate project</span></li>
+          </ul>
+        </div>
       </div>
 
       <!-- Understanding Your Cycle panel -->
@@ -743,6 +781,17 @@
       switchTo(mobileSelect.value);
     });
   }
+
+  // Links straight to the library or the EMBR project
+  function openFromHash() {
+    var name = (location.hash || '').replace('#', '');
+    if (name === 'library' || name === 'embr') {
+      switchTo(name);
+      document.querySelector('.lab-layout').scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 })();
 </script>
 <script>
