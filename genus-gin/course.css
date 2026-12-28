@@ -199,3 +199,10 @@ dialog::backdrop{background:rgba(5,14,11,.78)}
 @media(max-width:720px){.parts{display:flex;align-items:center;gap:8px;padding:2px 14px}.parts ol{margin:0;padding:0;gap:0;order:2}.parts a{padding:4px 9px;min-width:44px;justify-content:center}
 .js .pt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.pnow{display:block;margin:0;flex:1;font:600 15px/1.3 var(--body)}}
 @media(max-width:350px){.bar-in{padding:6px 14px;gap:8px}.menu button{font-size:15px;gap:8px}.home{margin-right:6px;width:19px}.parts a{padding:4px 6px;min-width:44px}.pnow{font-size:14px}}
+
+/* continue blocks */
+.cont,.js .chunk~.chunk:not(.on),.js .chunk:not(.on)+.pager{display:none}
+.js .chunk:not(:has(+.chunk.on))>.cont{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 24px 56px;text-align:center}
+.cont p{margin:8px 0 0;font-size:16px}.cont .btn{min-width:min(100%,280px)}
+.cont .all{background:none;border:0;color:var(--green);font:400 16px/1.3 var(--body);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px 14px;cursor:pointer}
+.chunk{scroll-margin-top:60px}

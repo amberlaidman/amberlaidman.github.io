@@ -46,6 +46,19 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menuList.hidden) { closeMenu(); menuBtn.focus(); } });
   $('.menu').addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeMenu(); });
 
+  /* Continue blocks open the next section in place. Nothing has to be finished first, and opened sections stay open until the page is reloaded */
+  $$('.chunk').forEach((c, i, all) => {
+    const bar = $('.cont', c);
+    if (!bar) return;
+    const open = list => {
+      list.forEach(x => x.classList.add('on'));
+      const h = $('h2, p', all[i + 1]);
+      h.tabIndex = -1; h.focus({ preventScroll: true }); all[i + 1].scrollIntoView({ block: 'start' });
+    };
+    $('[data-cont]', bar).addEventListener('click', () => open([all[i + 1]]));
+    $('[data-all]', bar).addEventListener('click', () => open(all));
+  });
+
   /* Accordions open one entry at a time; reveal cards open independently */
   function setOpen(b, open) { b.setAttribute('aria-expanded', String(open)); bySel(b.getAttribute('aria-controls')).hidden = !open; }
   $$('[data-acc]').forEach(acc => {
