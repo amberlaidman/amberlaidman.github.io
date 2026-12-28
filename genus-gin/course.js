@@ -193,8 +193,8 @@
   }
   function search() {
     const q = findQ.value.trim(); findR.textContent = '';
-    const terms = $$('.terms > div', find);
-    if (q.length < 2) { findN.textContent = ''; terms.forEach(t => { t.hidden = false; }); bySel('find-terms').hidden = false; return; }
+    const terms = $$('.terms > div', find), list = $('.terms', find);
+    if (q.length < 2) { findN.textContent = ''; list.hidden = true; return; }
     if (!units) index();
     const res = parts(q), count = t => res.filter(r => r.test(t)).length;
     let hits = units.map((u, i) => ({ u, i, n: count(u.title + ' ' + u.text), t: count(u.title) })).filter(h => h.n);
@@ -206,9 +206,10 @@
       b.type = 'button'; t.textContent = u.title; w.textContent = 'Chapter ' + u.c.closest('.view').dataset.n + (u.title === u.c.dataset.name ? '' : ', ' + u.c.dataset.name);
       b.append(t, w, marked(u.text, res)); b.addEventListener('click', () => openUnit(u)); li.append(b); findR.append(li);
     });
-    let k = 0; terms.forEach(t => { t.hidden = hits.length > 0 && count($('dt', t).textContent) < res.length; if (!t.hidden) k++; });
-    bySel('find-terms').hidden = !k;
-    findN.textContent = !hits.length ? 'Nothing in the course matches “' + q + '”. These key terms may help.' : hits.length > 12 ? 'Showing the first 12 of ' + hits.length + ' results.' : hits.length + (hits.length === 1 ? ' result.' : ' results.');
+    /* If the search names a key term, its meaning shows above the results */
+    terms.forEach(t => { t.hidden = !hits.length || count($('dt', t).textContent) < res.length; });
+    list.hidden = terms.every(t => t.hidden);
+    findN.textContent = !hits.length ? 'Nothing in the course matches “' + q + '”. Try another word.' : hits.length > 12 ? 'Showing the first 12 of ' + hits.length + ' results.' : hits.length + (hits.length === 1 ? ' result.' : ' results.');
   }
   bySel('find-btn').addEventListener('click', () => { closeMenu(); find.showModal(); find.scrollTop = 0; findQ.focus(); findQ.select(); });
   findQ.addEventListener('input', search);
