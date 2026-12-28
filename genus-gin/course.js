@@ -9,55 +9,58 @@
   const menuBtn = bySel('menu-btn'), menuList = bySel('menu-list'), menuLabel = bySel('menu-label');
   const courseTitle = document.title;
   function closeMenu() { menuList.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+  /* Remembers the section, so the title page can offer the way back to it */
+  function place(view, at) {
+    const go = bySel('resume'), n = view.dataset.n;
+    view.dataset.at = at;
+    go.href = '#' + view.id + (at ? '-' + (at + 1) : ''); go.hidden = false; bySel('begin').hidden = true;
+    go.textContent = 'Return to Chapter ' + n + (at ? ', ' + $$('.chunk', view)[at].dataset.name : '');
+  }
+  function land(chunk) {
+    const h = $('h2, p', chunk);
+    h.tabIndex = -1; h.focus({ preventScroll: true }); chunk.scrollIntoView({ block: 'start' });
+  }
   function show(focus) {
     const [, id, part] = location.hash.match(/^#(start|chapter-\d)(?:-(\d+))?$/) || [];
     const target = views.find(v => v.id === id) || views[0];
-    const parts = $$('.part', target), at = Math.min(Math.max((+part || 1) - 1, 0), Math.max(parts.length - 1, 0));
-    parts.forEach((p, i) => p.classList.toggle('on', i === at));
-    target.classList.toggle('inner', at > 0);
-    $$('.parts a', target).forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-    if (parts.length) $('.pnow', target).textContent = 'Part ' + (at + 1) + ' of ' + parts.length + ': ' + parts[at].dataset.name;
+    const parts = $$('.chunk', target), at = Math.min(Math.max((+part || 1) - 1, 0), Math.max(parts.length - 1, 0));
+    parts.slice(0, at + 1).forEach(p => p.classList.add('on'));
     $$('dialog[open]').forEach(d => d.close());
     views.forEach(v => v.classList.toggle('on', v === target));
     const n = target.dataset.n;
     menuLabel.textContent = n ? 'Chapter ' + n + ' of 6' : 'Chapters';
-    const partName = at ? parts[at].dataset.name + ', ' : '';
-    document.title = n ? partName + 'Chapter ' + n + ': ' + target.dataset.title + ' — The Genus Gin' : courseTitle;
+    document.title = n ? 'Chapter ' + n + ': ' + target.dataset.title + ' — The Genus Gin' : courseTitle;
     $$('a', menuList).forEach(a => {
       if (a.hash === '#' + target.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     closeMenu();
-    if (n) {
-      const go = bySel('resume');
-      go.href = '#' + target.id + (at ? '-' + (at + 1) : ''); go.hidden = false; bySel('begin').hidden = true;
-      go.textContent = 'Return to Chapter ' + n + (at ? ', ' + parts[at].dataset.name : '');
-    }
+    if (n) place(target, part ? at : +target.dataset.at || 0);
     if (n === '6') recall();
-    if (focus) { window.scrollTo(0, 0); (at ? $('h2', parts[at]) : $('h1', target)).focus({ preventScroll: true }); }
+    if (at) land(parts[at]);
+    else if (focus) { window.scrollTo(0, 0); $('h1', target).focus({ preventScroll: true }); }
   }
-  window.addEventListener('hashchange', () => { if (location.hash !== '#main') show(true); });
+  window.addEventListener('hashchange', () => { if (location.hash === '#chapters') bySel('chapters').focus(); else if (location.hash !== '#main') show(true); });
   menuBtn.addEventListener('click', () => {
     const open = menuList.hidden;
     menuList.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
   });
-  $('.skip').addEventListener('click', e => { e.preventDefault(); ($('.view.inner.on .part.on h2') || $('.view.on h1')).focus(); });
+  $('.skip').addEventListener('click', e => { e.preventDefault(); $('.view.on h1').focus(); });
   menuList.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash === location.hash) show(true); });
   document.addEventListener('click', e => { if (!e.target.closest('.menu')) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menuList.hidden) { closeMenu(); menuBtn.focus(); } });
   $('.menu').addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeMenu(); });
 
-  /* Continue blocks open the next section in place. Nothing has to be finished first, and opened sections stay open until the page is reloaded */
-  $$('.chunk').forEach((c, i, all) => {
+  /* Continue blocks open the next section in place. Nothing has to be finished first, and the address keeps the section, so a reload returns to it */
+  $$('.view.chapter').forEach(view => $$('.chunk', view).forEach((c, i, all) => {
     const bar = $('.cont', c);
     if (!bar) return;
     const open = list => {
       list.forEach(x => x.classList.add('on'));
-      const h = $('h2, p', all[i + 1]);
-      h.tabIndex = -1; h.focus({ preventScroll: true }); all[i + 1].scrollIntoView({ block: 'start' });
+      place(view, i + 1); history.replaceState(null, '', '#' + all[i + 1].id); land(all[i + 1]);
     };
     $('[data-cont]', bar).addEventListener('click', () => open([all[i + 1]]));
     $('[data-all]', bar).addEventListener('click', () => open(all));
-  });
+  }));
 
   /* Accordions open one entry at a time; reveal cards open independently */
   function setOpen(b, open) { b.setAttribute('aria-expanded', String(open)); bySel(b.getAttribute('aria-controls')).hidden = !open; }
@@ -229,6 +232,5 @@
     go(0);
   });
 
-  $$('.part h2:first-of-type').forEach(h => { h.tabIndex = -1; });
   show(false);
 }());
