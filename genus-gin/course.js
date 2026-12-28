@@ -596,29 +596,30 @@
     boxes.forEach(b => { b.disabled = n >= 5 && !b.checked; });
   }
   boxes.forEach(b => b.addEventListener('change', counts));
-  function method(bots) {
-    const delicate = bots.filter(b => ['Cucumber', 'Rose Petal', 'Green Tea', 'Sansho Pepper'].includes(b));
-    if (delicate.length >= 2) return ['Vapor Infusion', 'Your delicate botanicals — ' + delicate.join(' and ') + ' — would benefit from vapor infusion. Direct immersion in hot spirit would overwhelm them. Passing vapor through a basket extracts their character more gently and cleanly.'];
-    if (bots.includes('Licorice Root')) return ['Pot Still Distillation', 'Licorice root and sweeter botanicals extract beautifully in a pot still, where the slower distillation draws out their full character. A pot still also suits the richer, more rounded style your choices point toward.'];
-    return ['Pot Still Distillation', 'Your botanical selection — classic, aromatic, and well-structured — is well suited to pot still distillation. The slower process extracts the full depth of each botanical, producing the layered complexity your recipe is designed for.'];
+  /* What the chosen method does to the chosen botanicals. The wording sits with the style matches, so the PDF prints the same lines */
+  function method(name, bots) {
+    const m = matches.method[name], soft = bots.filter(b => ['Cucumber', 'Rose Petal', 'Green Tea', 'Sansho Pepper'].includes(b)).map(b => b.toLowerCase());
+    const x = soft.length > 1 ? soft.slice(0, -1).join(', ') + ' and ' + soft[soft.length - 1] : soft[0];
+    return m.all + ' ' + (soft.length ? m.delicate.replace('{x}', x).replace('so it should', soft.length > 1 ? 'so they should' : 'so it should') : m.robust);
   }
   function add(tag, text, parent, cls) { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; parent.append(el); return el; }
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const base = $('input[name=base]:checked', form), chosen = boxes.filter(b => b.checked), name = bySel('gin-name').value.trim();
+    const base = $('input[name=base]:checked', form), how = $('input[name=method]:checked', form), chosen = boxes.filter(b => b.checked), name = bySel('gin-name').value.trim();
     const fail = (msg, el) => { err.textContent = ''; requestAnimationFrame(() => { err.textContent = msg; }); el.focus(); };
     if (!base) return fail('Choose a base spirit first.', $('input[name=base]', form));
     if (chosen.length < 3) return fail('Choose at least 3 botanicals.', boxes[0]);
+    if (!how) return fail('Choose a method.', $('input[name=method]', form));
     if (name.length < 2) return fail('Give your gin a name.', bySel('gin-name'));
     err.textContent = '';
     const w = { london: 0, contemporary: 0, oldtom: 0, japanese: 0 };
     chosen.forEach(b => { w[b.dataset.w] += 1; });
     const style = Object.entries(w).sort((a, b) => b[1] - a[1])[0][0];
-    const m = matches[base.value.toLowerCase()][style], bots = chosen.map(b => b.value), pm = method(bots);
+    const m = matches[base.value.toLowerCase()][style], bots = chosen.map(b => b.value);
     out.textContent = '';
     add('p', 'Your gin', out, 'label'); add('h3', name, out);
     add('p', (/^[aeiou]/i.test(m.style) ? 'An ' : 'A ') + m.style + ' expression', out, 'lead');
-    [['Base spirit', base.value], ['Botanicals', 'Juniper, ' + bots.join(', ')], ['Style match', m.style + '. ' + m.reason], ['Similar to', m.brand], ['Most likely production method', pm[0] + '. ' + pm[1]], ['What this means for you', 'Next time a client describes what they’re looking for, think about which base and botanicals point in that direction — and you’ll have a recommendation ready.']]
+    [['Base spirit', base.value], ['Botanicals', 'Juniper, ' + bots.join(', ')], ['Method', how.value], ['Style match', m.style + '. ' + m.reason], ['Similar to', m.brand], ['What your method does to it', method(how.value, bots)], ['What this means for you', 'Next time a client describes what they’re looking for, think about which base, botanicals and method point in that direction — and you’ll have a recommendation ready.']]
       .forEach(([h, t]) => { add('h4', h, out); add('p', t, out); });
     add('p', 'Take a screenshot of your gin to keep it — or start again below.', out, 'src');
     const again = add('button', 'Start again', out, 'btn'); again.type = 'button';
