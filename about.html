@@ -80,7 +80,7 @@ border-top:1px solid rgba(44,40,34,.08);line-height:1.5}
 .p-kick{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#2E5461;margin-bottom:8px}
 .p-title{font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:clamp(.98rem,3vw,1.1rem);font-weight:600;color:var(--ink);margin-bottom:6px}
 .p-body{font-size:clamp(11.5px,2.6vw,12.5px);color:var(--ink2);line-height:1.75;max-width:680px}
-.toggle{background:none;border:1px solid rgba(44,40,34,.18);border-radius:20px;
+.toggle{background:none;min-height:44px;border:1px solid rgba(44,40,34,.18);border-radius:20px;
 padding:6px 14px;font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:9.5px;font-weight:700;
 letter-spacing:.14em;text-transform:uppercase;color:#4A443C;cursor:pointer;transition:.2s}
 .toggle:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
@@ -181,10 +181,10 @@ letter-spacing:.14em;text-transform:uppercase;color:#4A443C;cursor:pointer;trans
 <div class="about-scene-wrap">
 <div class="wrap">
 
-<div class="scene hint" id="scene" role="application" aria-label="Interactive office. Use Tab to move between objects and Enter to read about one.">
+<div class="scene hint" id="scene" role="application" aria-label="Interactive office. Use Tab to move between objects and Enter to open one.">
 <svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="svgTitle svgDesc">
 <title id="svgTitle">Amber's office — an interactive career shelf</title>
-<desc id="svgDesc">An illustrated home office. Three wall shelves hold objects representing stages of a career, alongside a desk, chair, and a rack of running medals. Each object can be selected to read the story behind it. A full text version is available using the button below the illustration.</desc>
+<desc id="svgDesc">An illustrated home office. Three wall shelves hold objects representing stages of a career, alongside a desk, chair, and a rack of running medals. Each object can be selected to open the story behind it. A full text version is available using the button below the illustration.</desc>
 <defs>
 <linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0D6CC"/><stop offset="1" stop-color="#8FBDB2"/></linearGradient>
 <linearGradient id="plk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B57C"/><stop offset=".38" stop-color="#C9A46C"/><stop offset=".8" stop-color="#A8834C"/><stop offset="1" stop-color="#8A6838"/></linearGradient>
@@ -225,7 +225,7 @@ letter-spacing:.14em;text-transform:uppercase;color:#4A443C;cursor:pointer;trans
     <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Space Grotesk',system-ui,sans-serif;color:#2C2822;line-height:1.35;height:100%;display:flex;flex-direction:column">
       <div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:2.8px;color:#2E5461;margin-bottom:10px">ABOUT</div>
       <div style="font-size:12.5px;color:#3A342E;line-height:1.45;font-style:italic;margin-bottom:auto">Always curious. I think about learning the way I think about any experience worth having &#8212; every part matters, and so does how they fit together.</div>
-      <div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;font-weight:500;letter-spacing:1.6px;color:#2E5461;margin-top:10px">READ MORE &#8594;</div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;font-weight:500;letter-spacing:1.6px;color:#2E5461;margin-top:10px">MORE ABOUT THIS &#8594;</div>
     </div>
   </foreignObject>
 </g>
@@ -624,7 +624,7 @@ letter-spacing:.14em;text-transform:uppercase;color:#4A443C;cursor:pointer;trans
 
 </svg>
 
-<div class="nudge" id="nudge" aria-hidden="true"><span class="nudge-dot"></span>Tap any <b>dot</b> to hear the story</div>
+<div class="nudge" id="nudge" aria-hidden="true"><span class="nudge-dot"></span>Select any <b>dot</b> to open the story</div>
 
 </div>
 
@@ -635,7 +635,7 @@ letter-spacing:.14em;text-transform:uppercase;color:#4A443C;cursor:pointer;trans
   <p>My work has been shaped by years in retail, customer service, and other frontline roles. That background changes how I design: learning has to feel worth showing up for, and it has to work in real jobs, on busy days, with real time pressure.</p>
   <p>I approach it holistically &mdash; the person using it comes first, the whole thing gets thought through, and it&rsquo;s built to keep working as the team, the audience, or the size of it changes.</p>
   <p>Wherever life is happening is where I want to be. The rest is portable.</p>
-  <p class="close">There&rsquo;s more below. Tap any dot to explore.</p>
+  <p class="close">There&rsquo;s more below. Select any dot to explore.</p>
 </div>
 
 <!-- Mobile: The workspace -->
@@ -929,10 +929,10 @@ letter-spacing:.14em;text-transform:uppercase;color:#4A443C;cursor:pointer;trans
   </svg>
 </div>
 
-<div class="mobile-only mobile-nudge">Tap any dot to explore.</div>
+<div class="mobile-only mobile-nudge">Select any dot to explore.</div>
 
 <div class="tools">
-  <button class="toggle" id="tg">Read everything as text</button>
+  <button class="toggle" id="tg">Show the text version</button>
   <span class="tools-note"><span id="trackerCount">0</span> of <span id="trackerTotal">30</span> explored</span>
 </div>
 <div class="list" id="list" role="region" aria-label="Text version of every object"></div>
@@ -1080,7 +1080,7 @@ Object.entries(groups).forEach(([k,items])=>{
 document.getElementById('list').innerHTML=html;
 document.getElementById('tg').addEventListener('click',e=>{
   const l=document.getElementById('list'); l.classList.toggle('show');
-  e.target.textContent=l.classList.contains('show')?'Hide text version':'Read everything as text';
+  e.target.textContent=l.classList.contains('show')?'Hide text version':'Show the text version';
 });
 
   // Dynamic tracker: pick the right hotspot scope based on which layout is showing
