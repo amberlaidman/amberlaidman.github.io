@@ -213,22 +213,12 @@
     <!-- ============ SIDEBAR ============ -->
     <div class="lab-sidebar" role="group" aria-label="Projects and journal">
 
-      <!-- LIVE -->
+      <!-- IN PROGRESS -->
       <div class="lab-category-group">
-        <div class="lab-category-heading">Live</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Live">
+        <div class="lab-category-heading">In progress</div>
+        <ul class="lab-project-list" role="tablist" aria-label="In progress">
           <li role="presentation">
-            <button class="lab-tab active" role="tab" aria-selected="true" data-panel="embr">EMBR Medical Spa</button>
-          </li>
-        </ul>
-      </div>
-
-      <!-- BUILDING -->
-      <div class="lab-category-group">
-        <div class="lab-category-heading">Building</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Building">
-          <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="menstrual-cycle">Understanding Your Cycle</button>
+            <button class="lab-tab active" role="tab" aria-selected="true" data-panel="menstrual-cycle">Understanding Your Cycle</button>
           </li>
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="autonomous-vehicle">Riding with No Driver</button>
@@ -236,13 +226,6 @@
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="open-sky">Open Sky</button>
           </li>
-        </ul>
-      </div>
-
-      <!-- THINKING -->
-      <div class="lab-category-group">
-        <div class="lab-category-heading">Thinking</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Thinking">
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="feedback">Feedback</button>
           </li>
@@ -256,13 +239,6 @@
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="library">Finished projects</button>
           </li>
-        </ul>
-      </div>
-
-      <!-- JOURNAL -->
-      <div class="lab-category-group">
-        <div class="lab-category-heading">Journal</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Journal">
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="journal">Journal</button>
           </li>
@@ -278,21 +254,14 @@
       <div class="lab-mobile-selector">
         <label for="lab-project-select">Select a project or journal</label>
         <select id="lab-project-select" aria-label="Select a project or journal">
-          <optgroup label="Live">
-            <option value="embr" selected>EMBR Medical Spa</option>
-          </optgroup>
-          <optgroup label="Building">
-            <option value="menstrual-cycle">Understanding Your Cycle</option>
+          <optgroup label="In progress">
+            <option value="menstrual-cycle" selected>Understanding Your Cycle</option>
             <option value="autonomous-vehicle">Riding with No Driver</option>
             <option value="open-sky">Open Sky</option>
-          </optgroup>
-          <optgroup label="Thinking">
             <option value="feedback">Feedback</option>
           </optgroup>
           <optgroup label="Library">
             <option value="library">Finished projects</option>
-          </optgroup>
-          <optgroup label="Journal">
             <option value="journal">Journal</option>
           </optgroup>
         </select>
@@ -301,7 +270,7 @@
       <!-- Library panel -->
       <div class="project-panel" data-panel="library" role="tabpanel" hidden>
         <div class="project-header">
-          <h3 class="project-title">Library</h3>
+          <h3 class="project-title" tabindex="-1">Finished projects</h3>
           <p class="project-description">Projects I've finished, newest first.</p>
         </div>
         <div class="lab-library">
@@ -324,7 +293,7 @@
       </div>
 
       <!-- Understanding Your Cycle panel -->
-      <div class="project-panel" data-panel="menstrual-cycle" role="tabpanel" hidden>
+      <div class="project-panel active" data-panel="menstrual-cycle" role="tabpanel">
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
@@ -420,13 +389,14 @@
       </div>
 
       <!-- EMBR Medical Spa: Inquiry Intake panel -->
-      <div class="project-panel active" data-panel="embr" role="tabpanel">
+      <div class="project-panel" data-panel="embr" role="tabpanel" hidden>
+        <a class="lab-back" href="#library">← Back to finished projects</a>
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
             <span class="status-text">SUBMITTED · NOV 2026</span>
           </div>
-          <h3 class="project-title">EMBR Medical Spa: Inquiry Intake</h3>
+          <h3 class="project-title" tabindex="-1">EMBR Medical Spa: Inquiry Intake</h3>
           <p class="project-description">My entry in the November 2026 eLearning Design Challenge from The eLearning Designer's Academy, sponsored by Mindsmith, is EMBR Medical Spa: Inquiry Intake, which is for client care coordinators at a made-up medical spa. In the lesson, New-Client Calls, the employee first follows a guided walkthrough with a caller named Taylor Brooks in a CRM that I built, and then takes a role play call from a second caller, Morgan Ellis, while an AI coach checks both what is said and what is entered in the CRM.</p>
           <p class="project-description">The role play focuses on four habits that a new coordinator is likely to skip under pressure. These are answering the price question with context and then asking what made the caller start thinking about the treatment, handing clinical questions to the provider, writing call notes that another coordinator could use, and agreeing on a consultation day and time before confirming it in writing.</p>
           <p class="project-description">I chose this task because I worked in sales before, and I know how much it matters for people to understand the tools they use with clients. At a medical spa the first call also brings in health related information, so I wanted learners to work through recommending a service to a caller who is hesitant or does not know much about it.</p>
@@ -729,8 +699,10 @@
   var mobileSelect = document.getElementById('lab-project-select');
 
   function switchTo(panelName) {
+    // EMBR opens from the finished projects list, so that list stays selected
+    var tabName = panelName === 'embr' ? 'library' : panelName;
     tabs.forEach(function(t) {
-      var isMatch = t.getAttribute('data-panel') === panelName;
+      var isMatch = t.getAttribute('data-panel') === tabName;
       t.classList.toggle('active', isMatch);
       t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     });
@@ -739,15 +711,21 @@
       p.classList.toggle('active', isMatch);
       p.hidden = !isMatch;
     });
-    if (mobileSelect && mobileSelect.value !== panelName) {
-      mobileSelect.value = panelName;
+    if (mobileSelect && mobileSelect.value !== tabName) {
+      mobileSelect.value = tabName;
     }
+  }
+
+  // Choosing from the list clears the #name, so the same link works a second time
+  function clearHash() {
+    if (/^#(library|embr)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   }
 
   // Sidebar clicks
   tabs.forEach(function(tab) {
     tab.addEventListener('click', function() {
       switchTo(tab.getAttribute('data-panel'));
+      clearHash();
     });
   });
 
@@ -779,6 +757,7 @@
   if (mobileSelect) {
     mobileSelect.addEventListener('change', function() {
       switchTo(mobileSelect.value);
+      clearHash();
     });
   }
 
@@ -790,7 +769,11 @@
       document.querySelector('.lab-layout').scrollIntoView();
     }
   }
-  window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('hashchange', function() {
+    openFromHash();
+    var title = document.querySelector('.project-panel.active .project-title[tabindex]');
+    if (title && /^#(library|embr)$/.test(location.hash)) title.focus({ preventScroll: true });
+  });
   openFromHash();
 })();
 </script>

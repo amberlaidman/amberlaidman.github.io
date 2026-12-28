@@ -1530,3 +1530,6 @@ h2.credit-band-heading {
 .lab-library a:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
 .lab-library span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--grey-body); }
 .lab-layout { scroll-margin-top: 100px; }
+.lab-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 12px; font-size: 16px; font-weight: 500; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
+.lab-back:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
+.project-title:focus { outline: none; }
