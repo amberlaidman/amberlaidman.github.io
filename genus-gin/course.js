@@ -61,6 +61,7 @@
     $$('dialog[open]').forEach(d => d.close());
     views.forEach(v => v.classList.toggle('on', v === target));
     const n = target.dataset.n;
+    bySel('ask-btn').hidden = !n;
     menuLabel.innerHTML = n ? '<span class="lg">Chapter ' + n + ' of 6</span><span class="sm">Ch. ' + n + ' of 6</span>' : 'Chapters';
     document.title = n ? 'Chapter ' + n + ': ' + target.dataset.title + ' — The Genus Gin' : courseTitle;
     $$('.subs', menuList).forEach(x => x.remove());
@@ -215,6 +216,94 @@
   findQ.addEventListener('input', search);
   findQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('button', findR); if (f) f.focus(); } });
   find.addEventListener('click', e => { const a = e.target.closest('.terms a'); if (a) { find.close(); if (a.hash === location.hash) show(true); } });
+
+  /* Light and dark. The choice stays on this device and is shared by every course in the kit */
+  const mode = bySel('mode-btn'), html = document.documentElement;
+  const modeName = () => mode.setAttribute('aria-label', html.dataset.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  mode.addEventListener('click', () => {
+    const dark = html.dataset.mode !== 'dark';
+    if (dark) html.dataset.mode = 'dark'; else delete html.dataset.mode;
+    try { localStorage.setItem('course-mode', dark ? 'dark' : 'light'); } catch (err) { /* storage is off */ }
+    modeName();
+  });
+  modeName();
+
+  /* The shaker: matches a typed question to answers written in the course. No AI, and nothing leaves the page */
+  const ask = bySel('ask'), askQ = bySel('ask-q'), log = bySel('ask-log'), tries = bySel('tries'), know = JSON.parse(bySel('answers').textContent);
+  const ALIKE = { jenever: 'genever', vapour: 'vapor', infused: 'infusion', difference: 'differ', different: 'differ', distinguish: 'differ', versus: 'differ', vs: 'differ', compare: 'differ', compared: 'differ', purple: 'blue', shift: 'change', turn: 'change', turns: 'change', strength: 'strong', stronger: 'strong', strongest: 'strong', invented: 'invent', inventor: 'invent', invention: 'invent', created: 'invent', origins: 'origin', originate: 'origin', began: 'origin', begin: 'origin', start: 'origin', build: 'make', mix: 'make', recipe: 'make', prepare: 'make', making: 'make', produced: 'made', types: 'styles', type: 'styles', kinds: 'styles', kind: 'styles', customer: 'client', customers: 'client', guest: 'client', guests: 'client', say: 'talk', recommend: 'best', good: 'best', better: 'best', suggest: 'best', alcohol: 'abv', percent: 'abv', percentage: 'abv', proof: 'abv', whiskey: 'whisky', hate: 'hates', dislike: 'hates', flavour: 'flavor', taste: 'flavor', tastes: 'flavor', garnishes: 'garnish', cocktails: 'cocktail', colour: 'color' };
+  const PLAIN = new Set('a an and are as at be been between by can could did do does for from get go goes had has have how i if in is it its just like me mean means my of on or please should so tell that the their them there they this to use used was we were what whats when where which who whos why will with would you your about explain know some someone gin'.split(' '));
+  const stem = w => { w = ALIKE[w] || w; w = w.length > 4 ? w.replace(/(?:ing|ed|es|s|e)$/, '') : w.replace(/([^s])s$/, '$1'); return w; };
+  const caps = s => s.replace(/(^| )(\p{L})/gu, m => m.toUpperCase());
+  function toks(s) {
+    s = s.toLowerCase().replace(/[’']/g, '').replace(/\bg ?(?:&|and|n) ?ts?\b/g, 'gin and tonic').replace(/\b(?:dont|doesnt|not|never) (?:really )?like/g, 'hates').replace(/[^\p{L}\p{N}.]+/gu, ' ').replace(/\.(?!\d)/g, ' ');
+    return [...new Set(s.split(/\s+/).filter(w => w && !PLAIN.has(w)).map(stem))];
+  }
+  /* The botanical cards answer for themselves: "What does cardamom taste like?" */
+  $$('.rcard').forEach(card => {
+    const n = $('.rback .rname', card), t = $$('.rback .tags li', card).map(words);
+    if (n && t.length) know.a.push({ q: [words(n), 'what is ' + words(n), 'what does ' + words(n) + ' taste like'], a: [words(n) + '. Flavor profile: ' + t.join(', ').toLowerCase().replace(/^./, c => c.toUpperCase()).replace(/\bph\b/g, 'pH') + '.'], s: card.closest('.chunk').id.slice(8), o: $('button', card) });
+  });
+  const asks = know.a.map(x => x.q.map(toks)), heavy = {};
+  asks.forEach(q => new Set(q.flat()).forEach(w => { heavy[w] = (heavy[w] || 0) + 1; }));
+  const weigh = l => l.reduce((n, w) => n + Math.log(1 + asks.length / (heavy[w] || 0.5)), 0);
+  function answer(q) {
+    const w = toks(q);
+    if (!w.length) return /\bgin\b/i.test(q) ? { x: know.a[0] } : null;
+    if (/\b(?:pronounc|buy|calori|gluten|cost)/i.test(q)) return null;
+    let best = null, top = 0;
+    asks.forEach((ways, i) => ways.forEach(k => {
+      const both = weigh(w.filter(t => k.includes(t))); if (!both) return;
+      const s = 0.65 * both / weigh(w) + 0.35 * both / weigh(k); if (s > top) { top = s; best = know.a[i]; }
+    }));
+    /* "X or Y" and "X versus Y": one answer for each side */
+    if (top < 0.8 && w.includes(stem('differ'))) {
+      const rest = w.filter(t => t !== stem('differ')), two = [];
+      asks.forEach((ways, i) => { const k = ways[0]; if (k.length && know.a[i].q[0].split(' ').length < 4 && k.every(t => rest.includes(t)) && !two.some(j => asks[j][0].every(t => k.includes(t)))) two.push(i); });
+      if (two.length === 2 && rest.every(t => two.some(i => asks[i][0].includes(t)))) {
+        const [a, b] = two.map(i => know.a[i]);
+        return { x: { a: [caps(a.q[0]) + ': ' + a.a[0], caps(b.q[0]) + ': ' + b.a[0]], s: a.s } };
+      }
+    }
+    if (top >= 0.62) return { x: best };
+    /* Otherwise the course's own sentences, but only when one holds every main word of the question */
+    if (!units) index();
+    let line = null, least = 1e9;
+    $$('.chunk p').forEach(p => {
+      if (p.closest(SKIP) || p.matches('.src,.label')) return;
+      words(p).split(/(?<=[.!?”]) (?=[\p{Lu}“])/u).forEach(s => {
+        const t = toks(s); if (s.length > 40 && s.length < 420 && /[.!?”]$/.test(s) && t.length < least && w.every(x => t.includes(x))) { line = s; least = t.length; }
+      });
+    });
+    const unit = line && units.find(u => u.text.includes(line));
+    return unit ? { line, unit } : null;
+  }
+  function bubble(cls, lines) { const d = document.createElement('div'); d.className = cls; lines.forEach(l => { const p = document.createElement('p'); p.textContent = l; d.append(p); }); log.append(d); return d; }
+  function hop(id, dlg) {
+    ask.close(); if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); show(true);
+    if (dlg) $('[data-dialog=' + dlg + ']').click();
+  }
+  function reply(q) {
+    tries.hidden = true;
+    const mine = bubble('asked', [q]), r = answer(q);
+    if (!r) {
+      const d = bubble('said', ['I couldn’t find that in this course. Try asking it another way, or search the course for a word.']), b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'Search the course'; b.addEventListener('click', () => { ask.close(); bySel('find-btn').click(); }); d.append(b);
+    } else {
+      const d = bubble('said', r.x ? r.x.a : ['I don’t have an answer written for that, but this line in the course may help.', r.line]), c = r.x ? bySel('chapter-' + r.x.s) : r.unit.c, a = document.createElement('a');
+      a.href = '#' + c.id; a.textContent = 'Chapter ' + c.closest('.view').dataset.n + ', ' + c.dataset.name;
+      a.addEventListener('click', e => { e.preventDefault(); if (r.x) { hop(c.id, r.x.d); const o = r.x.o; if (o) { if (o.getAttribute('aria-expanded') !== 'true') o.click(); o.focus({ preventScroll: true }); o.scrollIntoView({ block: 'center' }); } } else { ask.close(); openUnit(r.unit); } }); d.append(a);
+    }
+    log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
+  }
+  bySel('ask-btn').addEventListener('click', () => {
+    closeMenu(); const n = $('.view.on').dataset.n;
+    if (!$('.asked', log)) {
+      tries.textContent = '';
+      (know.t[n] || []).forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => { reply(q); askQ.focus({ preventScroll: true }); }); tries.append(b); });
+    }
+    ask.showModal(); bySel('ask-t').focus({ preventScroll: true });
+  });
+  bySel('ask-f').addEventListener('submit', e => { e.preventDefault(); const q = askQ.value.trim(); if (!q) { askQ.focus(); return; } askQ.value = ''; reply(q); });
 
   /* Closing questions: counted without a name by the site's visit counter, which only runs on the live page */
   const rate = bySel('rate');
