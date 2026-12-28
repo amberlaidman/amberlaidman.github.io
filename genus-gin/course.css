@@ -199,7 +199,7 @@ dialog::backdrop{background:rgba(5,14,11,.78)}
 /* title page: title, paragraph, chapters, start */
 .cover .hero-in img{height:clamp(240px,27vw,340px);margin-bottom:0}
 .cover{padding-bottom:clamp(104px,18vw,250px)}.cover .torn{height:clamp(118px,19vw,265px)}.cover+.band .wrap{max-width:1000px}.cover+.band{padding-top:8px}.cover+.band .toc{margin-bottom:24px}.go .btn{min-width:240px}
-@media(max-width:720px){.cover .hero-in{padding-top:20px}.cover .hero-in img{height:120px}.go .btn{width:100%}}
+@media(max-width:720px){.cover .hero-in{padding-top:20px}.cover .hero-in img{height:160px}.go .btn{width:100%}}
 @media(max-height:500px) and (min-width:560px) and (max-width:1000px){.cover .hero-in{grid-template-columns:1fr 150px;padding-top:20px}.cover .hero-in img{grid-row:auto;height:190px}.cover+.band .toc{grid-template-columns:1fr 1fr}}
 .chunk>.pea:first-child{background:var(--indigo);padding-top:24px}
 .chunk:has(+.chunk.on>.pea:first-child)>.pea{padding-bottom:28px}.chunk:has(+.chunk.on>.pea:first-child)>.pea::after{display:none}
