@@ -10,25 +10,37 @@
   const courseTitle = document.title;
   function closeMenu() { menuList.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
   function show(focus) {
-    const target = views.find(v => '#' + v.id === location.hash) || views[0];
+    const [, id, part] = location.hash.match(/^#(start|chapter-\d)(?:-(\d+))?$/) || [];
+    const target = views.find(v => v.id === id) || views[0];
+    const parts = $$('.part', target), at = Math.min(Math.max((+part || 1) - 1, 0), Math.max(parts.length - 1, 0));
+    parts.forEach((p, i) => p.classList.toggle('on', i === at));
+    target.classList.toggle('inner', at > 0);
+    $$('.parts a', target).forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    if (parts.length) $('.pnow', target).textContent = 'Part ' + (at + 1) + ' of ' + parts.length + ': ' + parts[at].dataset.name;
     $$('dialog[open]').forEach(d => d.close());
     views.forEach(v => v.classList.toggle('on', v === target));
     const n = target.dataset.n;
     menuLabel.textContent = n ? 'Chapter ' + n + ' of 6' : 'Chapters';
-    document.title = n ? 'Chapter ' + n + ': ' + target.dataset.title + ' — The Genus Gin' : courseTitle;
+    const partName = at ? parts[at].dataset.name + ', ' : '';
+    document.title = n ? partName + 'Chapter ' + n + ': ' + target.dataset.title + ' — The Genus Gin' : courseTitle;
     $$('a', menuList).forEach(a => {
       if (a.hash === '#' + target.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     closeMenu();
+    if (n) {
+      const go = bySel('resume');
+      go.href = '#' + target.id + (at ? '-' + (at + 1) : ''); go.hidden = false; bySel('begin').hidden = true;
+      go.textContent = 'Return to Chapter ' + n + (at ? ', ' + parts[at].dataset.name : '');
+    }
     if (n === '6') recall();
-    if (focus) { window.scrollTo(0, 0); $('h1', target).focus({ preventScroll: true }); }
+    if (focus) { window.scrollTo(0, 0); (at ? $('h2', parts[at]) : $('h1', target)).focus({ preventScroll: true }); }
   }
   window.addEventListener('hashchange', () => { if (location.hash !== '#main') show(true); });
   menuBtn.addEventListener('click', () => {
     const open = menuList.hidden;
     menuList.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
   });
-  $('.skip').addEventListener('click', e => { e.preventDefault(); $('.view.on h1').focus(); });
+  $('.skip').addEventListener('click', e => { e.preventDefault(); ($('.view.inner.on .part.on h2') || $('.view.on h1')).focus(); });
   menuList.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash === location.hash) show(true); });
   document.addEventListener('click', e => { if (!e.target.closest('.menu')) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menuList.hidden) { closeMenu(); menuBtn.focus(); } });
@@ -204,5 +216,6 @@
     go(0);
   });
 
+  $$('.part h2:first-of-type').forEach(h => { h.tabIndex = -1; });
   show(false);
 }());
