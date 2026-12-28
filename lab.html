@@ -109,6 +109,19 @@
   font-weight: 500;
 }
 
+.lab-stage {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #4A5E66;
+}
+
+.lab-category-plain {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(46, 84, 97, 0.15);
+}
+
 .lab-empty-state {
   padding: 0.5rem 0.75rem;
   font-family: 'Space Grotesk', sans-serif;
@@ -135,7 +148,8 @@
   margin-bottom: 0.5rem;
 }
 
-.lab-mobile-selector select {
+.lab-mobile-selector select,
+.library-filters select {
   width: 100%;
   padding: 0.75rem 1rem;
   font-family: 'Space Grotesk', sans-serif;
@@ -153,7 +167,27 @@
   padding-right: 2.5rem;
 }
 
-.lab-mobile-selector select:focus-visible {
+.library-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 14px;
+}
+
+.library-filters label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2E5461;
+}
+
+.library-filters select {
+  min-height: 44px;
+  border-color: #6F868E;
+}
+
+.lab-mobile-selector select:focus-visible,
+.library-filters select:focus-visible {
   outline: 2px solid #2E5461;
   outline-offset: 2px;
 }
@@ -213,46 +247,31 @@
     <!-- ============ SIDEBAR ============ -->
     <div class="lab-sidebar" role="group" aria-label="Projects and journal">
 
-      <!-- LIVE -->
+      <!-- IN PROGRESS: furthest along first, with the stage under each name -->
       <div class="lab-category-group">
-        <div class="lab-category-heading">Live</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Live">
+        <div class="lab-category-heading">In progress</div>
+        <ul class="lab-project-list" role="tablist" aria-label="In progress">
           <li role="presentation">
-            <button class="lab-tab active" role="tab" aria-selected="true" data-panel="embr">EMBR Medical Spa</button>
+            <button class="lab-tab active" role="tab" aria-selected="true" data-panel="open-sky">Open Sky<span class="lab-stage">Testing</span></button>
+          </li>
+          <li role="presentation">
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="autonomous-vehicle">Riding with No Driver<span class="lab-stage">Testing</span></button>
+          </li>
+          <li role="presentation">
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="menstrual-cycle">Understanding Your Cycle<span class="lab-stage">Building</span></button>
+          </li>
+          <li role="presentation">
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="feedback">Feedback<span class="lab-stage">Thinking</span></button>
           </li>
         </ul>
       </div>
 
-      <!-- BUILDING -->
-      <div class="lab-category-group">
-        <div class="lab-category-heading">Building</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Building">
+      <!-- LIBRARY AND JOURNAL -->
+      <div class="lab-category-group lab-category-plain">
+        <ul class="lab-project-list" role="tablist" aria-label="Library and journal">
           <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="menstrual-cycle">Understanding Your Cycle</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="library">Library</button>
           </li>
-          <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="autonomous-vehicle">Riding with No Driver</button>
-          </li>
-          <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="open-sky">Open Sky</button>
-          </li>
-        </ul>
-      </div>
-
-      <!-- THINKING -->
-      <div class="lab-category-group">
-        <div class="lab-category-heading">Thinking</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Thinking">
-          <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="feedback">Feedback</button>
-          </li>
-        </ul>
-      </div>
-
-      <!-- JOURNAL -->
-      <div class="lab-category-group">
-        <div class="lab-category-heading">Journal</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Journal">
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="journal">Journal</button>
           </li>
@@ -268,21 +287,70 @@
       <div class="lab-mobile-selector">
         <label for="lab-project-select">Select a project or journal</label>
         <select id="lab-project-select" aria-label="Select a project or journal">
-          <optgroup label="Live">
-            <option value="embr" selected>EMBR Medical Spa</option>
+          <optgroup label="In progress">
+            <option value="open-sky" selected>Open Sky (Testing)</option>
+            <option value="autonomous-vehicle">Riding with No Driver (Testing)</option>
+            <option value="menstrual-cycle">Understanding Your Cycle (Building)</option>
+            <option value="feedback">Feedback (Thinking)</option>
           </optgroup>
-          <optgroup label="Building">
-            <option value="menstrual-cycle">Understanding Your Cycle</option>
-            <option value="autonomous-vehicle">Riding with No Driver</option>
-            <option value="open-sky">Open Sky</option>
-          </optgroup>
-          <optgroup label="Thinking">
-            <option value="feedback">Feedback</option>
-          </optgroup>
-          <optgroup label="Journal">
-            <option value="journal">Journal</option>
-          </optgroup>
+          <option value="library">Library</option>
+          <option value="journal">Journal</option>
         </select>
+      </div>
+
+      <!-- Library panel -->
+      <div class="project-panel" data-panel="library" role="tabpanel" hidden>
+        <div class="project-header">
+          <h3 class="project-title" tabindex="-1">Library</h3>
+          <p class="project-description">Projects I've finished, newest first.</p>
+        </div>
+        <div class="journal-tools" id="library-tools" hidden>
+          <div class="journal-search">
+            <label for="library-search" class="sr-only">Search projects</label>
+            <input type="search" id="library-search" placeholder="Search by name, topic or tool" autocomplete="off">
+          </div>
+          <div class="library-filters">
+            <div>
+              <label for="library-topic">Topic</label>
+              <select id="library-topic">
+                <option value="all">All topics</option>
+                <option value="onboarding">Onboarding</option>
+                <option value="product">Product knowledge</option>
+                <option value="safety">Safety</option>
+                <option value="sales">Sales</option>
+                <option value="wellbeing">Wellbeing</option>
+              </select>
+            </div>
+            <div>
+              <label for="library-made">Made for</label>
+              <select id="library-made">
+                <option value="all">All projects</option>
+                <option value="challenge">Challenges and contests</option>
+                <option value="graduate">Graduate work</option>
+                <option value="personal">Personal projects</option>
+              </select>
+            </div>
+          </div>
+          <p class="journal-count" id="library-count" role="status" aria-live="polite"></p>
+        </div>
+        <p class="journal-empty" id="library-empty" hidden>No projects match. Try a different word, or choose All topics and All projects.</p>
+        <div class="lab-library">
+          <h4>2026</h4>
+          <ul>
+            <li data-topic="safety" data-made="challenge"><a href="case-studies/are-we-still-going.html">Are We Still Going?</a><span>Winter driving stories, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: HTML, Claude, Canva, Adobe Stock</span></li>
+            <li data-topic="sales" data-made="challenge"><a href="#embr">EMBR Medical Spa: Inquiry Intake</a><span>Sales discovery practice, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: Mindsmith, Claude</span></li>
+            <li data-topic="wellbeing" data-made="challenge"><a href="case-studies/we-should-hang-out-soon.html">We Should Hang Out Soon</a><span>Behavioral-science course, iSpring contest</span><span class="lab-library-award">Award winner</span><span class="lab-library-tools">Tools: iSpring, Canva, GitHub</span></li>
+            <li data-topic="product" data-made="personal"><a href="case-studies/gin.html">The Genus Gin</a><span>Field-journal course on gin, personal project</span><span class="lab-library-tools">Tools: Articulate Rise, iSpring, Claude, Canva, GitHub</span></li>
+          </ul>
+          <h4>2025</h4>
+          <ul>
+            <li data-topic="onboarding" data-made="challenge"><a href="case-studies/ice-scream.html">Ice SCREAM Onboarding</a><span>Story-driven onboarding course, IDLance and Parta design challenge</span><span class="lab-library-award">Award winner</span><span class="lab-library-tools">Tools: Parta, Canva</span></li>
+          </ul>
+          <h4>2024</h4>
+          <ul>
+            <li data-topic="wellbeing" data-made="graduate"><a href="case-studies/mindfulness.html">Mindfulness &amp; Stress Management in the Workplace</a><span>Workplace mindfulness course, graduate project</span><span class="lab-library-tools">Tools: Articulate Rise, Claude, ChatGPT, Canva</span></li>
+          </ul>
+        </div>
       </div>
 
       <!-- Understanding Your Cycle panel -->
@@ -290,7 +358,7 @@
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
-            <span class="status-text">IN PROGRESS · SEPT 2026</span>
+            <span class="status-text">BUILDING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Understanding Your Cycle</h3>
           <p class="project-description">A course about what happens in your body during puberty and the menstrual cycle — and how to recognize when to reach out for extra support. Built to be accessible on its own, so questions can be answered whenever they come up rather than waiting for someone to bring it up first.</p>
@@ -321,7 +389,7 @@
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
-            <span class="status-text">IN PROGRESS · DRAFT READY · SEPT 2026</span>
+            <span class="status-text">TESTING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Riding with No Driver</h3>
           <p class="project-description">A course for anyone who's said "oh no, I can't do it" when autonomous vehicles come up. Because they're coming — sooner than later — and most of the reluctance I hear isn't really about the cars. It's about not knowing what's actually happening under the hood.</p>
@@ -350,11 +418,11 @@
       </div>
 
       <!-- Open Sky panel -->
-      <div class="project-panel" data-panel="open-sky" role="tabpanel" hidden>
+      <div class="project-panel active" data-panel="open-sky" role="tabpanel">
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
-            <span class="status-text">IN TESTING · SEPT 2026</span>
+            <span class="status-text">TESTING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Open Sky</h3>
           <p class="project-description"><em>Nothing here has a ceiling.</em></p>
@@ -382,13 +450,14 @@
       </div>
 
       <!-- EMBR Medical Spa: Inquiry Intake panel -->
-      <div class="project-panel active" data-panel="embr" role="tabpanel">
+      <div class="project-panel" data-panel="embr" role="tabpanel" hidden>
+        <a class="lab-back" href="#library">← Back to the library</a>
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
             <span class="status-text">SUBMITTED · NOV 2026</span>
           </div>
-          <h3 class="project-title">EMBR Medical Spa: Inquiry Intake</h3>
+          <h3 class="project-title" tabindex="-1">EMBR Medical Spa: Inquiry Intake</h3>
           <p class="project-description">My entry in the November 2026 eLearning Design Challenge from The eLearning Designer's Academy, sponsored by Mindsmith, is EMBR Medical Spa: Inquiry Intake, which is for client care coordinators at a made-up medical spa. In the lesson, New-Client Calls, the employee first follows a guided walkthrough with a caller named Taylor Brooks in a CRM that I built, and then takes a role play call from a second caller, Morgan Ellis, while an AI coach checks both what is said and what is entered in the CRM.</p>
           <p class="project-description">The role play focuses on four habits that a new coordinator is likely to skip under pressure. These are answering the price question with context and then asking what made the caller start thinking about the treatment, handing clinical questions to the provider, writing call notes that another coordinator could use, and agreeing on a consultation day and time before confirming it in writing.</p>
           <p class="project-description">I chose this task because I worked in sales before, and I know how much it matters for people to understand the tools they use with clients. At a medical spa the first call also brings in health related information, so I wanted learners to work through recommending a service to a caller who is hesitant or does not know much about it.</p>
@@ -594,7 +663,7 @@
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot thinking"></span>
-            <span class="status-text">BRAINSTORMING · SEPT 2026</span>
+            <span class="status-text">THINKING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Feedback</h3>
           <p class="project-description">A course I keep coming back to but haven't started yet. Years of workplace experience plus ongoing conversations with friends and colleagues have me thinking less about the frameworks for giving feedback and more about the psychology underneath — the questions we skip on the way to delivering it.</p>
@@ -691,8 +760,10 @@
   var mobileSelect = document.getElementById('lab-project-select');
 
   function switchTo(panelName) {
+    // EMBR opens from the library, so Library stays selected
+    var tabName = panelName === 'embr' ? 'library' : panelName;
     tabs.forEach(function(t) {
-      var isMatch = t.getAttribute('data-panel') === panelName;
+      var isMatch = t.getAttribute('data-panel') === tabName;
       t.classList.toggle('active', isMatch);
       t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     });
@@ -701,15 +772,21 @@
       p.classList.toggle('active', isMatch);
       p.hidden = !isMatch;
     });
-    if (mobileSelect && mobileSelect.value !== panelName) {
-      mobileSelect.value = panelName;
+    if (mobileSelect && mobileSelect.value !== tabName) {
+      mobileSelect.value = tabName;
     }
+  }
+
+  // Choosing from the list clears the #name, so the same link works a second time
+  function clearHash() {
+    if (/^#(library|embr)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   }
 
   // Sidebar clicks
   tabs.forEach(function(tab) {
     tab.addEventListener('click', function() {
       switchTo(tab.getAttribute('data-panel'));
+      clearHash();
     });
   });
 
@@ -741,8 +818,72 @@
   if (mobileSelect) {
     mobileSelect.addEventListener('change', function() {
       switchTo(mobileSelect.value);
+      clearHash();
     });
   }
+
+  // Links straight to the library or the EMBR project
+  function openFromHash() {
+    var name = (location.hash || '').replace('#', '');
+    if (name === 'library' || name === 'embr') {
+      switchTo(name);
+      document.querySelector('.lab-layout').scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', function() {
+    openFromHash();
+    var title = document.querySelector('.project-panel.active .project-title[tabindex]');
+    if (title && /^#(library|embr)$/.test(location.hash)) title.focus({ preventScroll: true });
+  });
+  openFromHash();
+})();
+</script>
+<script>
+// Library: search and filter the finished projects
+(function() {
+  var list = document.querySelector('.lab-library');
+  if (!list) return;
+  var search = document.getElementById('library-search');
+  var topicSelect = document.getElementById('library-topic');
+  var madeSelect = document.getElementById('library-made');
+  var countEl = document.getElementById('library-count');
+  var emptyEl = document.getElementById('library-empty');
+  var years = Array.prototype.slice.call(list.querySelectorAll('h4'));
+
+  // Each project can be found by its text, its year, its topic and what it was made for
+  var projects = Array.prototype.map.call(list.querySelectorAll('li'), function(item) {
+    var topic = item.getAttribute('data-topic');
+    var made = item.getAttribute('data-made');
+    var names = topicSelect.querySelector('[value="' + topic + '"]').textContent + ' ' +
+      madeSelect.querySelector('[value="' + made + '"]').textContent;
+    var year = item.parentNode.previousElementSibling.textContent;
+    return { item: item, topic: topic, made: made, text: (item.textContent + ' ' + names + ' ' + year).toLowerCase() };
+  });
+
+  function apply() {
+    var words = search.value.trim().toLowerCase().split(/\s+/);
+    var shown = 0;
+    projects.forEach(function(p) {
+      var show = (topicSelect.value === 'all' || p.topic === topicSelect.value) &&
+        (madeSelect.value === 'all' || p.made === madeSelect.value) &&
+        words.every(function(word) { return p.text.indexOf(word) !== -1; });
+      p.item.hidden = !show;
+      if (show) shown++;
+    });
+    years.forEach(function(year) {
+      var group = year.nextElementSibling;
+      year.hidden = group.hidden = !group.querySelector('li:not([hidden])');
+    });
+    countEl.textContent = 'Showing ' + shown + ' of ' + projects.length + ' projects';
+    emptyEl.hidden = shown !== 0;
+  }
+
+  document.getElementById('library-tools').hidden = false;
+  search.addEventListener('input', apply);
+  topicSelect.addEventListener('change', apply);
+  madeSelect.addEventListener('change', apply);
+  window.addEventListener('pageshow', apply);
+  apply();
 })();
 </script>
 <script>
