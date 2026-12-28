@@ -148,7 +148,8 @@
   margin-bottom: 0.5rem;
 }
 
-.lab-mobile-selector select {
+.lab-mobile-selector select,
+.library-filters select {
   width: 100%;
   padding: 0.75rem 1rem;
   font-family: 'Space Grotesk', sans-serif;
@@ -166,7 +167,27 @@
   padding-right: 2.5rem;
 }
 
-.lab-mobile-selector select:focus-visible {
+.library-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 14px;
+}
+
+.library-filters label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2E5461;
+}
+
+.library-filters select {
+  min-height: 44px;
+  border-color: #6F868E;
+}
+
+.lab-mobile-selector select:focus-visible,
+.library-filters select:focus-visible {
   outline: 2px solid #2E5461;
   outline-offset: 2px;
 }
@@ -288,16 +309,37 @@
             <label for="library-search" class="sr-only">Search projects</label>
             <input type="search" id="library-search" placeholder="Search by name, topic or tool" autocomplete="off">
           </div>
-          <div class="journal-filters" role="group" aria-label="Filter by type">
-            <button type="button" class="journal-filter" data-type="all" aria-pressed="true">All projects</button>
-            <button type="button" class="journal-filter" data-type="award" aria-pressed="false">Award winners</button>
-            <button type="button" class="journal-filter" data-type="challenge" aria-pressed="false">Design challenges</button>
-            <button type="button" class="journal-filter" data-type="personal" aria-pressed="false">Personal projects</button>
-            <button type="button" class="journal-filter" data-type="graduate" aria-pressed="false">Graduate work</button>
+          <div class="library-filters">
+            <div>
+              <label for="library-type">Type of project</label>
+              <select id="library-type">
+                <option value="all">All types</option>
+                <option value="award">Award winners</option>
+                <option value="challenge">Design challenges</option>
+                <option value="personal">Personal projects</option>
+                <option value="graduate">Graduate work</option>
+              </select>
+            </div>
+            <div>
+              <label for="library-tool">Tool</label>
+              <select id="library-tool">
+                <option value="all">All tools</option>
+                <option>Adobe Stock</option>
+                <option>Articulate Rise</option>
+                <option>Canva</option>
+                <option>ChatGPT</option>
+                <option>Claude</option>
+                <option>GitHub</option>
+                <option>HTML</option>
+                <option>iSpring</option>
+                <option>Mindsmith</option>
+                <option>Parta</option>
+              </select>
+            </div>
           </div>
           <p class="journal-count" id="library-count" role="status" aria-live="polite"></p>
         </div>
-        <p class="journal-empty" id="library-empty" hidden>No projects match that search. Try a different word, or choose All projects.</p>
+        <p class="journal-empty" id="library-empty" hidden>No projects match. Try a different word, or choose All types and All tools.</p>
         <div class="lab-library">
           <h4>2026</h4>
           <ul>
@@ -807,49 +849,45 @@
 (function() {
   var list = document.querySelector('.lab-library');
   if (!list) return;
-  var tools = document.getElementById('library-tools');
   var search = document.getElementById('library-search');
-  var filters = tools.querySelectorAll('.journal-filter');
-  var items = Array.prototype.slice.call(list.querySelectorAll('li'));
-  var years = Array.prototype.slice.call(list.querySelectorAll('h4'));
+  var typeSelect = document.getElementById('library-type');
+  var toolSelect = document.getElementById('library-tool');
   var countEl = document.getElementById('library-count');
   var emptyEl = document.getElementById('library-empty');
-  var type = 'all';
-
-  tools.hidden = false;
+  var years = Array.prototype.slice.call(list.querySelectorAll('h4'));
 
   // Each project can be found by its text, its year and its type
-  var searchText = items.map(function(item) {
-    var label = tools.querySelector('[data-type="' + item.getAttribute('data-type') + '"]').textContent;
+  var projects = Array.prototype.map.call(list.querySelectorAll('li'), function(item) {
+    var type = item.getAttribute('data-type');
+    var typeName = typeSelect.querySelector('[value="' + type + '"]').textContent;
     var year = item.parentNode.previousElementSibling.textContent;
-    return (item.textContent + ' ' + label + ' ' + year).toLowerCase();
+    var tools = item.querySelector('.lab-library-tools').textContent.replace('Tools: ', '').split(', ');
+    return { item: item, type: type, tools: tools, text: (item.textContent + ' ' + typeName + ' ' + year).toLowerCase() };
   });
 
   function apply() {
     var words = search.value.trim().toLowerCase().split(/\s+/);
     var shown = 0;
-    items.forEach(function(item, i) {
-      var okType = type === 'all' || item.getAttribute('data-type') === type;
-      var okText = words.every(function(word) { return searchText[i].indexOf(word) !== -1; });
-      item.hidden = !(okType && okText);
-      if (!item.hidden) shown++;
+    projects.forEach(function(p) {
+      var show = (typeSelect.value === 'all' || p.type === typeSelect.value) &&
+        (toolSelect.value === 'all' || p.tools.indexOf(toolSelect.value) !== -1) &&
+        words.every(function(word) { return p.text.indexOf(word) !== -1; });
+      p.item.hidden = !show;
+      if (show) shown++;
     });
     years.forEach(function(year) {
       var group = year.nextElementSibling;
       year.hidden = group.hidden = !group.querySelector('li:not([hidden])');
     });
-    countEl.textContent = 'Showing ' + shown + ' of ' + items.length + ' projects';
+    countEl.textContent = 'Showing ' + shown + ' of ' + projects.length + ' projects';
     emptyEl.hidden = shown !== 0;
   }
 
+  document.getElementById('library-tools').hidden = false;
   search.addEventListener('input', apply);
-  filters.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      type = btn.getAttribute('data-type');
-      filters.forEach(function(b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      apply();
-    });
-  });
+  typeSelect.addEventListener('change', apply);
+  toolSelect.addEventListener('change', apply);
+  window.addEventListener('pageshow', apply);
   apply();
 })();
 </script>
