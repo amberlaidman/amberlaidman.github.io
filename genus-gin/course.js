@@ -13,6 +13,13 @@
   const KEY = 'genus-gin';
   let mem = { at: {}, done: [] }, kept = false;
   try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (err) { /* storage is off */ }
+  /* A saved place can be older than the page. Keep only what still exists, so a changed section count never stops the course */
+  if (!mem.at || typeof mem.at !== 'object') mem.at = {};
+  if (!Array.isArray(mem.done)) mem.done = [];
+  views.forEach(v => {
+    const n = v.dataset.n, end = Math.max($$('.chunk', v).length - 1, 0);
+    if (n && mem.at[n]) mem.at[n] = Math.min(Math.max(Math.trunc(+mem.at[n]) || 0, 0), end);
+  });
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(mem)); kept = true; } catch (err) { kept = false; }
     bySel('saved').hidden = !kept || !mem.last;
