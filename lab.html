@@ -311,50 +311,44 @@
           </div>
           <div class="library-filters">
             <div>
-              <label for="library-type">Type of project</label>
-              <select id="library-type">
-                <option value="all">All types</option>
-                <option value="award">Award winners</option>
-                <option value="challenge">Design challenges</option>
-                <option value="personal">Personal projects</option>
-                <option value="graduate">Graduate work</option>
+              <label for="library-topic">Topic</label>
+              <select id="library-topic">
+                <option value="all">All topics</option>
+                <option value="onboarding">Onboarding</option>
+                <option value="product">Product knowledge</option>
+                <option value="safety">Safety</option>
+                <option value="sales">Sales</option>
+                <option value="wellbeing">Wellbeing</option>
               </select>
             </div>
             <div>
-              <label for="library-tool">Tool</label>
-              <select id="library-tool">
-                <option value="all">All tools</option>
-                <option>Adobe Stock</option>
-                <option>Articulate Rise</option>
-                <option>Canva</option>
-                <option>ChatGPT</option>
-                <option>Claude</option>
-                <option>GitHub</option>
-                <option>HTML</option>
-                <option>iSpring</option>
-                <option>Mindsmith</option>
-                <option>Parta</option>
+              <label for="library-made">Made for</label>
+              <select id="library-made">
+                <option value="all">All projects</option>
+                <option value="challenge">Challenges and contests</option>
+                <option value="graduate">Graduate work</option>
+                <option value="personal">Personal projects</option>
               </select>
             </div>
           </div>
           <p class="journal-count" id="library-count" role="status" aria-live="polite"></p>
         </div>
-        <p class="journal-empty" id="library-empty" hidden>No projects match. Try a different word, or choose All types and All tools.</p>
+        <p class="journal-empty" id="library-empty" hidden>No projects match. Try a different word, or choose All topics and All projects.</p>
         <div class="lab-library">
           <h4>2026</h4>
           <ul>
-            <li data-type="challenge"><a href="case-studies/are-we-still-going.html">Are We Still Going?</a><span>Winter driving stories, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: HTML, Claude, Canva, Adobe Stock</span></li>
-            <li data-type="challenge"><a href="#embr">EMBR Medical Spa: Inquiry Intake</a><span>Sales discovery practice, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: Mindsmith, Claude</span></li>
-            <li data-type="award"><a href="case-studies/we-should-hang-out-soon.html">We Should Hang Out Soon</a><span>Behavioral-science course, iSpring contest award winner</span><span class="lab-library-tools">Tools: iSpring, Canva, GitHub</span></li>
-            <li data-type="personal"><a href="case-studies/gin.html">The Genus Gin</a><span>Field-journal course on gin, personal project</span><span class="lab-library-tools">Tools: Articulate Rise, iSpring, Claude, Canva, GitHub</span></li>
+            <li data-topic="safety" data-made="challenge"><a href="case-studies/are-we-still-going.html">Are We Still Going?</a><span>Winter driving stories, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: HTML, Claude, Canva, Adobe Stock</span></li>
+            <li data-topic="sales" data-made="challenge"><a href="#embr">EMBR Medical Spa: Inquiry Intake</a><span>Sales discovery practice, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: Mindsmith, Claude</span></li>
+            <li data-topic="wellbeing" data-made="challenge"><a href="case-studies/we-should-hang-out-soon.html">We Should Hang Out Soon</a><span>Behavioral-science course, iSpring contest</span><span class="lab-library-award">Award winner</span><span class="lab-library-tools">Tools: iSpring, Canva, GitHub</span></li>
+            <li data-topic="product" data-made="personal"><a href="case-studies/gin.html">The Genus Gin</a><span>Field-journal course on gin, personal project</span><span class="lab-library-tools">Tools: Articulate Rise, iSpring, Claude, Canva, GitHub</span></li>
           </ul>
           <h4>2025</h4>
           <ul>
-            <li data-type="award"><a href="case-studies/ice-scream.html">Ice SCREAM Onboarding</a><span>Story-driven onboarding course, contest winner</span><span class="lab-library-tools">Tools: Parta, Canva</span></li>
+            <li data-topic="onboarding" data-made="challenge"><a href="case-studies/ice-scream.html">Ice SCREAM Onboarding</a><span>Story-driven onboarding course, IDLance and Parta design challenge</span><span class="lab-library-award">Award winner</span><span class="lab-library-tools">Tools: Parta, Canva</span></li>
           </ul>
           <h4>2024</h4>
           <ul>
-            <li data-type="graduate"><a href="case-studies/mindfulness.html">Mindfulness &amp; Stress Management in the Workplace</a><span>Workplace mindfulness course, graduate project</span><span class="lab-library-tools">Tools: Articulate Rise, Claude, ChatGPT, Canva</span></li>
+            <li data-topic="wellbeing" data-made="graduate"><a href="case-studies/mindfulness.html">Mindfulness &amp; Stress Management in the Workplace</a><span>Workplace mindfulness course, graduate project</span><span class="lab-library-tools">Tools: Articulate Rise, Claude, ChatGPT, Canva</span></li>
           </ul>
         </div>
       </div>
@@ -850,27 +844,28 @@
   var list = document.querySelector('.lab-library');
   if (!list) return;
   var search = document.getElementById('library-search');
-  var typeSelect = document.getElementById('library-type');
-  var toolSelect = document.getElementById('library-tool');
+  var topicSelect = document.getElementById('library-topic');
+  var madeSelect = document.getElementById('library-made');
   var countEl = document.getElementById('library-count');
   var emptyEl = document.getElementById('library-empty');
   var years = Array.prototype.slice.call(list.querySelectorAll('h4'));
 
-  // Each project can be found by its text, its year and its type
+  // Each project can be found by its text, its year, its topic and what it was made for
   var projects = Array.prototype.map.call(list.querySelectorAll('li'), function(item) {
-    var type = item.getAttribute('data-type');
-    var typeName = typeSelect.querySelector('[value="' + type + '"]').textContent;
+    var topic = item.getAttribute('data-topic');
+    var made = item.getAttribute('data-made');
+    var names = topicSelect.querySelector('[value="' + topic + '"]').textContent + ' ' +
+      madeSelect.querySelector('[value="' + made + '"]').textContent;
     var year = item.parentNode.previousElementSibling.textContent;
-    var tools = item.querySelector('.lab-library-tools').textContent.replace('Tools: ', '').split(', ');
-    return { item: item, type: type, tools: tools, text: (item.textContent + ' ' + typeName + ' ' + year).toLowerCase() };
+    return { item: item, topic: topic, made: made, text: (item.textContent + ' ' + names + ' ' + year).toLowerCase() };
   });
 
   function apply() {
     var words = search.value.trim().toLowerCase().split(/\s+/);
     var shown = 0;
     projects.forEach(function(p) {
-      var show = (typeSelect.value === 'all' || p.type === typeSelect.value) &&
-        (toolSelect.value === 'all' || p.tools.indexOf(toolSelect.value) !== -1) &&
+      var show = (topicSelect.value === 'all' || p.topic === topicSelect.value) &&
+        (madeSelect.value === 'all' || p.made === madeSelect.value) &&
         words.every(function(word) { return p.text.indexOf(word) !== -1; });
       p.item.hidden = !show;
       if (show) shown++;
@@ -885,8 +880,8 @@
 
   document.getElementById('library-tools').hidden = false;
   search.addEventListener('input', apply);
-  typeSelect.addEventListener('change', apply);
-  toolSelect.addEventListener('change', apply);
+  topicSelect.addEventListener('change', apply);
+  madeSelect.addEventListener('change', apply);
   window.addEventListener('pageshow', apply);
   apply();
 })();

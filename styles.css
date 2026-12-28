@@ -1534,4 +1534,5 @@ h2.credit-band-heading {
 .lab-back:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
 .project-title:focus { outline: none; }
 .lab-library [hidden] { display: none; }
+.lab-library span.lab-library-award { font-weight: 600; color: var(--teal-deep); margin-top: 2px; }
 .lab-library span.lab-library-tools { font-size: 15px; margin-top: 2px; }
