@@ -72,7 +72,7 @@
     });
     closeMenu();
     if (n) place(target, part ? at : +target.dataset.at || 0);
-    if (n === '6') recall();
+    if (n === '6') { recall(); pdfAsk(); }
     if (at) land(parts[at]);
     else if (focus) { window.scrollTo(0, 0); $('h1', target).focus({ preventScroll: true }); }
   }
@@ -352,6 +352,62 @@
   });
   pens.forEach(x => { const c = bySel(x.s); if (c) wrap(c.closest('.view')); });
 
+  /* The course PDF, with the learner's own pages added at the back. It is put together in this browser, so the notes are never sent */
+  const pdfBtn = bySel('pdf-btn'), pdfMine = bySel('pdf-mine'), pdfN = bySel('pdf-n');
+  function pdfAsk() { const n = order().length; pdfMine.closest('label').hidden = !n; bySel('pdf-count').textContent = n + ' saved'; }
+  async function withNotes() {
+    if (!window.PDFLib) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pdf-lib.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    const { PDFDocument, StandardFonts: F, rgb } = window.PDFLib, got = await fetch(pdfBtn.href);
+    if (!got.ok) throw new Error('no pdf');
+    const pdf = await PDFDocument.load(await got.arrayBuffer(), { updateMetadata: false });
+    const head = await pdf.embedFont(F.TimesRoman), body = await pdf.embedFont(F.Helvetica), bold = await pdf.embedFont(F.HelveticaBold), ital = await pdf.embedFont(F.HelveticaOblique);
+    const can = new Set(body.getCharacterSet()), ink = rgb(.05, .12, .1), soft = rgb(.25, .31, .28), gold = rgb(.79, .66, .3);
+    let page, y, lost = false;
+    const L = 64, W = 612 - 2 * L, turn = () => { page = pdf.addPage([612, 792]); y = 792 - 72; };
+    const clean = t => [...t.normalize('NFC')].filter(c => { const o = c === '\n' || can.has(c.codePointAt(0)); if (!o) lost = true; return o; }).join('');
+    const put = (t, font, size, o = {}) => {
+      const x = L + (o.in || 0), wide = W - (o.in || 0), lead = size * 1.45, rows = [];
+      clean(t).split('\n').forEach(para => {
+        let row = '';
+        para.split(' ').forEach(w => {
+          while (font.widthOfTextAtSize(w, size) > wide) { let k = w.length; while (font.widthOfTextAtSize(w.slice(0, k), size) > wide) k--; if (row) rows.push(row); rows.push(w.slice(0, k)); row = ''; w = w.slice(k); }
+          const next = row ? row + ' ' + w : w; if (font.widthOfTextAtSize(next, size) > wide) { rows.push(row); row = w; } else row = next;
+        });
+        rows.push(row);
+      });
+      if (y - lead * Math.min(rows.length, 2) - (o.keep || 0) < 64) turn();
+      rows.forEach(r => { if (y - lead < 56) turn(); y -= lead; page.drawText(r, { x, y, size, font, color: o.color || ink }); if (o.rule) page.drawRectangle({ x: L, y: y - size * .3, width: 3, height: lead, color: gold }); });
+      y -= o.gap || 0;
+    };
+    const base = pdf.getPageCount();
+    turn(); put('My notes', head, 34, { gap: 6 }); put('Highlights and notes from ' + courseTitle.split(' — ')[0], body, 12, { color: soft, gap: 14 });
+    let last = null;
+    order().forEach(({ x, c }) => {
+      const v = c.closest('.view');
+      if (v !== last) { y -= 8; put('Chapter ' + v.dataset.n + ': ' + v.dataset.title, head, 20, { gap: 6, keep: 80 }); last = v; }
+      put(c.dataset.name, bold, 11, { color: soft, gap: 3, keep: 40 });
+      if (x.c) put(x.c, ital, 12, { in: 14, rule: true, gap: 6 });
+      if (x.t) put(x.t, body, 12, { gap: 6 });
+      y -= 10;
+    });
+    pdf.getPages().slice(base).forEach((g, i) => { g.drawText('My notes', { x: L, y: 34, size: 9, font: body, color: soft }); const t = 'Page ' + (base + i + 1); g.drawText(t, { x: 612 - L - body.widthOfTextAtSize(t, 9), y: 34, size: 9, font: body, color: soft }); });
+    return { blob: new Blob([await pdf.save()], { type: 'application/pdf' }), lost };
+  }
+  pdfBtn.addEventListener('click', async e => {
+    pdfN.textContent = ''; if (pdfMine.closest('label').hidden || !pdfMine.checked) return;
+    e.preventDefault(); if (pdfBtn.getAttribute('aria-busy') === 'true') return;
+    pdfBtn.setAttribute('aria-busy', 'true'); pdfN.textContent = 'Adding your notes…';
+    try {
+      const { blob, lost } = await withNotes(), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'the-genus-gin-with-my-notes.pdf'; a.textContent = 'Open it here if it didn’t download';
+      pdfN.textContent = 'Your PDF is ready, with your notes at the back.' + (lost ? ' A few characters, such as emoji, can’t be printed in it, so use Copy my notes to keep those.' : '') + ' '; pdfN.append(a); a.click();
+    } catch (err) { pdfN.textContent = 'Your notes couldn’t be added this time. Clear the check box to download the course without them, and use Copy my notes to keep them.'; }
+    pdfBtn.removeAttribute('aria-busy');
+  });
+
+  /* How this course works, opened from the title page or the Chapters menu */
+  $$('[data-how]').forEach(b => b.addEventListener('click', () => { const back = b.closest('.menu') ? menuBtn : b; closeMenu(); const d = bySel('how'); d.showModal(); d.scrollTop = 0; bySel('how-t').focus({ preventScroll: true }); d.addEventListener('close', () => back.focus({ preventScroll: true }), { once: true }); }));
+
   /* Light and dark. The choice stays on this device and is shared by every course in the kit */
   const mode = bySel('mode-btn'), html = document.documentElement;
   const modeName = () => { $('span', mode).textContent = html.dataset.mode === 'dark' ? 'Light mode' : 'Dark mode'; };
@@ -417,8 +473,17 @@
     ask.close(); if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); show(true);
     if (dlg) $('[data-dialog=' + dlg + ']').click();
   }
-  function reply(q) {
-    tries.hidden = true;
+  /* Three more questions wait under every answer: this chapter's first, then the nearest chapters' */
+  const asked = new Set(), touch = matchMedia('(pointer: coarse)');
+  function offer(n) {
+    const near = Object.keys(know.t).sort((a, b) => Math.abs(a - n) - Math.abs(b - n) || a - b).flatMap(k => know.t[k]).filter(q => !asked.has(q)).slice(0, 3);
+    tries.textContent = ''; tries.hidden = !near.length;
+    if (asked.size && near.length) { const p = document.createElement('p'); p.textContent = 'You could also ask'; tries.append(p); }
+    near.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => reply(q)); tries.append(b); });
+    log.append(tries);
+  }
+  function reply(q, typed) {
+    asked.add(q);
     const mine = bubble('asked', [q]), r = answer(q);
     if (!r) {
       const d = bubble('said', ['I couldn’t find that in this course. Try asking it another way, or search the course for a word.']), b = document.createElement('button');
@@ -428,18 +493,27 @@
       a.href = '#' + c.id; a.textContent = 'Chapter ' + c.closest('.view').dataset.n + ', ' + c.dataset.name;
       a.addEventListener('click', e => { e.preventDefault(); if (r.x) { hop(c.id, r.x.d); const o = r.x.o; if (o) { if (o.getAttribute('aria-expanded') !== 'true') o.click(); o.focus({ preventScroll: true }); o.scrollIntoView({ block: 'center' }); } } else { ask.close(); openUnit(r.unit); } }); d.append(a);
     }
+    offer(askN);
+    /* The keyboard only stays up for someone typing on a real one */
+    if (!typed || touch.matches) { const d = tries.previousElementSibling; d.tabIndex = -1; askQ.blur(); d.focus({ preventScroll: true }); }
     log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   }
   let askN;
   bySel('ask-btn').addEventListener('click', () => {
     closeMenu(); const n = $('.view.on').dataset.n;
     if (askN !== n) {
-      askN = n; tries.textContent = ''; tries.hidden = false; log.append(tries);
-      (know.t[n] || []).forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => { reply(q); askQ.focus({ preventScroll: true }); }); tries.append(b); });
+      askN = n; offer(n);
     }
     ask.showModal(); bySel('ask-t').focus({ preventScroll: true }); if (!tries.hidden) log.scrollTop = log.scrollHeight;
   });
-  bySel('ask-f').addEventListener('submit', e => { e.preventDefault(); const q = askQ.value.trim(); if (!q) { askQ.focus(); return; } askQ.value = ''; reply(q); });
+  bySel('ask-f').addEventListener('submit', e => { e.preventDefault(); const q = askQ.value.trim(); if (!q) { askQ.focus(); return; } askQ.value = ''; reply(q, true); });
+  /* On a phone, touching the conversation puts the keyboard away, and the box stays above the keyboard while it is open */
+  log.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && document.activeElement === askQ) askQ.blur(); });
+  const seen = window.visualViewport;
+  if (seen) {
+    const fit = () => { const kb = ask.open ? Math.max(0, innerHeight - seen.height - seen.offsetTop) : 0; ask.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px'); };
+    seen.addEventListener('resize', fit); seen.addEventListener('scroll', fit); ask.addEventListener('close', fit);
+  }
 
   /* Closing questions: counted without a name by the site's visit counter, which only runs on the live page */
   const rate = bySel('rate');
