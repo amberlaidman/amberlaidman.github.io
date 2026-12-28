@@ -137,7 +137,7 @@ input[type=radio],input[type=checkbox]{width:24px;height:24px;margin:1px 0 0;fle
 .scard:hover{background:var(--field)}.dark .scard:focus-visible{outline-offset:4px}
 .serves{grid-template-columns:repeat(4,1fr)}
 .serve{padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--green);color:var(--paper);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column}
-.drink{background:var(--c);display:grid;place-items:center;padding:18px 10px;height:230px;align-self:stretch}.drink svg{max-height:195px;width:auto}
+.drink{background:#0D1F1A;display:grid;place-items:center;padding:18px 10px;height:230px;align-self:stretch}.drink img{display:block;height:195px;width:auto}
 .serve:hover .rname,.serve:hover .cap{text-decoration:underline;text-underline-offset:4px}.cap{padding:14px}.serve .label{color:var(--gold);margin:4px 0 0;display:block}
 dialog{border:0;padding:0;width:min(820px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border-radius:8px;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(5,14,11,.78)}
@@ -172,7 +172,7 @@ dialog::backdrop{background:rgba(5,14,11,.78)}
 .hero-in{grid-template-columns:1fr;gap:12px;padding-top:32px}.hero-in img{height:min(68vw,300px);margin:0 auto;grid-row:1}
 .three,.two,.cols,.split,.picks.two,.picks.three,.toc{grid-template-columns:1fr}
 .styles,.serves,.journal{grid-template-columns:1fr 1fr;gap:12px}
-.scard{padding:16px}.drink{height:190px}.drink svg{max-height:158px}
+.scard{padding:16px}.drink{height:190px}.drink img{height:158px}
 .timeline .acc-body{margin-left:0}.when{width:104px}.when b{font-size:16px}.acc h3 button{gap:12px}.aname{min-width:0}
 .flow-tabs{grid-template-columns:1fr;gap:4px}.flow-tabs button{display:flex;align-items:center;gap:16px;text-align:left;border-bottom:0;border-left:4px solid transparent;padding:6px 10px;font-size:20px}.flow-tabs img{width:56px;margin:0}.flow-tabs [aria-selected=true]{border-radius:0 6px 6px 0}.flow .panel{margin-top:12px}
 .pager .btn{width:100%}.panel{padding:20px}.dlg{padding:20px}
@@ -279,3 +279,4 @@ body:has(.ask-btn:not([hidden])) .foot{padding-bottom:88px}
 .say{margin-top:36px}.say h3{margin-bottom:14px}
 .takeaway .opt{text-align:left;margin-inline:auto}@media(max-width:480px){#how h2{font-size:24px;line-height:44px}#how .close{padding:0 14px}#how .dlg>p{clear:both;padding-top:6px}}
 .picks.one{grid-template-columns:1fr}@media(min-width:760px){.picks.one{grid-template-columns:repeat(3,1fr)}}
+[data-mode=dark] .serve{box-shadow:0 0 0 1px #4B5F56}
