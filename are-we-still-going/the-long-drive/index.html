@@ -412,21 +412,19 @@
 .fin .bye{margin:0 0 2rem}.fin .tellme h2{margin-bottom:.75rem}
 .fin #credits{margin-top:2rem}.fin #credits footer{border:0;padding:0;font-size:1.0625rem}.fin #credits p{margin:0}.fin .made{margin:2rem 0 0}.fin .made a{font-weight:400}
 .fin #credits p+p,.fin .made+.made{margin:.75rem 0 0}.fin #credits .why,.fin .made+.made+.more{margin:.75rem 0 0}
-  /* Computer: story moments use the width. Texts, searches, the lock screen and maps stay in a phone, because that is where they happen. */
+  /* Computer: story moments use the width. Texts, searches, the lock screen and maps stay in a phone, because that is where they happen. Packing opens from the Waymark website, so it stays in the phone too (.hand). */
   @media (min-width:1441px) and (min-height:801px){html{font-size:clamp(100%,min(1.111vw,2vh),150%)}}
   @media (min-width:700px) and (min-height:600px){
-    .device.dark:not(.alert){width:min(46rem,calc(100vw - 3rem));height:auto;min-height:min(36rem,calc(100vh - 3rem));max-height:calc(100vh - 3rem);border:1px solid #555;border-radius:1.5rem;box-shadow:none}
-    .device.dark:not(.alert,.title) .view{padding-left:2rem;padding-right:2rem}
-    .device.dark:not(.alert) .dock{padding:1rem 2rem 1.3rem}
-    .device.dark:not(.alert) .status{display:none}
-    .device.dark:not(.alert)>.view{flex:1 1 auto;min-height:0}
+    .device.dark:not(.alert,.hand){width:min(46rem,calc(100vw - 3rem));height:auto;min-height:min(36rem,calc(100vh - 3rem));max-height:calc(100vh - 3rem);border:1px solid #555;border-radius:1.5rem;box-shadow:none}
+    .device.dark:not(.alert,.hand,.title) .view{padding-left:2rem;padding-right:2rem}
+    .device.dark:not(.alert,.hand) .dock{padding:1rem 2rem 1.3rem}
+    .device.dark:not(.alert,.hand) .status{display:none}
+    .device.dark:not(.alert,.hand)>.view{flex:1 1 auto;min-height:0}
     .device.dark.title{height:min(44rem,calc(100vh - 3rem))}
   }
   @media (min-width:960px) and (min-height:600px){
     .device.scene{width:min(72rem,calc(100vw - 3rem));height:min(44rem,calc(100vh - 3rem));border:1px solid #555;border-radius:1.5rem}
     .device.dark.title{width:min(72rem,calc(100vw - 3rem));height:min(44rem,calc(100vh - 3rem))}
-    .device.dark.kit{height:min(48rem,calc(100vh - 3rem));width:min(72rem,calc(100vw - 3rem));display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-    .kit .topbar{grid-column:1/-1}.kit .view{grid-column:1;grid-row:2;min-height:0}.device.dark.kit .dock{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;border-top:0;border-left:1px solid #555}
     .title .view{padding:2.5rem 3rem;background:linear-gradient(90deg,rgba(12,28,51,.92) 20%,rgba(12,28,51,0) 75%),url(../stills/photo-title.jpg) 50% 52%/cover no-repeat #0c1c33}
     .device.dark.title .dock{padding:1.2rem 3rem}.title .dock .btn{max-width:22rem}
   }
@@ -1003,7 +1001,7 @@ function sPacking(again){
     const missed=KIT.filter(k=>!kit.has(k.id));
     go(()=>sPacked(missed));
   });
-  show('dark kit',[ el('div',{class:'kithead'}, h1('Winter trip kit'), el('img',{class:'logo',src:'../logo-white.png',alt:'Waymark Roadside'})), el('p',{text:by('Select the items you would pack in your trunk. ','Select the items you would pack in Jordan\'s trunk. ')+T.packNarr+' There is room for '+ROOM+' items.'}), el('p',{class:'sronly',text:'A first aid kit is already in the car.'}), shelf, said ],[ trunk, count, pack ]);
+  show('dark kit hand',[ el('div',{class:'kithead'}, h1('Winter trip kit'), el('img',{class:'logo',src:'../logo-white.png',alt:'Waymark Roadside'})), el('p',{text:by('Select the items you would pack in your trunk. ','Select the items you would pack in Jordan\'s trunk. ')+T.packNarr+' There is room for '+ROOM+' items.'}), el('p',{class:'sronly',text:'A first aid kit is already in the car.'}), shelf, said ],[ trunk, count, pack ]);
 }
 /* Results: the score with the first card, then one short card at a time so each reason gets read. */
 const tipBox=t=>el('p',{class:'tipbox'},el('b',{text:'Tip: '}),t);
@@ -1017,7 +1015,7 @@ function sResults(title,sum,cards,next,redo,tip,more){
     if(last&&more) box.append(...more());
     dock.replaceChildren(btn(last?'Continue':'Next',()=>{ if(last) return go(next); i++; card(); view.scrollTop=0; focusOn(box.querySelector('h1')); }), ...(redo&&(last||!i)?[btn('Pack again',redo,true)]:[]));
   };
-  show('dark',[ ...top, box ],[ btn('Continue',()=>go(next)) ]);
+  show('dark hand',[ ...top, box ],[ btn('Continue',()=>go(next)) ]);
   if(cards.length) card(); else if(tip) box.append(tipBox(tip));
 }
 let trunkDone=false, packedCount=0; /* the last trunk result, shown when the learner is back on the website */
@@ -1068,7 +1066,7 @@ function sWhy(){
     else { b.classList.add('no'); b.prepend(el('span',{class:'nolabel',text:'\u2715 Not this one'})); }
     focusOn(says);
   }}); opts.append(b); });
-  show('dark',[ h1('Why the snow shovel?'), el('p',{text:'Snow is expected at Cape Cod until 1 AM Friday, and your drive is about 9 hours. If you get stuck on the way, why would you need the shovel?'}), el('div',{class:'why1'},el('img',{src:pic('shovel'),alt:''})), says, opts ]);
+  show('dark hand',[ h1('Why the snow shovel?'), el('p',{text:'Snow is expected at Cape Cod until 1 AM Friday, and your drive is about 9 hours. If you get stuck on the way, why would you need the shovel?'}), el('div',{class:'why1'},el('img',{src:pic('shovel'),alt:''})), says, opts ]);
 }
 /* Jordan asked a question, so the learner answers it. Jordan will drive the snowy part and asks for advice. */
 function sBack(){
