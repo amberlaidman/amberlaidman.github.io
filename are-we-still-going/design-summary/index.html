@@ -55,7 +55,9 @@
   .note{margin:1rem 0 0;padding:.2rem 0 .2rem 1.1rem;border-left:4px solid #E13F24;max-width:60ch}.note p{margin:0 0 .8rem}.note p:last-child{margin:0}
   details.more{margin-top:1rem}details.more>summary{cursor:pointer;font-weight:700;font-size:1.0625rem;min-height:44px;display:flex;align-items:center;gap:.6rem;padding:.4rem 1rem;border:2px solid currentColor;border-radius:.7rem;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary::before{content:"+";font-size:1.3rem;line-height:1}details.more[open]>summary::before{content:"\2212"}details.more[open]>summary{margin-bottom:1.2rem}details.more>summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
   /* Computer: heading on the left, words on the right, so each section reaches across without long lines. */
-  @media (min-width:1000px){section>.in{display:grid;grid-template-columns:minmax(0,1fr) 38rem;column-gap:3rem;align-items:start}section>.in>h2{grid-column:1;grid-row:1/span 12}section>.in>:not(h2){grid-column:2}section>.in:has(.path)>details{grid-column:1/-1;margin-top:0}section>.in:has(.path)>h2{grid-row:auto}section>.in>.goals{grid-column:1/-1;margin-top:.5rem}}
+  @media (min-width:720px){p{max-width:40rem}}
+  @media (min-width:1000px){.in{max-width:72rem}header p,.after{max-width:none}footer .in{display:grid;grid-template-columns:1fr auto;column-gap:3rem;align-items:center}footer .in>*{grid-column:1}footer .in>.btn{grid-column:2;grid-row:1/span 2;margin:0}section>.in{display:grid;grid-template-columns:minmax(0,1fr) 40rem;column-gap:3rem;align-items:start}section>.in>h2{grid-column:1;grid-row:1/span 12}section>.in>:not(h2){grid-column:2}section>.in:has(.path)>details{grid-column:1/-1;margin-top:0}section>.in:has(.path)>h2{grid-row:auto}section>.in>.goals{grid-column:1/-1;margin-top:.5rem}}
+  @media (min-width:1500px){html{font-size:112.5%}}
 </style>
 </head>
 <body>
