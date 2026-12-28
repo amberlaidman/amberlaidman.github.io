@@ -109,6 +109,19 @@
   font-weight: 500;
 }
 
+.lab-stage {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #4A5E66;
+}
+
+.lab-category-plain {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(46, 84, 97, 0.15);
+}
+
 .lab-empty-state {
   padding: 0.5rem 0.75rem;
   font-family: 'Space Grotesk', sans-serif;
@@ -213,31 +226,30 @@
     <!-- ============ SIDEBAR ============ -->
     <div class="lab-sidebar" role="group" aria-label="Projects and journal">
 
-      <!-- IN PROGRESS -->
+      <!-- IN PROGRESS: furthest along first, with the stage under each name -->
       <div class="lab-category-group">
         <div class="lab-category-heading">In progress</div>
         <ul class="lab-project-list" role="tablist" aria-label="In progress">
           <li role="presentation">
-            <button class="lab-tab active" role="tab" aria-selected="true" data-panel="menstrual-cycle">Understanding Your Cycle</button>
+            <button class="lab-tab active" role="tab" aria-selected="true" data-panel="open-sky">Open Sky<span class="lab-stage">Testing</span></button>
           </li>
           <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="autonomous-vehicle">Riding with No Driver</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="menstrual-cycle">Understanding Your Cycle<span class="lab-stage">Building</span></button>
           </li>
           <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="open-sky">Open Sky</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="autonomous-vehicle">Riding with No Driver<span class="lab-stage">Building</span></button>
           </li>
           <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="feedback">Feedback</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="feedback">Feedback<span class="lab-stage">Thinking</span></button>
           </li>
         </ul>
       </div>
 
-      <!-- LIBRARY -->
-      <div class="lab-category-group">
-        <div class="lab-category-heading">Library</div>
-        <ul class="lab-project-list" role="tablist" aria-label="Library">
+      <!-- LIBRARY AND JOURNAL -->
+      <div class="lab-category-group lab-category-plain">
+        <ul class="lab-project-list" role="tablist" aria-label="Library and journal">
           <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="library">Finished projects</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="library">Library</button>
           </li>
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="journal">Journal</button>
@@ -255,22 +267,20 @@
         <label for="lab-project-select">Select a project or journal</label>
         <select id="lab-project-select" aria-label="Select a project or journal">
           <optgroup label="In progress">
-            <option value="menstrual-cycle" selected>Understanding Your Cycle</option>
-            <option value="autonomous-vehicle">Riding with No Driver</option>
-            <option value="open-sky">Open Sky</option>
-            <option value="feedback">Feedback</option>
+            <option value="open-sky" selected>Open Sky (Testing)</option>
+            <option value="menstrual-cycle">Understanding Your Cycle (Building)</option>
+            <option value="autonomous-vehicle">Riding with No Driver (Building)</option>
+            <option value="feedback">Feedback (Thinking)</option>
           </optgroup>
-          <optgroup label="Library">
-            <option value="library">Finished projects</option>
-            <option value="journal">Journal</option>
-          </optgroup>
+          <option value="library">Library</option>
+          <option value="journal">Journal</option>
         </select>
       </div>
 
       <!-- Library panel -->
       <div class="project-panel" data-panel="library" role="tabpanel" hidden>
         <div class="project-header">
-          <h3 class="project-title" tabindex="-1">Finished projects</h3>
+          <h3 class="project-title" tabindex="-1">Library</h3>
           <p class="project-description">Projects I've finished, newest first.</p>
         </div>
         <div class="lab-library">
@@ -293,11 +303,11 @@
       </div>
 
       <!-- Understanding Your Cycle panel -->
-      <div class="project-panel active" data-panel="menstrual-cycle" role="tabpanel">
+      <div class="project-panel" data-panel="menstrual-cycle" role="tabpanel" hidden>
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
-            <span class="status-text">IN PROGRESS · SEPT 2026</span>
+            <span class="status-text">BUILDING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Understanding Your Cycle</h3>
           <p class="project-description">A course about what happens in your body during puberty and the menstrual cycle — and how to recognize when to reach out for extra support. Built to be accessible on its own, so questions can be answered whenever they come up rather than waiting for someone to bring it up first.</p>
@@ -328,7 +338,7 @@
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
-            <span class="status-text">IN PROGRESS · DRAFT READY · SEPT 2026</span>
+            <span class="status-text">BUILDING · DRAFT READY · SEPT 2026</span>
           </div>
           <h3 class="project-title">Riding with No Driver</h3>
           <p class="project-description">A course for anyone who's said "oh no, I can't do it" when autonomous vehicles come up. Because they're coming — sooner than later — and most of the reluctance I hear isn't really about the cars. It's about not knowing what's actually happening under the hood.</p>
@@ -357,11 +367,11 @@
       </div>
 
       <!-- Open Sky panel -->
-      <div class="project-panel" data-panel="open-sky" role="tabpanel" hidden>
+      <div class="project-panel active" data-panel="open-sky" role="tabpanel">
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
-            <span class="status-text">IN TESTING · SEPT 2026</span>
+            <span class="status-text">TESTING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Open Sky</h3>
           <p class="project-description"><em>Nothing here has a ceiling.</em></p>
@@ -390,7 +400,7 @@
 
       <!-- EMBR Medical Spa: Inquiry Intake panel -->
       <div class="project-panel" data-panel="embr" role="tabpanel" hidden>
-        <a class="lab-back" href="#library">← Back to finished projects</a>
+        <a class="lab-back" href="#library">← Back to the library</a>
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
@@ -602,7 +612,7 @@
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot thinking"></span>
-            <span class="status-text">BRAINSTORMING · SEPT 2026</span>
+            <span class="status-text">THINKING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Feedback</h3>
           <p class="project-description">A course I keep coming back to but haven't started yet. Years of workplace experience plus ongoing conversations with friends and colleagues have me thinking less about the frameworks for giving feedback and more about the psychology underneath — the questions we skip on the way to delivering it.</p>
@@ -699,7 +709,7 @@
   var mobileSelect = document.getElementById('lab-project-select');
 
   function switchTo(panelName) {
-    // EMBR opens from the finished projects list, so that list stays selected
+    // EMBR opens from the library, so Library stays selected
     var tabName = panelName === 'embr' ? 'library' : panelName;
     tabs.forEach(function(t) {
       var isMatch = t.getAttribute('data-panel') === tabName;
