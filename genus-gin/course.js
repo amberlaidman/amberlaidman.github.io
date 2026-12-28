@@ -153,6 +153,36 @@
     out.hidden = false; out.scrollIntoView({ block: 'start' }); out.focus({ preventScroll: true });
   });
 
+  /* Chapter 5 What would you pour? */
+  const pour = bySel('pour'), clients = $$('.client', pour), pdone = $('.pdone', pour);
+  function goClient(i) {
+    clients.forEach((c, k) => { c.hidden = k !== i; }); pdone.hidden = i < clients.length;
+    const t = i < clients.length ? clients[i] : pdone; $('h3', t).focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' });
+  }
+  function clearPour(c) { $('.res', c).textContent = ''; $('.tell', c).hidden = true; $('.next', c).hidden = true; }
+  clients.forEach((c, i) => {
+    c.addEventListener('submit', e => {
+      e.preventDefault();
+      const res = $('.res', c), picks = ['style', 'serve'].map(n => $('input[name=' + n + i + ']:checked', c));
+      res.textContent = '';
+      const missing = picks.findIndex(x => !x);
+      if (missing > -1) {
+        add('p', missing ? 'Choose a serve first.' : 'Choose a gin style first.', res, 'fb mid');
+        $('input[name=' + ['style', 'serve'][missing] + i + ']', c).focus(); return;
+      }
+      picks.forEach(x => {
+        const ok = x.dataset.ok === '1', box = add('p', '', res, 'fb' + (ok ? '' : ' bad'));
+        add('b', x.parentNode.textContent.trim() + (ok ? ' fits. ' : ' isn’t the best match. '), box); box.append(x.dataset.fb);
+      });
+      const all = picks.every(x => x.dataset.ok === '1');
+      if (!all) add('p', 'Change your choice and check again, or move on.', res, 'src');
+      $('.tell', c).hidden = !all; $('.next', c).hidden = false;
+    });
+    c.addEventListener('change', () => { $('.res', c).textContent = ''; $('.tell', c).hidden = true; });
+    $('.next', c).addEventListener('click', () => goClient(i + 1));
+  });
+  $('.again', pdone).addEventListener('click', () => { clients.forEach(c => { c.reset(); clearPour(c); }); goClient(0); });
+
   /* Chapter 5 client scenarios */
   const step = bySel('stepper'), scens = $$('.scen', step), done = $('.done', step);
   function go(i) {
