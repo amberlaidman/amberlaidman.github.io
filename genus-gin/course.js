@@ -17,6 +17,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(mem)); kept = true; } catch (err) { kept = false; }
     bySel('saved').hidden = !kept || !mem.last;
   }
+  let penOn = false, pens = [];
   const links = n => $$('#menu-list > li > a, .toc a').filter(a => a.hash === '#chapter-' + n);
   function marks() {
     views.forEach(v => links(v.dataset.n).forEach(a => {
@@ -61,7 +62,8 @@
     $$('dialog[open]').forEach(d => d.close());
     views.forEach(v => v.classList.toggle('on', v === target));
     const n = target.dataset.n;
-    bySel('ask-btn').hidden = !n;
+    if (!n) penOff(); else if (penOn) wrap(target);
+    bySel('ask-btn').hidden = !n || penOn;
     menuLabel.innerHTML = n ? '<span class="lg">Chapter ' + n + ' of 6</span><span class="sm">Ch. ' + n + ' of 6</span>' : 'Chapters';
     document.title = n ? 'Chapter ' + n + ': ' + target.dataset.title + ' — The Genus Gin' : courseTitle;
     $$('.subs', menuList).forEach(x => x.remove());
@@ -128,7 +130,7 @@
     const d = bySel(b.dataset.dialog); d.showModal(); d.scrollTop = 0; $('h2', d).focus({ preventScroll: true });
     d.addEventListener('close', () => b.focus({ preventScroll: true }), { once: true });
   }));
-  $$('dialog').forEach(d => {
+  $$('dialog:not(#note)').forEach(d => {
     $('.close', d).addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   });
@@ -213,13 +215,146 @@
     findN.textContent = !hits.length ? 'Nothing in the course matches “' + q + '”. Try another word.' : hits.length > 12 ? 'Showing the first 12 of ' + hits.length + ' results.' : hits.length + (hits.length === 1 ? ' result.' : ' results.');
   }
   bySel('find-btn').addEventListener('click', () => { closeMenu(); find.showModal(); find.scrollTop = 0; findQ.focus(); findQ.select(); });
+  find.addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body && !$('dialog[open]')) menuBtn.focus({ preventScroll: true }); }));
   findQ.addEventListener('input', search);
   findQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('button', findR); if (f) f.focus(); } });
   find.addEventListener('click', e => { const a = e.target.closest('.terms a'); if (a) { find.close(); if (a.hash === location.hash) show(true); } });
 
+  /* The pen: highlights a sentence or keeps a note. Everything stays in this browser, apart from the saved place */
+  const penBtn = bySel('pen-btn'), penBar = bySel('pen-bar'), penSay = bySel('pen-say'), noteDlg = bySel('note'), noteQ = bySel('note-q'), notesDlg = bySel('notes'), notesR = bySel('notes-r'), notesN = bySel('notes-n');
+  const PKEY = KEY + '-notes', NOPEN = '.objectives>p,.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.finish,.rate,.tell,.ph,dialog,button,form,textarea,label,.label,.src,.sr,.tags,.status,figure,svg,[role=status]';
+  let penNow = null, noteFor = null, noteBack = null, held = true;
+  try { pens = JSON.parse(localStorage.getItem(PKEY) || '[]'); if (!Array.isArray(pens)) pens = []; } catch (err) { pens = []; }
+  function keep() { try { localStorage.setItem(PKEY, JSON.stringify(pens)); held = true; } catch (err) { held = false; } }
+  const tidy = s => s.replace(/\s+/g, ' ').trim();
+  const sens = c => $$('.sen', c);
+  /* Puts a span around each sentence the first time a chapter needs one */
+  function wrap(view) {
+    if (!view.dataset.pen) {
+      view.dataset.pen = '1';
+      $$('.chunk p,.chunk li,.chunk blockquote', view).forEach(el => {
+        if (el.closest(NOPEN) || $('p,li,a,button,input,textarea,svg,img', el)) return;
+        const text = el.textContent, cuts = [];
+        for (const m of text.matchAll(/(?<!\b(?:Dr|St|Mr|Mrs|No|vs))[.!?][”’)]*\s+(?=[\p{Lu}“‘\d])/gu)) cuts.push(m.index + m[0].trimEnd().length, m.index + m[0].length);
+        const nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n = 0;
+        while (w.nextNode()) { nodes.push([w.currentNode, n]); n += w.currentNode.data.length; }
+        const lead = text.length - text.trimStart().length, spans = [lead, ...cuts, text.trimEnd().length];
+        const spot = at => { const k = nodes.filter(x => x[1] <= at && at <= x[1] + x[0].data.length).pop(); return [k[0], at - k[1]]; };
+        for (let i = spans.length - 2; i >= 0; i -= 2) {
+          if (spans[i + 1] - spans[i] < 2) continue;
+          const r = document.createRange(), s = document.createElement('span'); s.className = 'sen';
+          r.setStart(...spot(spans[i])); r.setEnd(...spot(spans[i + 1])); s.append(r.extractContents()); r.insertNode(s);
+          nodes.length = 0; n = 0; const w2 = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w2.nextNode()) { nodes.push([w2.currentNode, n]); n += w2.currentNode.data.length; }
+        }
+      });
+    }
+    paint(view);
+  }
+  const itemOf = s => { const c = s.closest('.chunk'), t = tidy(s.textContent), n = sens(c).filter(x => tidy(x.textContent) === t).indexOf(s); return pens.find(x => x.c === t && x.s === c.id && (x.n || 0) === n) || { fresh: true, s: c.id, c: t, n, t: '' }; };
+  const senOf = x => { const c = bySel(x.s); return c && x.c ? sens(c).filter(s => tidy(s.textContent) === x.c)[x.n || 0] : null; };
+  function paint(view) {
+    if (!view.dataset.pen) return;
+    const on = new Map(pens.filter(x => x.c && x.s.startsWith(view.id)).map(x => [senOf(x), x]));
+    $$('.sen', view).forEach(s => {
+      const x = on.get(s);
+      s.classList.toggle('hl', !!x); s.classList.toggle('noted', !!(x && x.t));
+      if (penOn || x) { s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-pressed', String(!!x)); }
+      else ['tabindex', 'role', 'aria-pressed'].forEach(k => s.removeAttribute(k));
+      if (x && x.t) s.setAttribute('aria-description', 'Has a note'); else s.removeAttribute('aria-description');
+    });
+  }
+  function say(t) { penSay.textContent = t; bySel('pen-undo').hidden = !penNow; bySel('pen-note').textContent = penNow ? (penNow.t ? 'Edit note' : 'Add a note') : 'Write a note'; }
+  const size = () => document.documentElement.style.setProperty('--pen', penOn ? penBar.offsetHeight + 'px' : '0px');
+  function penGo() {
+    penOn = true; penNow = null; penBtn.setAttribute('aria-pressed', 'true'); document.body.classList.add('pen-on');
+    penBar.hidden = false; bySel('ask-btn').hidden = true; wrap($('.view.on')); say('Select a sentence to highlight it.'); size();
+  }
+  function penOff() {
+    if (!penOn) return;
+    penOn = false; penNow = null; penBtn.setAttribute('aria-pressed', 'false'); document.body.classList.remove('pen-on');
+    penBar.hidden = true; bySel('ask-btn').hidden = !$('.view.on').dataset.n; views.forEach(paint); size();
+  }
+  penBtn.addEventListener('click', () => { closeMenu(); if (!$('.view.on').dataset.n) openNotes(penBtn); else if (penOn) penOff(); else penGo(); });
+  bySel('pen-done').addEventListener('click', () => { penOff(); penBtn.focus({ preventScroll: true }); });
+  addEventListener('resize', size);
+  function drop(x) { pens = pens.filter(y => y !== x); keep(); views.forEach(paint); }
+  function pick(s) {
+    const x = itemOf(s);
+    if (!penOn) { penGo(); }
+    if (x.fresh) { delete x.fresh; pens.push(x); keep(); penNow = x; say(held ? 'Highlighted.' : 'Highlighted for now. This browser isn’t saving it.'); }
+    else { penNow = x; say(x.t ? 'Your note: ' + (x.t.length > 90 ? x.t.slice(0, 90).replace(/\s\S*$/, '') + '…' : x.t) : 'This sentence is highlighted.'); }
+    paint(s.closest('.view')); size();
+  }
+  const senAt = e => { const s = e.target.closest && e.target.closest('.sen'); return s && (penOn || s.classList.contains('hl')) ? s : null; };
+  $('#main').addEventListener('click', e => {
+    const s = senAt(e); if (!s) return;
+    /* A mouse drag across several sentences highlights each one it touches */
+    const g = getSelection();
+    if (penOn && g && !g.isCollapsed) { const all = $$('.view.on .sen').filter(x => g.containsNode(x, true)); g.removeAllRanges(); if (all.length > 1) { all.forEach(x => { if (itemOf(x).fresh) pick(x); }); return; } }
+    pick(s);
+  });
+  $('#main').addEventListener('keydown', e => { const s = senAt(e); if (s && e.target === s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(s); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && penOn && !$('dialog[open]')) { penOff(); penBtn.focus({ preventScroll: true }); } });
+  bySel('pen-undo').addEventListener('click', () => { const s = senOf(penNow); drop(penNow); penNow = null; say('Highlight removed.'); size(); (s || penBtn).focus({ preventScroll: true }); });
+  const where = x => { const c = bySel(x.s); return c ? 'Chapter ' + c.closest('.view').dataset.n + ', ' + c.dataset.name : ''; };
+  function openNote(x, back) {
+    noteFor = x; noteBack = back; bySel('note-at').textContent = where(x); const q = bySel('note-line'); q.textContent = x.c || ''; q.hidden = !x.c;
+    noteQ.value = x.t || ''; noteDlg.showModal(); noteQ.focus();
+  }
+  bySel('pen-note').addEventListener('click', e => {
+    const c = $$('.view.on .chunk').filter(k => k.classList.contains('on') && k.getBoundingClientRect().top < innerHeight / 2).pop() || $('.view.on .chunk');
+    openNote(penNow || { s: c.id, t: '', fresh: true }, e.currentTarget);
+  });
+  bySel('note-x').addEventListener('click', () => noteDlg.close());
+  bySel('note-f').addEventListener('submit', e => {
+    e.preventDefault(); const t = noteQ.value.trim(), x = noteFor;
+    if (!t && !x.c) { if (!x.fresh) drop(x); noteDlg.close(); return; }
+    x.t = t; if (x.fresh) { delete x.fresh; pens.push(x); }
+    keep(); views.forEach(paint); noteDlg.close();
+    if (penOn) { say((t ? 'Note saved.' : 'Note removed.') + (held ? '' : ' This browser isn’t keeping it, so copy it from My notes.')); size(); }
+    if (notesDlg.open) { list(); notesN.textContent = t ? 'Note saved.' : 'Note removed.'; }
+  });
+  noteDlg.addEventListener('close', () => { if (noteBack && noteBack.isConnected) noteBack.focus({ preventScroll: true }); else if (notesDlg.open) bySel('notes-t').focus(); });
+  const order = () => { const cs = $$('.chunk'); return pens.map((x, i) => { const c = bySel(x.s), s = senOf(x); return { x, c, a: cs.indexOf(c), b: s ? sens(c).indexOf(s) : 1e6 + i }; }).filter(o => o.c).sort((p, q) => p.a - q.a || p.b - q.b); };
+  function list() {
+    [...new Set(pens.map(x => bySel(x.s)).filter(Boolean).map(c => c.closest('.view')))].forEach(wrap);
+    notesR.textContent = ''; let last = null, ul;
+    const all = order(); bySel('notes-b').hidden = !all.length;
+    if (!all.length) { const p = document.createElement('p'); p.textContent = 'Nothing here yet. In any chapter, select the pen, then select a sentence to highlight it.'; notesR.append(p); }
+    all.forEach(({ x, c }) => {
+      const v = c.closest('.view');
+      if (v !== last) { const h = document.createElement('h3'); h.textContent = 'Chapter ' + v.dataset.n + ': ' + v.dataset.title; ul = document.createElement('ul'); notesR.append(h, ul); last = v; }
+      const li = document.createElement('li'), row = document.createElement('div'); row.className = 'row';
+      if (x.c) { const q = document.createElement('blockquote'); q.textContent = x.c; li.append(q); }
+      if (x.t) { const p = document.createElement('p'); p.className = 'mine'; p.textContent = x.t; li.append(p); }
+      const what = (x.t || x.c).slice(0, 40), b = (t, f) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = t; k.setAttribute('aria-label', t + ': ' + what); k.addEventListener('click', () => f(k)); row.append(k); };
+      b('Go to ' + c.dataset.name, () => {
+        notesDlg.close(); if (location.hash !== '#' + c.id) history.pushState(null, '', '#' + c.id); show(true); wrap(v);
+        const s = senOf(x), acc = s && s.closest('[hidden]');
+        if (acc && acc.id) { const o = $('[aria-controls="' + acc.id + '"]'); if (o) o.click(); }
+        if (s) { s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'center' }); }
+      });
+      b(x.t ? 'Edit note' : 'Add a note', k => openNote(x, k));
+      b('Remove', () => { drop(x); if (penNow === x) { penNow = null; say('Select a sentence to highlight it.'); } list(); notesN.textContent = 'Removed.'; bySel('notes-t').focus(); });
+      li.append(row); ul.append(li);
+    });
+  }
+  function openNotes(back) { list(); notesN.textContent = ''; notesDlg.showModal(); notesDlg.scrollTop = 0; bySel('notes-t').focus({ preventScroll: true }); noteBack = null; notesDlg.addEventListener('close', () => { if (back.offsetParent && !document.activeElement.closest('.sen')) back.focus({ preventScroll: true }); }, { once: true }); }
+  bySel('pen-list').addEventListener('click', e => openNotes(e.currentTarget));
+  bySel('notes-copy').addEventListener('click', async () => {
+    let last = null; const out = [courseTitle.split(' — ')[0] + ', my notes'];
+    order().forEach(({ x, c }) => { const v = c.closest('.view'); if (v !== last) { out.push('', 'Chapter ' + v.dataset.n + ': ' + v.dataset.title); last = v; } out.push('', c.dataset.name); if (x.c) out.push('“' + x.c.replace(/^“|”$/g, '') + '”'); if (x.t) out.push('Note: ' + x.t); });
+    const t = out.join('\n'); let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (err) {
+      const a = document.createElement('textarea'); a.value = t; a.setAttribute('aria-label', 'Your notes'); notesR.prepend(a); a.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } if (ok) a.remove();
+    }
+    notesN.textContent = ok ? 'Copied. Paste it anywhere you keep notes.' : 'Your notes are in the box below. Copy them with your device’s copy command.';
+  });
+  pens.forEach(x => { const c = bySel(x.s); if (c) wrap(c.closest('.view')); });
+
   /* Light and dark. The choice stays on this device and is shared by every course in the kit */
   const mode = bySel('mode-btn'), html = document.documentElement;
-  const modeName = () => mode.setAttribute('aria-label', html.dataset.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const modeName = () => { $('span', mode).textContent = html.dataset.mode === 'dark' ? 'Light mode' : 'Dark mode'; };
   mode.addEventListener('click', () => {
     const dark = html.dataset.mode !== 'dark';
     if (dark) html.dataset.mode = 'dark'; else delete html.dataset.mode;
@@ -295,13 +430,14 @@
     }
     log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   }
+  let askN;
   bySel('ask-btn').addEventListener('click', () => {
     closeMenu(); const n = $('.view.on').dataset.n;
-    if (!$('.asked', log)) {
-      tries.textContent = '';
+    if (askN !== n) {
+      askN = n; tries.textContent = ''; tries.hidden = false; log.append(tries);
       (know.t[n] || []).forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => { reply(q); askQ.focus({ preventScroll: true }); }); tries.append(b); });
     }
-    ask.showModal(); bySel('ask-t').focus({ preventScroll: true });
+    ask.showModal(); bySel('ask-t').focus({ preventScroll: true }); if (!tries.hidden) log.scrollTop = log.scrollHeight;
   });
   bySel('ask-f').addEventListener('submit', e => { e.preventDefault(); const q = askQ.value.trim(); if (!q) { askQ.focus(); return; } askQ.value = ''; reply(q); });
 
