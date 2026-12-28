@@ -39,7 +39,7 @@
     if (at) land(parts[at]);
     else if (focus) { window.scrollTo(0, 0); $('h1', target).focus({ preventScroll: true }); }
   }
-  window.addEventListener('hashchange', () => { if (location.hash === '#chapters') bySel('chapters').focus(); else if (location.hash !== '#main') show(true); });
+  window.addEventListener('hashchange', () => { if (location.hash !== '#main') show(true); });
   menuBtn.addEventListener('click', () => {
     const open = menuList.hidden;
     menuList.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
