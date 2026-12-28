@@ -234,10 +234,10 @@
             <button class="lab-tab active" role="tab" aria-selected="true" data-panel="open-sky">Open Sky<span class="lab-stage">Testing</span></button>
           </li>
           <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="menstrual-cycle">Understanding Your Cycle<span class="lab-stage">Building</span></button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="autonomous-vehicle">Riding with No Driver<span class="lab-stage">Testing</span></button>
           </li>
           <li role="presentation">
-            <button class="lab-tab" role="tab" aria-selected="false" data-panel="autonomous-vehicle">Riding with No Driver<span class="lab-stage">Building</span></button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-panel="menstrual-cycle">Understanding Your Cycle<span class="lab-stage">Building</span></button>
           </li>
           <li role="presentation">
             <button class="lab-tab" role="tab" aria-selected="false" data-panel="feedback">Feedback<span class="lab-stage">Thinking</span></button>
@@ -268,8 +268,8 @@
         <select id="lab-project-select" aria-label="Select a project or journal">
           <optgroup label="In progress">
             <option value="open-sky" selected>Open Sky (Testing)</option>
+            <option value="autonomous-vehicle">Riding with No Driver (Testing)</option>
             <option value="menstrual-cycle">Understanding Your Cycle (Building)</option>
-            <option value="autonomous-vehicle">Riding with No Driver (Building)</option>
             <option value="feedback">Feedback (Thinking)</option>
           </optgroup>
           <option value="library">Library</option>
@@ -283,21 +283,36 @@
           <h3 class="project-title" tabindex="-1">Library</h3>
           <p class="project-description">Projects I've finished, newest first.</p>
         </div>
+        <div class="journal-tools" id="library-tools" hidden>
+          <div class="journal-search">
+            <label for="library-search" class="sr-only">Search projects</label>
+            <input type="search" id="library-search" placeholder="Search by name, topic or tool" autocomplete="off">
+          </div>
+          <div class="journal-filters" role="group" aria-label="Filter by type">
+            <button type="button" class="journal-filter" data-type="all" aria-pressed="true">All projects</button>
+            <button type="button" class="journal-filter" data-type="award" aria-pressed="false">Award winners</button>
+            <button type="button" class="journal-filter" data-type="challenge" aria-pressed="false">Design challenges</button>
+            <button type="button" class="journal-filter" data-type="personal" aria-pressed="false">Personal projects</button>
+            <button type="button" class="journal-filter" data-type="graduate" aria-pressed="false">Graduate work</button>
+          </div>
+          <p class="journal-count" id="library-count" role="status" aria-live="polite"></p>
+        </div>
+        <p class="journal-empty" id="library-empty" hidden>No projects match that search. Try a different word, or choose All projects.</p>
         <div class="lab-library">
           <h4>2026</h4>
           <ul>
-            <li><a href="case-studies/are-we-still-going.html">Are We Still Going?</a><span>Winter driving stories, eLearning Designer's Academy challenge</span></li>
-            <li><a href="#embr">EMBR Medical Spa: Inquiry Intake</a><span>Sales discovery practice, eLearning Designer's Academy challenge</span></li>
-            <li><a href="case-studies/we-should-hang-out-soon.html">We Should Hang Out Soon</a><span>Behavioral-science course, iSpring contest award winner</span></li>
-            <li><a href="case-studies/gin.html">The Genus Gin</a><span>Field-journal course on gin, personal project</span></li>
+            <li data-type="challenge"><a href="case-studies/are-we-still-going.html">Are We Still Going?</a><span>Winter driving stories, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: HTML, Claude, Canva, Adobe Stock</span></li>
+            <li data-type="challenge"><a href="#embr">EMBR Medical Spa: Inquiry Intake</a><span>Sales discovery practice, eLearning Designer's Academy challenge</span><span class="lab-library-tools">Tools: Mindsmith, Claude</span></li>
+            <li data-type="award"><a href="case-studies/we-should-hang-out-soon.html">We Should Hang Out Soon</a><span>Behavioral-science course, iSpring contest award winner</span><span class="lab-library-tools">Tools: iSpring, Canva, GitHub</span></li>
+            <li data-type="personal"><a href="case-studies/gin.html">The Genus Gin</a><span>Field-journal course on gin, personal project</span><span class="lab-library-tools">Tools: Articulate Rise, iSpring, Claude, Canva, GitHub</span></li>
           </ul>
           <h4>2025</h4>
           <ul>
-            <li><a href="case-studies/ice-scream.html">Ice SCREAM Onboarding</a><span>Story-driven onboarding course, contest winner</span></li>
+            <li data-type="award"><a href="case-studies/ice-scream.html">Ice SCREAM Onboarding</a><span>Story-driven onboarding course, contest winner</span><span class="lab-library-tools">Tools: Parta, Canva</span></li>
           </ul>
           <h4>2024</h4>
           <ul>
-            <li><a href="case-studies/mindfulness.html">Mindfulness &amp; Stress Management in the Workplace</a><span>Workplace mindfulness course, graduate project</span></li>
+            <li data-type="graduate"><a href="case-studies/mindfulness.html">Mindfulness &amp; Stress Management in the Workplace</a><span>Workplace mindfulness course, graduate project</span><span class="lab-library-tools">Tools: Articulate Rise, Claude, ChatGPT, Canva</span></li>
           </ul>
         </div>
       </div>
@@ -338,7 +353,7 @@
         <div class="project-header">
           <div class="project-status">
             <span class="status-dot"></span>
-            <span class="status-text">BUILDING · DRAFT READY · SEPT 2026</span>
+            <span class="status-text">TESTING · SEPT 2026</span>
           </div>
           <h3 class="project-title">Riding with No Driver</h3>
           <p class="project-description">A course for anyone who's said "oh no, I can't do it" when autonomous vehicles come up. Because they're coming — sooner than later — and most of the reluctance I hear isn't really about the cars. It's about not knowing what's actually happening under the hood.</p>
@@ -785,6 +800,57 @@
     if (title && /^#(library|embr)$/.test(location.hash)) title.focus({ preventScroll: true });
   });
   openFromHash();
+})();
+</script>
+<script>
+// Library: search and filter the finished projects
+(function() {
+  var list = document.querySelector('.lab-library');
+  if (!list) return;
+  var tools = document.getElementById('library-tools');
+  var search = document.getElementById('library-search');
+  var filters = tools.querySelectorAll('.journal-filter');
+  var items = Array.prototype.slice.call(list.querySelectorAll('li'));
+  var years = Array.prototype.slice.call(list.querySelectorAll('h4'));
+  var countEl = document.getElementById('library-count');
+  var emptyEl = document.getElementById('library-empty');
+  var type = 'all';
+
+  tools.hidden = false;
+
+  // Each project can be found by its text, its year and its type
+  var searchText = items.map(function(item) {
+    var label = tools.querySelector('[data-type="' + item.getAttribute('data-type') + '"]').textContent;
+    var year = item.parentNode.previousElementSibling.textContent;
+    return (item.textContent + ' ' + label + ' ' + year).toLowerCase();
+  });
+
+  function apply() {
+    var words = search.value.trim().toLowerCase().split(/\s+/);
+    var shown = 0;
+    items.forEach(function(item, i) {
+      var okType = type === 'all' || item.getAttribute('data-type') === type;
+      var okText = words.every(function(word) { return searchText[i].indexOf(word) !== -1; });
+      item.hidden = !(okType && okText);
+      if (!item.hidden) shown++;
+    });
+    years.forEach(function(year) {
+      var group = year.nextElementSibling;
+      year.hidden = group.hidden = !group.querySelector('li:not([hidden])');
+    });
+    countEl.textContent = 'Showing ' + shown + ' of ' + items.length + ' projects';
+    emptyEl.hidden = shown !== 0;
+  }
+
+  search.addEventListener('input', apply);
+  filters.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      type = btn.getAttribute('data-type');
+      filters.forEach(function(b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  apply();
 })();
 </script>
 <script>

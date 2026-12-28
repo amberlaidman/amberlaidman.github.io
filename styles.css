@@ -1533,3 +1533,5 @@ h2.credit-band-heading {
 .lab-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 12px; font-size: 16px; font-weight: 500; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
 .lab-back:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
 .project-title:focus { outline: none; }
+.lab-library [hidden] { display: none; }
+.lab-library span.lab-library-tools { font-size: 15px; margin-top: 2px; }
