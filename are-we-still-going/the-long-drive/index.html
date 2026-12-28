@@ -412,6 +412,18 @@
 .fin .bye{margin:0 0 2rem}.fin .tellme h2{margin-bottom:.75rem}
 .fin #credits{margin-top:2rem}.fin #credits footer{border:0;padding:0;font-size:1.0625rem}.fin #credits p{margin:0}.fin .made{margin:2rem 0 0}.fin .made a{font-weight:400}
 .fin #credits p+p,.fin .made+.made{margin:.75rem 0 0}.fin #credits .why,.fin .made+.made+.more{margin:.75rem 0 0}
+  /* Computer: story moments use the width. Texts, searches, the lock screen and maps stay in a phone, because that is where they happen. */
+  @media (min-width:960px) and (min-height:600px){
+    .device.dark:not(.alert){width:min(46rem,calc(100vw - 3rem));height:min(52rem,calc(100vh - 3rem));border:1px solid #555;border-radius:1.5rem;box-shadow:none}
+    .device.dark:not(.alert,.title) .view{padding-left:2rem;padding-right:2rem}
+    .device.dark:not(.alert) .dock{padding:1rem 2rem 1.3rem}
+    .device.dark.title{width:min(72rem,calc(100vw - 3rem));height:min(44rem,calc(100vh - 3rem))}
+    .device.dark:not(.alert) .status{display:none}
+    .device.dark.kit{width:min(72rem,calc(100vw - 3rem));display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+    .kit .topbar{grid-column:1/-1}.kit .view{grid-column:1;grid-row:2;min-height:0}.device.dark.kit .dock{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;border-top:0;border-left:1px solid #555}
+    .title .view{padding:2.5rem 3rem;background:linear-gradient(90deg,rgba(12,28,51,.92) 20%,rgba(12,28,51,0) 75%),url(../stills/photo-title.jpg) 50% 52%/cover no-repeat #0c1c33}
+    .device.dark.title .dock{padding:1.2rem 3rem}.title .dock .btn{max-width:22rem}
+  }
 </style>
 </head>
 <body>
