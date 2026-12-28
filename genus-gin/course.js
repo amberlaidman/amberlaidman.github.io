@@ -77,7 +77,7 @@
     if (!pick) { fb.className = 'fb mid'; fb.textContent = 'Select an answer first.'; return; }
     const right = pick.value === f.dataset.answer;
     fb.className = 'fb' + (right ? '' : ' bad');
-    fb.innerHTML = $(right ? '.ok' : '.no', f).innerHTML;
+    if (right) fb.innerHTML = $('.ok', f).innerHTML; else fb.textContent = pick.dataset.no;
   }));
   $$('form.q input').forEach(i => i.addEventListener('change', () => { $('.fb', i.form).textContent = ''; }));
 
