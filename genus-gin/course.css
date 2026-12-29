@@ -275,3 +275,4 @@ body:has(.ask-btn:not([hidden])) .foot{padding-bottom:88px}
 .picks.one{grid-template-columns:1fr}@media(min-width:760px){.picks.one{grid-template-columns:repeat(3,1fr)}}
 [data-mode=dark] .serve{box-shadow:0 0 0 1px #4B5F56}
 .hero,.cover{margin-bottom:-1px}
+.more-styles{margin-top:28px;max-width:62ch}.more-styles p{margin:0}.dark .more-styles .h4{color:var(--gold)}
