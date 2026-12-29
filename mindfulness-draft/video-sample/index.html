@@ -17,10 +17,10 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#
 <h1>Stress in the Workplace</h1><p>Select a button to hear that voice. Both have the same words, pictures and sound.</p>
 <section><h2>Voice A</h2>
 <button type="button" class="play" data-v="a">Play Voice A</button><p class="say" id="say-a" role="status"></p>
-<video id="v-a" src="voice-a.mp4" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Stress in the Workplace with Voice A, 44 seconds" aria-describedby="shows"><track kind="captions" srclang="en" label="English" src="captions-a.vtt" default></video></section>
+<video id="v-a" src="stress-voice-a.mp4" controls playsinline preload="none" poster="poster.jpg" aria-label="Stress in the Workplace with Voice A, 44 seconds" aria-describedby="shows"><track kind="captions" srclang="en" label="English" src="captions-a.vtt" default></video></section>
 <section><h2>Voice B</h2>
 <button type="button" class="play" data-v="b">Play Voice B</button><p class="say" id="say-b" role="status"></p>
-<video id="v-b" src="voice-b.mp4" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Stress in the Workplace with Voice B, 44 seconds" aria-describedby="shows"><track kind="captions" srclang="en" label="English" src="captions-b.vtt" default></video></section>
+<video id="v-b" src="stress-voice-b.mp4" controls playsinline preload="none" poster="poster.jpg" aria-label="Stress in the Workplace with Voice B, 44 seconds" aria-describedby="shows"><track kind="captions" srclang="en" label="English" src="captions-b.vtt" default></video></section>
 <h2>What the video shows</h2><p id="shows">A painted flower stands on soft green hills. Each time a stressor is named, one green petal falls and the light dims a little. At the end, the light returns and the petals grow back.</p>
 <h2>Transcript</h2><p>Stress in the workplace.</p><p>Some of these may already be part of your work life, and others may be new to you.</p>
 <ul><li>Excessive workload</li><li>Lack of work life balance</li><li>Lack of manager support</li><li>Micro-management</li><li>Poor work environment</li><li>Job insecurity</li><li>Organizational changes</li><li>Not feeling heard</li><li>Lack of recognition</li><li>Unused skills</li></ul>
@@ -29,7 +29,7 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#
 {const all=[...document.querySelectorAll('video')];
 all.forEach(v=>{const k=v.id.slice(2),b=document.querySelector(`[data-v=${k}]`),say=document.getElementById('say-'+k),K=k.toUpperCase();
 const show=()=>{b.textContent=(v.paused?'Play':'Pause')+' Voice '+K};
-b.addEventListener('click',()=>{if(!v.paused){v.pause();return}v.muted=false;say.textContent='Starting…';const p=v.play();if(p)p.catch(e=>{say.textContent='The video could not start ('+e.name+').'})});
+b.addEventListener('click',()=>{if(!v.paused){v.pause();return}all.forEach(o=>o!==v&&o.pause());v.muted=false;say.textContent='Starting…';if(v.error)v.load();let again=1;const go=()=>{const p=v.play();if(p)p.catch(e=>{if(e.name==='AbortError')return;if(again--){v.load();go();return}say.textContent='The video could not start ('+e.name+(v.error?', code '+v.error.code:'')+'). Select the button to try again.'})};go()});
 v.addEventListener('play',()=>{all.forEach(o=>o!==v&&o.pause());show()});v.addEventListener('pause',()=>{show();say.textContent=''});
 v.addEventListener('playing',()=>{say.textContent=v.muted?'Playing, but the video is muted. Select the speaker on the video.':'Playing with sound on. If you hear nothing, turn up the volume while it plays and turn off Silent Mode.'});
 v.addEventListener('error',()=>{say.textContent='The video could not load (error '+(v.error?v.error.code:'unknown')+').'})})}
