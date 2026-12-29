@@ -154,7 +154,7 @@
 
   /* Search: looks through the course text on the page. Quiz, pour and scenario answers are left out so it can't give them away */
   const find = bySel('find'), findQ = bySel('find-q'), findN = bySel('find-n'), findR = bySel('find-r');
-  const SKIP = '.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.rights,.finish,.rate,.tell,.panel[hidden]:not([role]),.sr,svg,template,script';
+  const SKIP = '.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.rights,.finish,.rate,.tell,.panel[hidden]:not([role]),.sr,.mix,svg,template,script';
   const LIKE = [['gin and tonic', 'g&t'], ['genever', 'jenever'], ['vapor', 'vapour'], ['flavor', 'flavour'], ['color', 'colour']];
   const SMALL = new Set('a an and are between can do does for from how i in is it make made of on or the to what when which who why with'.split(' '));
   let units;
