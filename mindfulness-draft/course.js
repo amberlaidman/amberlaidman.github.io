@@ -374,14 +374,27 @@
 
   /* The course PDF, with the learner's own pages added at the back. It is put together in this browser, so the notes are never sent */
   const pdfBtn = bySel('pdf-btn'), pdfMine = bySel('pdf-mine'), pdfN = bySel('pdf-n');
-  function pdfAsk() { const n = order().length; pdfMine.closest('label').hidden = !n; bySel('pdf-count').textContent = n + ' saved'; }
+  /* What the learner chose or wrote inside the lessons, read from the page */
+  function wrote() {
+    const val = t => ({ q: tidy(t.labels[0].textContent.replace(/^\d/, '')), a: t.value.trim() }), has = xs => xs.filter(x => x.a), out = [];
+    const add = (at, name, items) => { if (items.length) out.push({ v: bySel(at).closest('.view'), name, items }); };
+    add('checkin', $('#checkin h3').textContent, $$('#checkin fieldset').filter(f => $(':checked', f)).map(f => ({ q: $('.t', f).textContent, a: $('span', $(':checked', f).parentElement).textContent })));
+    add('reflect', 'Reflection questions', has($$('#reflect textarea').map(val)));
+    add('b-note', 'Your Turn to Practice', has([{ q: $('#b-end h3').textContent, a: bySel('b-note').value.trim() }]));
+    add('journal', $('#journal .jh').textContent, has($$('#journal textarea').map(val)));
+    add('look', 'Reflection', has([{ q: $('#look legend').textContent, a: $$('#look :checked').map(i => i.nextElementSibling.textContent).join('\n') }]));
+    return out;
+  }
+  function pdfAsk() { const n = order().length + wrote().reduce((k, g) => k + g.items.length, 0); pdfMine.closest('label').hidden = bySel('pdf-own').hidden = !n; bySel('pdf-count').textContent = n + ' saved'; }
+  /* practice.js puts saved answers back after this file runs, so count again once the page has loaded */
+  if (pdfBtn) { window.addEventListener('load', pdfAsk); document.addEventListener('change', pdfAsk); }
   async function withNotes() {
     if (!window.PDFLib) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pdf-lib.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
     const { PDFDocument, PDFString, StandardFonts: F, rgb } = window.PDFLib, got = await fetch(pdfBtn.href);
     if (!got.ok) throw new Error('no pdf');
     const pdf = await PDFDocument.load(await got.arrayBuffer(), { updateMetadata: false });
     const head = await pdf.embedFont(F.TimesRoman), body = await pdf.embedFont(F.Helvetica), bold = await pdf.embedFont(F.HelveticaBold), ital = await pdf.embedFont(F.HelveticaOblique);
-    const can = new Set(body.getCharacterSet()), ink = rgb(.05, .12, .1), soft = rgb(.25, .31, .28), gold = rgb(.79, .66, .3);
+    const can = new Set(body.getCharacterSet()), ink = rgb(.05, .12, .1), soft = rgb(.25, .31, .28), gold = rgb(.45, .62, .56);
     let page, y, lost = false;
     const L = 64, W = 612 - 2 * L, turn = () => { page = pdf.addPage([612, 792]); y = 792 - 72; };
     const clean = t => [...t.normalize('NFC')].filter(c => { const o = c === '\n' || can.has(c.codePointAt(0)); if (!o) lost = true; return o; }).join('');
@@ -400,9 +413,19 @@
       y -= o.gap || 0;
     };
     const base = pdf.getPageCount();
-    turn(); put('My notes', head, 34, { gap: 6 }); put('Highlights and notes from ' + courseTitle, body, 12, { color: soft, gap: 14 });
-    let last = null;
-    order().forEach(({ x, c }) => {
+    const mine = wrote(), marked = order(); let last = null;
+    if (mine.length) {
+      turn(); put('What I wrote', head, 34, { gap: 6 }); put('My answers from ' + courseTitle, body, 12, { color: soft, gap: 14 });
+      mine.forEach(g => {
+        if (g.v !== last) { y -= 8; put(full(g.v), head, 20, { gap: 6, keep: 80 }); last = g.v; }
+        put(g.name, bold, 13, { color: soft, gap: 6, keep: 50 });
+        g.items.forEach(({ q, a }) => { put(q, bold, 11, { gap: 2, keep: 30 }); put(a, body, 12, { in: 14, rule: true, gap: 9 }); });
+        y -= 8;
+      });
+      last = null;
+    }
+    if (marked.length) { turn(); put('My notes', head, 34, { gap: 6 }); put('Highlights and notes from ' + courseTitle, body, 12, { color: soft, gap: 14 }); }
+    marked.forEach(({ x, c }) => {
       const v = c.closest('.view');
       if (v !== last) { y -= 8; put(full(v), head, 20, { gap: 6, keep: 80 }); last = v; }
       put(c.dataset.name, bold, 11, { color: soft, gap: 3, keep: 40 });
@@ -410,8 +433,8 @@
       if (x.t) put(x.t, body, 12, { gap: 6 });
       y -= 10;
     });
-    pdf.getPages().slice(base).forEach((g, i) => { g.drawText('My notes', { x: L, y: 34, size: 9, font: body, color: soft }); const t = 'Page ' + (base + i + 1); g.drawText(t, { x: 612 - L - body.widthOfTextAtSize(t, 9), y: 34, size: 9, font: body, color: soft });
-      const up = 'Back to contents', wide = bold.widthOfTextAtSize(up, 9.5), x = (612 - wide) / 2, olive = rgb(.42, .33, .08);
+    pdf.getPages().slice(base).forEach((g, i) => { g.drawText('My pages', { x: L, y: 34, size: 9, font: body, color: soft }); const t = 'Page ' + (base + i + 1); g.drawText(t, { x: 612 - L - body.widthOfTextAtSize(t, 9), y: 34, size: 9, font: body, color: soft });
+      const up = 'Back to contents', wide = bold.widthOfTextAtSize(up, 9.5), x = (612 - wide) / 2, olive = rgb(.17, .37, .31);
       g.drawText(up, { x, y: 34, size: 9.5, font: bold, color: olive }); g.drawRectangle({ x, y: 32.2, width: wide, height: .7, color: olive });
       g.node.addAnnot(pdf.context.register(pdf.context.obj({ Type: 'Annot', Subtype: 'Link', F: 4, Border: [0, 0, 0], Rect: [231, 4, 381, 56], Dest: [pdf.getPage(1).ref, 'XYZ', 0, 792, 0], Contents: PDFString.of(up) }))); });
     return { blob: new Blob([await pdf.save()], { type: 'application/pdf' }), lost };
@@ -419,12 +442,12 @@
   if (pdfBtn) pdfBtn.addEventListener('click', async e => {
     pdfN.textContent = ''; if (pdfMine.closest('label').hidden || !pdfMine.checked) return;
     e.preventDefault(); if (pdfBtn.getAttribute('aria-busy') === 'true') return;
-    pdfBtn.setAttribute('aria-busy', 'true'); pdfN.textContent = 'Adding your notes…';
+    pdfBtn.setAttribute('aria-busy', 'true'); pdfN.textContent = 'Adding what you wrote…';
     try {
       const { blob, lost } = await withNotes(), a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'mindfulness-with-my-notes.pdf'; a.textContent = 'Open it here if it didn’t download';
-      pdfN.textContent = 'Your PDF is ready, with your notes at the back.' + (lost ? ' A few characters, such as emoji, can’t be printed in it, so use Copy my notes to keep those.' : '') + ' '; pdfN.append(a); a.click();
-    } catch (err) { pdfN.textContent = 'Your notes couldn’t be added this time. Clear the check box to download the course without them, and use Copy my notes to keep them.'; }
+      a.href = URL.createObjectURL(blob); a.download = 'mindfulness-with-my-pages.pdf'; a.textContent = 'Open it here if it didn’t download';
+      pdfN.textContent = 'Your PDF is ready, with what you wrote at the back.' + (lost ? ' A few characters, such as emoji, can’t be printed in it, so copy those from the course to keep them.' : '') + ' '; pdfN.append(a); a.click();
+    } catch (err) { pdfN.textContent = 'What you wrote couldn’t be added this time. Clear the check box to download the course without it. Copy my journal and Copy my notes still work.'; }
     pdfBtn.removeAttribute('aria-busy');
   });
 
