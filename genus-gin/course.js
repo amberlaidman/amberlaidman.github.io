@@ -374,7 +374,7 @@
   function pdfAsk() { const n = order().length; pdfMine.closest('label').hidden = !n; bySel('pdf-count').textContent = n + ' saved'; }
   async function withNotes() {
     if (!window.PDFLib) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pdf-lib.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
-    const { PDFDocument, StandardFonts: F, rgb } = window.PDFLib, got = await fetch(pdfBtn.href);
+    const { PDFDocument, PDFString, StandardFonts: F, rgb } = window.PDFLib, got = await fetch(pdfBtn.href);
     if (!got.ok) throw new Error('no pdf');
     const pdf = await PDFDocument.load(await got.arrayBuffer(), { updateMetadata: false });
     const head = await pdf.embedFont(F.TimesRoman), body = await pdf.embedFont(F.Helvetica), bold = await pdf.embedFont(F.HelveticaBold), ital = await pdf.embedFont(F.HelveticaOblique);
@@ -407,7 +407,10 @@
       if (x.t) put(x.t, body, 12, { gap: 6 });
       y -= 10;
     });
-    pdf.getPages().slice(base).forEach((g, i) => { g.drawText('My notes', { x: L, y: 34, size: 9, font: body, color: soft }); const t = 'Page ' + (base + i + 1); g.drawText(t, { x: 612 - L - body.widthOfTextAtSize(t, 9), y: 34, size: 9, font: body, color: soft }); });
+    pdf.getPages().slice(base).forEach((g, i) => { g.drawText('My notes', { x: L, y: 34, size: 9, font: body, color: soft }); const t = 'Page ' + (base + i + 1); g.drawText(t, { x: 612 - L - body.widthOfTextAtSize(t, 9), y: 34, size: 9, font: body, color: soft });
+      const up = 'Back to contents', wide = bold.widthOfTextAtSize(up, 9.5), x = (612 - wide) / 2, olive = rgb(.42, .33, .08);
+      g.drawText(up, { x, y: 34, size: 9.5, font: bold, color: olive }); g.drawRectangle({ x, y: 32.2, width: wide, height: .7, color: olive });
+      g.node.addAnnot(pdf.context.register(pdf.context.obj({ Type: 'Annot', Subtype: 'Link', F: 4, Border: [0, 0, 0], Rect: [231, 4, 381, 56], Dest: [pdf.getPage(1).ref, 'XYZ', 0, 792, 0], Contents: PDFString.of(up) }))); });
     return { blob: new Blob([await pdf.save()], { type: 'application/pdf' }), lost };
   }
   pdfBtn.addEventListener('click', async e => {
