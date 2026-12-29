@@ -150,6 +150,7 @@
   $$('dialog:not(#note)').forEach(d => {
     $('.close', d).addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    if ($('.dlg-top', d)) d.addEventListener('scroll', () => d.classList.toggle('moved', d.scrollTop > 2), { passive: true });
   });
 
   /* Search: looks through the course text on the page. Quiz, pour and scenario answers are left out so it can't give them away */
