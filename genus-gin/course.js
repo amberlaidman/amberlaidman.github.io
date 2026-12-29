@@ -1,8 +1,18 @@
+/* From The Genus Gin, by Amber Laidman. https://amberlaidman.com/genus-gin/ */
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const bySel = id => document.getElementById(id);
+
+  /* If these files run on someone else's site, the page says it's a copy and points to the original.
+     Not shown on her own site, in the private preview, on a saved file, or on translated and archived pages. */
+  const host = location.hostname, HOME = 'https://amberlaidman.com/genus-gin/';
+  if (host && !/(^|\.)(amberlaidman\.com|amberlaidman\.github\.io|claude\.ai|claudeusercontent\.com|translate\.goog)$|^(localhost|127\.0\.0\.1|web\.archive\.org)$/.test(host)) {
+    const w = document.createElement('aside'); w.className = 'copied'; w.setAttribute('aria-label', 'About this copy');
+    w.innerHTML = '<p>This is a copy. The original course is by Amber Laidman, at <a href="' + HOME + '">amberlaidman.com/genus-gin</a>.</p>';
+    $('header.bar').before(w);
+  }
 
   /* Chapters: one on screen at a time, addressed by the link's hash */
   const views = $$('.view');
@@ -144,7 +154,7 @@
 
   /* Search: looks through the course text on the page. Quiz, pour and scenario answers are left out so it can't give them away */
   const find = bySel('find'), findQ = bySel('find-q'), findN = bySel('find-n'), findR = bySel('find-r');
-  const SKIP = '.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.finish,.rate,.tell,.panel[hidden]:not([role]),.sr,svg,template,script';
+  const SKIP = '.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.rights,.finish,.rate,.tell,.panel[hidden]:not([role]),.sr,svg,template,script';
   const LIKE = [['gin and tonic', 'g&t'], ['genever', 'jenever'], ['vapor', 'vapour'], ['flavor', 'flavour'], ['color', 'colour']];
   const SMALL = new Set('a an and are between can do does for from how i in is it make made of on or the to what when which who why with'.split(' '));
   let units;
@@ -229,7 +239,7 @@
 
   /* The pen: highlights a sentence or keeps a note. Everything stays in this browser, apart from the saved place */
   const penBtn = bySel('pen-btn'), penBar = bySel('pen-bar'), penSay = bySel('pen-say'), noteDlg = bySel('note'), noteQ = bySel('note-q'), notesDlg = bySel('notes'), notesR = bySel('notes-r'), notesN = bySel('notes-n');
-  const PKEY = KEY + '-notes', NOPEN = '.objectives>p,.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.finish,.rate,.tell,.ph,dialog,button,form,textarea,label,.label,.src,.sr,.tags,.status,figure,svg,[role=status]';
+  const PKEY = KEY + '-notes', NOPEN = '.objectives>p,.quiz,.pour,.stepper,.design,.cont,.pager,.sources,.rights,.finish,.rate,.tell,.ph,dialog,button,form,textarea,label,.label,.src,.sr,.tags,.status,figure,svg,[role=status]';
   let penNow = null, noteFor = null, noteBack = null, held = true;
   try { pens = JSON.parse(localStorage.getItem(PKEY) || '[]'); if (!Array.isArray(pens)) pens = []; } catch (err) { pens = []; }
   function keep() { try { localStorage.setItem(PKEY, JSON.stringify(pens)); held = true; } catch (err) { held = false; } }
