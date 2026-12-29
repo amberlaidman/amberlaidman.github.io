@@ -69,7 +69,7 @@
     $$('.subs a').forEach(l => { if (seen && l.hash === '#' + seen.id) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
   }
   function land(chunk) {
-    const h = $('h2, p', chunk);
+    const h = $('h2, p, blockquote', chunk);
     h.tabIndex = -1; h.focus({ preventScroll: true }); chunk.scrollIntoView({ block: 'start' });
   }
   function show(focus) {

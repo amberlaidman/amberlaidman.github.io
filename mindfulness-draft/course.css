@@ -303,3 +303,5 @@ h1:focus,h2:focus,h3:focus,main:focus,p:focus{outline:none}
 .srcs{margin:18px 0 0;max-width:62ch}.srcs a,.quote figcaption a{color:inherit;text-underline-offset:3px}
 /* the title picture thins out into the page, with no straight edge */
 .cover-pic,.bloom{-webkit-mask:linear-gradient(#000 72%,rgba(0,0,0,.55) 87%,transparent);mask:linear-gradient(#000 72%,rgba(0,0,0,.55) 87%,transparent)}
+/* phones held sideways: keep the picture, words and buttons on one screen */
+@media(max-height:480px) and (min-width:560px){.scan{grid-template-columns:auto minmax(0,1fr);gap:24px}.scan .pic svg{width:auto;height:calc(100svh - 84px);aspect-ratio:2/3}.words{min-height:7em}.breathe .stage svg{height:calc(100svh - 262px);width:auto;max-width:100%;margin:0 auto}.breathe .stage{padding-bottom:6px}.breathe .btns.mid{margin-top:10px}}
