@@ -301,3 +301,5 @@ h1:focus,h2:focus,h3:focus,main:focus,p:focus{outline:none}
 
 /* source lines, the same as Gin */
 .srcs{margin:18px 0 0;max-width:62ch}.srcs a,.quote figcaption a{color:inherit;text-underline-offset:3px}
+/* the title picture thins out into the page, with no straight edge */
+.cover-pic,.bloom{-webkit-mask:linear-gradient(#000 72%,rgba(0,0,0,.55) 87%,transparent);mask:linear-gradient(#000 72%,rgba(0,0,0,.55) 87%,transparent)}
