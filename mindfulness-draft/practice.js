@@ -182,9 +182,8 @@
     by('j-copy').addEventListener('click', async () => {
       if (!T.some(t => t.value.trim())) { say.textContent = 'There’s nothing to copy yet.'; return; }
       const text = 'Workplace stress journal\n\n' + T.map(t => t.labels[0].textContent.replace(/^\d/, '') + '\n' + (t.value.trim() || '(blank)')).join('\n\n');
-      try { await navigator.clipboard.writeText(text); say.textContent = 'Copied. You can paste it into an email or a note.'; } catch (err) { say.textContent = 'Copying didn’t work in this browser. Try Print or save as PDF.'; }
+      try { await navigator.clipboard.writeText(text); say.textContent = 'Copied. You can paste it into an email or a note.'; } catch (err) { say.textContent = 'Copying didn’t work in this browser. You can still add your journal to the course PDF at the end of the course.'; }
     });
-    by('j-print').addEventListener('click', () => { T.forEach(grow); if (preview) say.textContent = 'Printing is off in this private preview. It works on the finished course page.'; else print(); });
     clear.addEventListener('click', () => {
       clearTimeout(arm); 
       if (!clear.dataset.sure) { clear.dataset.sure = '1'; clear.textContent = 'Yes, clear everything'; say.textContent = 'This removes everything you wrote here. Select the button again to clear it.'; arm = setTimeout(() => { delete clear.dataset.sure; clear.textContent = 'Clear what I wrote'; say.textContent = ''; }, 8000); return; }

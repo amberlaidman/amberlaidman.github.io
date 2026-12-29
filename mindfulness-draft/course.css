@@ -292,3 +292,7 @@ h1:focus,h2:focus,h3:focus,main:focus,p:focus{outline:none}
 [data-mode=dark] .head::after{background-image:url(img/hill-phone-dark.webp)}@media(min-width:700px){[data-mode=dark] .head::after{background-image:url(img/hill-dark.webp)}}
 .head .wrap{position:relative;z-index:1}
 @media(max-height:480px) and (orientation:landscape){.head::after{display:none}}
+
+.takeaway{margin:26px auto 0;max-width:520px}.takeaway .opt{text-align:left;margin:0 0 10px;background:transparent;border-color:#A9BCB3;color:#fff}.takeaway .opt:hover{background:#1D4037}.takeaway .opt:has(:checked){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.takeaway .opt i{display:block;font-size:15px;font-style:normal;color:#DDE7E2}#pdf-own{font-size:15px;margin:0 0 18px;text-align:left}.takeaway .btn{background:var(--gold);color:#142A24}.takeaway .btn:hover{background:#F4D590}
+
+.takeaway .opt input#pdf-mine{accent-color:#F3D48B}
