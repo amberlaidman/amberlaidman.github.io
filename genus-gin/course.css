@@ -280,3 +280,4 @@ body:has(.ask-btn:not([hidden])) .foot{padding-bottom:88px}
 .takeaway .opt{text-align:left;margin-inline:auto}@media(max-width:480px){#how h2{font-size:24px;line-height:44px}#how .close{padding:0 14px}#how .dlg>p{clear:both;padding-top:6px}}
 .picks.one{grid-template-columns:1fr}@media(min-width:760px){.picks.one{grid-template-columns:repeat(3,1fr)}}
 [data-mode=dark] .serve{box-shadow:0 0 0 1px #4B5F56}
+.hero+.band,.cover+.band{margin-top:-1px}
