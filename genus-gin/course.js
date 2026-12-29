@@ -634,7 +634,7 @@
     out.hidden = false; out.scrollIntoView({ block: 'start' }); out.focus({ preventScroll: true });
   });
 
-  /* Chapter 5 What would you pour? */
+  /* Chapter 5 What would you recommend? */
   const pour = bySel('pour'), clients = $$('.client', pour), pdone = $('.pdone', pour);
   function goClient(i) {
     clients.forEach((c, k) => { c.hidden = k !== i; }); pdone.hidden = i < clients.length;

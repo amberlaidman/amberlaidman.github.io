@@ -181,7 +181,7 @@ dialog::backdrop{background:rgba(5,14,11,.78)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:720px){.journal h3 button{padding-top:42px}.styles>:last-child:nth-child(odd){grid-column:1/-1}}
 .journal svg{overflow:visible}
-/* what would you pour */
+/* what would you recommend */
 .pour{margin-top:52px}.client,.pdone{scroll-margin-top:84px}.client fieldset{border:0;margin:0;padding:0;min-width:0}.client legend{font-weight:600;padding:0;margin-bottom:10px}
 .client .says{font:italic 400 clamp(24px,3vw,29px)/1.35 var(--head);margin:0 0 20px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:8px}
 .client .tell{margin-top:20px}.client .next{margin-top:16px}.client .res .src{margin-top:12px}
