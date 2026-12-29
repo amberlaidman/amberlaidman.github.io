@@ -562,7 +562,7 @@
   $$('form.q input').forEach(i => i.addEventListener('change', () => { $('.fb', i.form).textContent = ''; }));
 
   /* Chapter 3 pH slider */
-  const stops = [[8, '#1A1A4A', '#1E2870', 'Blue-indigo'], [7.5, '#1C1A4E', '#253088', 'Deep indigo'], [7, '#201848', '#2E2880', 'Indigo'], [6.5, '#241640', '#3A2478', 'Indigo-violet'], [6, '#261445', '#441E78', 'Violet'], [5.5, '#281240', '#541870', 'Deep violet'], [5, '#2A1038', '#641460', 'Violet-purple'], [4.5, '#2C0E34', '#741050', 'Purple-rose'], [4, '#2E0C30', '#820E44', 'Rose-purple'], [3.5, '#300A28', '#900C38', 'Deep rose'], [3, '#320820', '#9A0A2E', 'Rose-magenta']];
+  const stops = [[8, '#1A1A4A', '#1E2870', 'Blue-indigo'], [7.5, '#1A1C4E', '#202C7E', 'Deep indigo'], [7, '#1A1E52', '#22308C', 'Indigo'], [6.5, '#1A2054', '#263596', 'Deep blue'], [6, '#1C2258', '#2A3AA0', 'Blue'], [5.5, '#221E54', '#3A329C', 'Blue-violet'], [5, '#261A50', '#4A2A96', 'Violet'], [4.5, '#2A1646', '#622388', 'Violet-purple'], [4, '#2E123C', '#7A1C78', 'Purple'], [3.5, '#320E30', '#901564', 'Rose-purple'], [3, '#340A26', '#A50E50', 'Rose-magenta']];
   const slider = bySel('ph-slider'), ph = bySel('ph');
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => 'rgb(' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t)).join(',') + ')';

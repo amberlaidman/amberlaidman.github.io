@@ -124,11 +124,11 @@ input[type=radio],input[type=checkbox]{width:24px;height:24px;margin:1px 0 0;fle
 .ph-read{position:absolute;inset:34% 0 auto;text-align:center;margin:0;line-height:1.2}.ph-read b{display:block;font:400 48px/1 var(--head)}.ph-read span{font-size:14px}.ph-read i{display:block;font:italic 19px var(--head)}
 .ph label{display:block;text-align:center;margin-top:12px}
 .ph input{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
-.ph input::-webkit-slider-runnable-track{height:10px;border-radius:5px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(90deg,#1E2870,#441E78,#9A0A2E)}
-.ph input::-moz-range-track{height:10px;border-radius:5px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(90deg,#1E2870,#441E78,#9A0A2E)}
+.ph input::-webkit-slider-runnable-track{height:10px;border-radius:5px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(90deg,#1E2870,#202C7E,#22308C,#263596,#2A3AA0,#3A329C,#4A2A96,#622388,#7A1C78,#901564,#A50E50)}
+.ph input::-moz-range-track{height:10px;border-radius:5px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(90deg,#1E2870,#202C7E,#22308C,#263596,#2A3AA0,#3A329C,#4A2A96,#622388,#7A1C78,#901564,#A50E50)}
 .ph input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--paper);border:3px solid var(--pink)}
 .ph input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--paper);border:3px solid var(--pink)}
-.ph-ends{display:flex;justify-content:space-between;font-size:15px;margin-bottom:20px}
+.ph-ends{display:flex;justify-content:space-between;font-size:15px;margin-bottom:12px}.ph-note{font-size:15px;line-height:1.5;margin:0 0 20px}
 /* styles + serves */
 .styles{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
 .scard{text-align:left;display:flex;flex-direction:column;background:var(--page);color:var(--ink);border:1px solid var(--page);border-radius:6px;padding:20px;font:inherit;cursor:pointer}
