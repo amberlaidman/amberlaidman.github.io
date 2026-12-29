@@ -8,7 +8,7 @@
   /* If these files run on someone else's site, the page says it's a copy and points to the original.
      Not shown on her own site, in the private preview, on a saved file, or on translated and archived pages. */
   const host = location.hostname, HOME = 'https://amberlaidman.com/genus-gin/';
-  if (host && !/(^|\.)(amberlaidman\.com|amberlaidman\.github\.io|claude\.ai|claudeusercontent\.com|translate\.goog)$|^(localhost|127\.0\.0\.1|web\.archive\.org)$/.test(host)) {
+  if (host && !$('meta[name="claude:search"]') && !/(^|\.)(amberlaidman\.com|amberlaidman\.github\.io|claude\.ai|claudeusercontent\.com|translate\.goog)$|^(localhost|127\.0\.0\.1|web\.archive\.org)$/.test(host)) {
     const w = document.createElement('aside'); w.className = 'copied'; w.setAttribute('aria-label', 'About this copy');
     w.innerHTML = '<p>This is a copy. The original course is by Amber Laidman, at <a href="' + HOME + '">amberlaidman.com/genus-gin</a>.</p>';
     $('header.bar').before(w);
