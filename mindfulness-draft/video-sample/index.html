@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stress in the Workplace: voice sample</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Didot;src:url(gfs-didot-latin-400-normal.woff2)}@font-face{font-family:Mulish;src:url(mulish-latin-400-normal.woff2)}@font-face{font-family:Mulish;font-weight:600;src:url(mulish-latin-600-normal.woff2)}
+:root{color-scheme:light;--bg:#DEE4E1;--ink:#142A24;--deep:#1D4037;--line:#3F7565}
+:root[data-theme=dark]{color-scheme:dark;--bg:#142A24;--ink:#E9EFEC;--deep:#F3D48B;--line:#8FB8A8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#142A24;--ink:#E9EFEC;--deep:#F3D48B;--line:#8FB8A8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mulish,sans-serif}
+main{max-width:960px;margin:auto;padding:28px 16px 56px}h1,h2{font:400 34px/1.15 Didot,serif;margin:0 0 8px}h2{font-size:25px;margin:34px 0 8px}p{margin:0 0 14px;max-width:66ch}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#1D4037}video::cue{font-size:90%;background:rgba(10,24,20,.88);color:#fff}
+fieldset{border:0;padding:0;margin:20px 0 16px}legend{font-weight:600;padding:0;margin-bottom:4px}label{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:28px;cursor:pointer}input{width:22px;height:22px;accent-color:var(--line)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}ul{margin:0 0 14px;padding-left:22px}
+</style></head><body><main>
+<h1>Stress in the Workplace</h1><p>Choose a voice, then select play. Both have the same words, pictures and sound.</p>
+<fieldset><legend>Voice</legend><label><input type="radio" name="v" value="a" checked>Voice A</label><label><input type="radio" name="v" value="b">Voice B</label></fieldset>
+<video id="vid" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Stress in the Workplace, 44 seconds" aria-describedby="shows"></video>
+<h2>What the video shows</h2><p id="shows">A painted flower stands on soft green hills. Each time a stressor is named, one green petal falls and the light dims a little. At the end, the light returns and the petals grow back.</p>
+<h2>Transcript</h2><p>Stress in the workplace.</p><p>Some of these may already be part of your work life, and others may be new to you.</p>
+<ul><li>Excessive workload</li><li>Lack of work life balance</li><li>Lack of manager support</li><li>Micro-management</li><li>Poor work environment</li><li>Job insecurity</li><li>Organizational changes</li><li>Not feeling heard</li><li>Lack of recognition</li><li>Unused skills</li></ul>
+<p>Notice which ones you recognize. You’ll come back to them in the check-in.</p>
+</main><script>
+{const v=document.getElementById('vid');
+const load=k=>{const on=v.textTracks[0]?v.textTracks[0].mode!=='disabled'&&v.textTracks[0].mode!=='hidden':true;v.pause();v.innerHTML='';const s=document.createElement('source');s.src='voice-'+k+'.mp4';s.type='video/mp4';const t=document.createElement('track');Object.assign(t,{kind:'captions',srclang:'en',label:'English',src:'captions-'+k+'.vtt',default:on});v.append(s,t);v.load();if(on)t.track.mode='showing'};
+document.querySelectorAll('[name=v]').forEach(r=>r.addEventListener('change',()=>load(r.value)));load(document.querySelector('[name=v]:checked').value)}
+</script></body></html>
