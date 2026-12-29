@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Two short videos: sample</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Didot;src:url(../gfs-didot-latin-400-normal.woff2)}@font-face{font-family:Mulish;src:url(../mulish-latin-400-normal.woff2)}@font-face{font-family:Mulish;font-weight:600;src:url(../mulish-latin-600-normal.woff2)}
+:root{color-scheme:light;--bg:#DEE4E1;--ink:#142A24;--deep:#1D4037;--line:#3F7565}
+:root[data-theme=dark]{color-scheme:dark;--bg:#142A24;--ink:#E9EFEC;--deep:#F3D48B;--line:#8FB8A8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#142A24;--ink:#E9EFEC;--deep:#F3D48B;--line:#8FB8A8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mulish,sans-serif}
+main{max-width:960px;margin:auto;padding:28px 16px 56px}h1,h2{font:400 34px/1.15 Didot,serif;margin:0 0 8px}h2{font-size:25px;margin:34px 0 8px}p{margin:0 0 14px;max-width:66ch}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#1D4037}video::cue{font-size:90%;background:rgba(10,24,20,.88);color:#fff}
+.play{font:600 18px Mulish,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:8px;background:#1D4037;color:#fff;cursor:pointer}.say{margin:8px 0 12px;min-height:1.6em}
+:root[data-theme=dark] .play{background:#F3D48B;color:#142A24}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .play{background:#F3D48B;color:#142A24}}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}section{margin:0 0 44px}h2+.play{margin-top:4px}h3{font:600 17px/1.4 Mulish,sans-serif;margin:20px 0 4px}ul{margin:0 0 14px;padding-left:22px}
+</style></head><body><main>
+<h1>Two short videos</h1><p>Both use Voice C, with captions and quiet sound.</p>
+<section><h2>Stress in the Workplace</h2>
+<button type="button" class="play" data-v="a" data-t="Stress in the Workplace">Play Stress in the Workplace</button><p class="say" id="say-a" role="status"></p>
+<video id="v-a" src="stress-in-the-workplace.mp4" controls playsinline preload="none" poster="stress-in-the-workplace.jpg" aria-label="Stress in the Workplace, 45 seconds" aria-describedby="shows-a"><track kind="captions" srclang="en" label="English" src="stress-in-the-workplace.vtt" default></video>
+<h3>What the video shows</h3><p id="shows-a">A painted flower stands on soft green hills. Each time a stressor is named, one green petal falls and the light dims a little. At the end, the light returns and the petals grow back.</p><h3>Transcript</h3><p>Stress in the workplace.</p><p>Some of these may already be part of your work life, and others may be new to you.</p>
+<ul><li>Excessive workload</li><li>Lack of work life balance</li><li>Lack of manager support</li><li>Micro-management</li><li>Poor work environment</li><li>Job insecurity</li><li>Organizational changes</li><li>Not feeling heard</li><li>Lack of recognition</li><li>Unused skills</li></ul>
+<p>Notice which ones you recognize. You’ll come back to them in the check-in.</p>
+</section>
+<section><h2>Stress Management: Mindfulness</h2>
+<button type="button" class="play" data-v="b" data-t="Stress Management: Mindfulness">Play Stress Management: Mindfulness</button><p class="say" id="say-b" role="status"></p>
+<video id="v-b" src="mindfulness.mp4" controls playsinline preload="none" poster="mindfulness.jpg" aria-label="Stress Management: Mindfulness, 54 seconds" aria-describedby="shows-b"><track kind="captions" srclang="en" label="English" src="mindfulness.vtt" default></video>
+<h3>What the video shows</h3><p id="shows-b">A painted flower stands on soft green hills. Four petals drift away and the light dims, and then the light returns as each petal comes back. The flower slowly opens on the breath in and closes a little on the breath out. Later, three more petals drift off, and each one returns to the flower.</p><h3>Transcript</h3><p>Stress management: mindfulness.</p><p>When work feels stressful, your mind may move from one thing to the next.</p><p>Mindfulness means noticing what is happening right now, in you and around you, without judging it.</p><p>To begin, find a comfortable position and bring your attention to your breath.</p><p>Breathe in. And breathe out.</p><p>Your mind will probably wander. When you notice it, come back to your breath.</p><p>Coming back is part of the practice, however often your mind wanders.</p><p>You can try it for yourself with the guided meditation in this lesson.</p></section>
+</main><script>
+{const all=[...document.querySelectorAll('video')];
+all.forEach(v=>{const k=v.id.slice(2),b=document.querySelector(`[data-v=${k}]`),say=document.getElementById('say-'+k),K=b.dataset.t;
+const show=()=>{b.textContent=(v.paused?'Play':'Pause')+' '+K};
+b.addEventListener('click',()=>{if(!v.paused){v.pause();return}all.forEach(o=>o!==v&&o.pause());v.muted=false;say.textContent='Starting…';if(v.error)v.load();let again=1;const go=()=>{const p=v.play();if(p)p.catch(e=>{if(e.name==='AbortError')return;if(again--){v.load();go();return}say.textContent='The video could not start ('+e.name+(v.error?', code '+v.error.code:'')+'). Select the button to try again.'})};go()});
+v.addEventListener('play',()=>{all.forEach(o=>o!==v&&o.pause());show()});v.addEventListener('pause',()=>{show();say.textContent=''});
+v.addEventListener('playing',()=>{say.textContent=v.muted?'Playing, but the video is muted. Select the speaker on the video.':'Playing with sound on. If you hear nothing, turn up the volume while it plays and turn off Silent Mode.'});
+v.addEventListener('error',()=>{say.textContent='The video could not load (error '+(v.error?v.error.code:'unknown')+').'})})}
+</script></body></html>
