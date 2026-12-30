@@ -50,6 +50,7 @@
       const h = $('h3', all[i]); h.tabIndex = -1; h.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 60) box.scrollIntoView({ block: 'start' });
     };
     prev.addEventListener('click', () => go(at - 1, true)); next.addEventListener('click', () => go(at + 1, true)); go(0);
+    box.addEventListener('spot', e => go(all.findIndex(s => s.contains(e.target))));
   });
 
   /* The stress check-in: no score. It lists what came up often, here and again beside the action plan */

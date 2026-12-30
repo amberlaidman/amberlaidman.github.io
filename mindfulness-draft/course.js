@@ -72,8 +72,10 @@
     const h = $('h2, p, blockquote', chunk);
     h.tabIndex = -1; h.focus({ preventScroll: true }); chunk.scrollIntoView({ block: 'start' });
   }
+  // #lesson-2-10-3 opens the third activity in that section, so the decision map can link to it
+  const ACT = 'form.q, form.checkin, fieldset.kinds, fieldset.look';
   function show(focus) {
-    const [, id, part] = location.hash.match(/^#(start|lesson-\d)(?:-(\d+))?$/) || [];
+    const [, id, part, act] = location.hash.match(/^#(start|lesson-\d)(?:-(\d+)(?:-(\d+))?)?$/) || [];
     const target = views.find(v => v.id === id) || views[0];
     const parts = $$('.chunk', target), at = Math.min(Math.max((+part || 1) - 1, 0), Math.max(parts.length - 1, 0));
     parts.slice(0, at + 1).forEach(p => p.classList.add('on'));
@@ -92,7 +94,14 @@
     if (n) place(target, part ? at : +target.dataset.at || 0);
     if (n === '4' && pdfBtn) pdfAsk();
     document.dispatchEvent(new CustomEvent('lesson', { detail: n }));
-    if (at) land(parts[at]);
+    if (at && act) {
+      const open = () => {
+        const spot = $$(ACT, parts[at])[act - 1]; if (!spot) return land(parts[at]);
+        spot.dispatchEvent(new Event('spot', { bubbles: true }));
+        const h = $('h3, legend', spot); h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.scrollMarginTop = '2rem'; h.scrollIntoView({ block: 'start' });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open, { once: true }); else open();
+    } else if (at) land(parts[at]);
     else if (focus) { window.scrollTo(0, 0); $('h1', target).focus({ preventScroll: true }); }
   }
   window.addEventListener('hashchange', () => { if (location.hash !== '#main') show(true); });
