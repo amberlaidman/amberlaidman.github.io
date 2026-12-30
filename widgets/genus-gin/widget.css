@@ -1,0 +1,13 @@
+/* From The Genus Gin, by Amber Laidman. https://amberlaidman.com/genus-gin/ */
+/* The look comes from genus-gin/course.css. This only fits one activity to a page of its own */
+html{scroll-padding:16px}
+.widget{min-height:100vh;padding:28px 0 36px;background:var(--page) url(../../genus-gin/img/paper.webp) center/cover}
+.widget.on-dark{background:var(--green)}.widget.on-pea{background:var(--indigo)}
+.widget>.wrap{position:relative;padding:0 24px;background:none}
+.widget>.wrap::before,.widget>.wrap::after{display:none}
+.widget h1+h2,.widget h1+div h2:first-of-type{margin-top:0}
+.widget .ph{margin-top:0;border:0;padding:0;box-shadow:0 0 0 200vmax var(--bg,#1A1A4A)}
+.widget .panel.reflect,.widget .author{margin:0;border:0;padding:0;background:none}
+.author h2.h4{margin:24px 0 8px}.author .ahead h2.h4{margin:0;color:var(--ink);font:400 26px/1.2 var(--head)}
+.widget dialog{overscroll-behavior:auto}
+@media(max-width:480px){.widget{padding:20px 0 28px}.widget>.wrap{padding:0 16px}}
