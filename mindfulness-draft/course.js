@@ -578,7 +578,7 @@
     const pick = $('input:checked', f), fb = $('.fb', f);
     if (!pick) { fb.className = 'fb mid'; fb.textContent = 'Select an answer first.'; return; }
     fb.className = 'fb' + (pick.value === f.dataset.answer ? '' : ' mid');
-    fb.innerHTML = $('template[data-for="' + pick.value + '"]', f).innerHTML;
+    fb.innerHTML = $('template[data-for="' + pick.value + '"]', f).innerHTML.replace('<p>', '<p><b>' + (pick.value === f.dataset.answer ? 'That’s the one.' : 'Not the best fit here.') + '</b> ');
   }));
   $$('form.q input').forEach(i => i.addEventListener('change', () => { $('.fb', i.form).textContent = ''; }));
 
