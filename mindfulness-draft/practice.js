@@ -30,17 +30,6 @@
     });
   });
 
-  /* Videos load only when someone selects play, so YouTube isn't contacted before that */
-  const preview = !!$('meta[name="claude:search"]');
-  if (preview) $$('.video[data-video] .vcap').forEach(c => { const n = document.createElement('p'); n.append('Claude’s private preview blocks video players, so here you can only '); const a = document.createElement('a'); a.href = 'https://www.youtube.com/watch?v=' + c.closest('.video').dataset.video; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'open it on YouTube (new tab)'; n.append(a, '. On the course page it plays right here.'); c.append(n); });
-  $$('.video[data-video]').forEach(v => $('.vplay', v).addEventListener('click', e => {
-    const id = v.dataset.video;
-    if (preview) { $('.vcap a', v).click(); return; }
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0'; f.title = $('h3', v).textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    e.currentTarget.replaceWith(f); v.classList.add('on'); f.focus();
-  }));
-
   /* Our own videos play in place, one at a time, and stop when their section is closed */
   $$('.film').forEach(f => {
     const v = $('video', f), b = $('.vplay', f), say = $('.vsay', f); let again = true; v.controls = false;
