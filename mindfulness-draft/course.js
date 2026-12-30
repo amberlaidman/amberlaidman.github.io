@@ -157,7 +157,7 @@
 
   /* Search: looks through the course text on the page. Quiz, pour and scenario answers are left out so it can't give them away */
   const find = bySel('find'), findQ = bySel('find-q'), findN = bySel('find-n'), findR = bySel('find-r');
-  const SKIP = '.q,.checkin,#check-out,.sort,.breathe,.scan,.s-list,.steps,.journal,.look,.recall,.video,.audio,.cont,.pager,.rights,.fin,.sr,svg,template,script';
+  const SKIP = '.q,.checkin,#check-out,.sort,.breathe,.scan,.s-list,.steps,.own,.journal,.look,.recall,.video,.audio,.cont,.pager,.rights,.fin,.sr,svg,template,script';
   const LIKE = [['stress management', 'managing stress'], ['self-compassion', 'self compassion'], ['work life', 'work-life'], ['4-7-8', '478']];
   const SMALL = new Set('a an and are between can do does for from how i in is it make made of on or the to what when which who why with'.split(' '));
   let units;
@@ -242,7 +242,7 @@
 
   /* The pen: highlights a sentence or keeps a note. Everything stays in this browser, apart from the saved place */
   const penBtn = bySel('pen-btn'), penBar = bySel('pen-bar'), penSay = bySel('pen-say'), noteDlg = bySel('note'), noteQ = bySel('note-q'), notesDlg = bySel('notes'), notesR = bySel('notes-r'), notesN = bySel('notes-n');
-  const PKEY = KEY + '-notes', NOPEN = '.q,.checkin,#check-out,.sort,.breathe,.scan,.s-list,.steps,.journal,.look,.recall,.video,.audio,.cont,.pager,.rights,.fin,.sr,svg,template,script,.objectives>p,dialog,button,form,textarea,label,.label,.src,.status,figure,.do>b,[role=status]';
+  const PKEY = KEY + '-notes', NOPEN = '.q,.checkin,#check-out,.sort,.breathe,.scan,.s-list,.steps,.own,.journal,.look,.recall,.video,.audio,.cont,.pager,.rights,.fin,.sr,svg,template,script,.objectives>p,dialog,button,form,textarea,label,.label,.src,.status,figure,.do>b,[role=status]';
   let penNow = null, noteFor = null, noteBack = null, held = true;
   try { pens = JSON.parse(localStorage.getItem(PKEY) || '[]'); if (!Array.isArray(pens)) pens = []; } catch (err) { pens = []; }
   function keep() { try { localStorage.setItem(PKEY, JSON.stringify(pens)); held = true; } catch (err) { held = false; } }
@@ -379,6 +379,7 @@
     const val = t => ({ q: tidy(t.labels[0].textContent.replace(/^\d/, '')), a: t.value.trim() }), has = xs => xs.filter(x => x.a), out = [];
     const add = (at, name, items) => { if (items.length) out.push({ v: bySel(at).closest('.view'), name, items }); };
     add('checkin', $('#checkin h3').textContent, $$('#checkin fieldset').filter(f => $(':checked', f)).map(f => ({ q: $('.t', f).textContent, a: $('span', $(':checked', f).parentElement).textContent })));
+    add('own', 'Key terms', has([val(bySel('own-t'))]));
     add('reflect', 'Reflection questions', has($$('#reflect textarea').map(val)));
     add('b-note', 'Your Turn to Practice', has([{ q: $('#b-end h3').textContent, a: bySel('b-note').value.trim() }]));
     add('journal', $('#journal .jh').textContent, has($$('#journal textarea').map(val)));
