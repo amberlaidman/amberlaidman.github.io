@@ -316,3 +316,4 @@ h1:focus,h2:focus,h3:focus,main:focus,p:focus{outline:none}
 
 .own{margin:34px 0 0}.own h3{margin:0 0 12px}
 .gcheck{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:16px 0 0;min-width:0}.gcheck legend{float:left;width:100%;padding:0;margin:0 0 4px;font:400 20px/1.35 var(--head)}.gcheck legend+*{clear:both}.board .gcheck p{margin:0 0 6px}.board .gcheck label{align-items:flex-start}
+.support{margin:26px 0 0;padding:2px 0 2px 18px;border-left:4px solid var(--olive)}
