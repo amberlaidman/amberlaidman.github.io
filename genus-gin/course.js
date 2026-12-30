@@ -232,7 +232,10 @@
     list.hidden = terms.every(t => t.hidden);
     findN.textContent = !hits.length ? 'Nothing in the course matches “' + q + '”. Try another word.' : hits.length > 12 ? 'Showing the first 12 of ' + hits.length + ' results.' : hits.length + (hits.length === 1 ? ' result.' : ' results.');
   }
-  bySel('find-btn').addEventListener('click', () => { closeMenu(); find.showModal(); find.scrollTop = 0; findQ.focus(); findQ.select(); });
+  bySel('find-btn').addEventListener('click', () => { closeMenu(); find.showModal(); find.scrollTop = 0;
+    /* On a touch screen the keyboard waits until someone selects the box */
+    if (matchMedia('(pointer: coarse)').matches) { const t = bySel('find-t'); t.tabIndex = -1; t.focus({ preventScroll: true }); return; }
+    findQ.focus(); findQ.select(); });
   find.addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body && !$('dialog[open]')) menuBtn.focus({ preventScroll: true }); }));
   findQ.addEventListener('input', search);
   findQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('button', findR); if (f) f.focus(); } });
