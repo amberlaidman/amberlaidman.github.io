@@ -313,3 +313,5 @@ h1:focus,h2:focus,h3:focus,main:focus,p:focus{outline:none}
 @media(max-height:300px){#ask .dlg{display:block;overflow-y:auto}.ask-log{overflow:visible}.ask-top{position:static}}
 /* high contrast modes: a selected answer keeps a clear mark */
 @media(forced-colors:active){.scale5 label:has(:checked){outline:3px solid Highlight;outline-offset:-4px}.opt:has(:checked){outline:2px solid Highlight}[role=tab][aria-selected=true]{outline:3px solid Highlight;outline-offset:-4px}.fb:not(:empty){border:1px solid}}
+
+.own{margin:34px 0 0}.own h3{margin:0 0 12px}
