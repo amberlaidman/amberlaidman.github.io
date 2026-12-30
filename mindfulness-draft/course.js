@@ -382,7 +382,7 @@
     add('own', 'Key terms', has([val(bySel('own-t'))]));
     add('reflect', 'Reflection questions', has($$('#reflect textarea').map(val)));
     add('b-note', 'Your Turn to Practice', has([{ q: $('#b-end h3').textContent, a: bySel('b-note').value.trim() }]));
-    add('journal', $('#journal .jh').textContent, has($$('#journal textarea').map(val)));
+    add('journal', $('#journal .jh').textContent, has([...$$('#journal textarea').map(val), { q: 'I checked my goal', a: $$('#gcheck :checked').map(i => i.nextElementSibling.textContent).join('\n') }]));
     add('look', 'Reflection', has([{ q: $('#look legend').textContent, a: $$('#look :checked').map(i => i.nextElementSibling.textContent).join('\n') }]));
     return out;
   }

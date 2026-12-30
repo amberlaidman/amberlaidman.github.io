@@ -188,6 +188,8 @@
   /* The workplace stress journal */
   {
     const T = $$('#journal textarea'), say = by('j-say'), clear = by('j-clear'); let arm = 0;
+    const G = $$('#gcheck input'); if (!Array.isArray(mine.gcheck)) mine.gcheck = [];
+    G.forEach(b => { b.checked = mine.gcheck.includes(b.value); b.addEventListener('change', () => { mine.gcheck = G.filter(x => x.checked).map(x => x.value); keep(); say.textContent = ''; }); });
     T.forEach(t => t.addEventListener('input', () => { say.textContent = ''; }));
     by('j-copy').addEventListener('click', async () => {
       if (!T.some(t => t.value.trim())) { say.textContent = 'There’s nothing to copy yet.'; return; }
@@ -197,7 +199,7 @@
     clear.addEventListener('click', () => {
       clearTimeout(arm); 
       if (!clear.dataset.sure) { clear.dataset.sure = '1'; clear.textContent = 'Yes, clear everything'; say.textContent = 'This removes everything you wrote here. Select the button again to clear it.'; arm = setTimeout(() => { delete clear.dataset.sure; clear.textContent = 'Clear what I wrote'; say.textContent = ''; }, 8000); return; }
-      delete clear.dataset.sure; T.forEach(t => { t.value = ''; delete mine[t.dataset.keep]; grow(t); }); T.forEach(t => t.dispatchEvent(new Event('wipe'))); keep(); clear.textContent = 'Clear what I wrote'; say.textContent = 'Your journal is clear.';
+      delete clear.dataset.sure; G.forEach(b => { b.checked = false; }); mine.gcheck = []; T.forEach(t => { t.value = ''; delete mine[t.dataset.keep]; grow(t); }); T.forEach(t => t.dispatchEvent(new Event('wipe'))); keep(); clear.textContent = 'Clear what I wrote'; say.textContent = 'Your journal is clear.';
     });
   }
 
