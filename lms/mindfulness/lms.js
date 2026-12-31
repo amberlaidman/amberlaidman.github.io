@@ -58,10 +58,14 @@
   }
   const mineBox = readBox(), theirs = on ? fromLms() : null;
   let state = blank(), here = (mineBox && mineBox.here) || {}, dirty = false, lastTry = true;
+  /* An empty record after an earlier save here means the LMS started this learner over: their notes and writing come back, but not finished lessons */
+  let saved = !!theirs; const again = on && !get('cmi.suspend_data') && /^(unknown|not attempted)?$/.test(get(F.status)) && mineBox && mineBox.state && (mineBox.saved || !mineBox.dirty);
+  if (!again && on && mineBox && mineBox.saved) saved = true;
+  if (again) mineBox.state = Object.assign(blank(), { n: mineBox.state.n || [], m: mineBox.state.m || {} });
   if (mineBox && mineBox.state && (!on || mineBox.dirty || !theirs)) { state = theirs ? join(theirs, mineBox.state) : mineBox.state; dirty = on; }
   else if (theirs) state = theirs;
 
-  function keepHere() { try { window[box].setItem(BOX, JSON.stringify({ state, here, dirty })); return true; } catch (e) { return false; } }
+  function keepHere() { try { window[box].setItem(BOX, JSON.stringify({ state, here, dirty, saved: on && saved })); return true; } catch (e) { return false; } }
 
   /* Everything that fits goes to the LMS: the place first, then writing, then notes, then plain highlights */
   function wrapUp() {
@@ -82,12 +86,12 @@
     clearTimeout(wait); wait = 0; if (!on || ended) return;
     const w = wrapUp(), sent = put('cmi.suspend_data', w.text), back = sent && get('cmi.suspend_data') === w.text;
     if (real) put(F.time, clock());
-    if (FAR) { keepHere(); return FAR.save(good => { if (!wait) dirty = !(good && w.all); keepHere(); notice(!good ? 'fail' : !w.all ? 'full' : ''); }); }
+    if (FAR) { keepHere(); return FAR.save(good => { if (good) saved = true; if (!wait) dirty = !(good && w.all); keepHere(); notice(!good ? 'fail' : !w.all ? 'full' : ''); }); }
     const safe = ok(call('commit', ''));
-    dirty = !(w.all && back && safe); keepHere();
+    if (back && safe) saved = true; dirty = !(w.all && back && safe); keepHere();
     notice(!(back && safe) ? 'fail' : !w.all ? 'full' : '');
   }
-  const soon = () => { dirty = true; const saved = keepHere(); lastTry = saved || on; clearTimeout(wait); if (FAR) put('cmi.suspend_data', wrapUp().text);   /* hand it over right away, in case the window closes */
+  const soon = () => { dirty = true; const kept = keepHere(); lastTry = kept || on; clearTimeout(wait); if (FAR) put('cmi.suspend_data', wrapUp().text);   /* hand it over right away, in case the window closes */
     wait = setTimeout(send, 1500); if (!lastTry) throw new Error('Nothing could be saved'); };
   function finished() {
     const d = (state.p && state.p.done) || [];
