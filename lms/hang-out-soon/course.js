@@ -435,6 +435,8 @@
       y -= o.gap || 0;
     };
     const base = pdf.getPageCount();
+    /* the date in the PDF's own version code, so these pages always match the rest of the file */
+    const day = /-(\d{4})(\d\d)(\d\d)-/.exec(pdf.getKeywords() || ''), asOf = day ? 'As of ' + new Date(Date.UTC(day[1], day[2] - 1, day[3])).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }) : '';
     const mine = wrote(), marked = order(); let last = null;
     if (mine.length) {
       turn(); put('What I wrote', head, 34, { gap: 6 }); put('My answers from ' + courseTitle, body, 12, { color: soft, gap: 14 });
@@ -455,7 +457,7 @@
       if (x.t) put(x.t, body, 12, { gap: 6 });
       y -= 10;
     });
-    pdf.getPages().slice(base).forEach((g, i) => { g.drawText('My pages', { x: L, y: 34, size: 9, font: body, color: soft }); const t = 'Page ' + (base + i + 1); g.drawText(t, { x: 612 - L - body.widthOfTextAtSize(t, 9), y: 34, size: 9, font: body, color: soft });
+    pdf.getPages().slice(base).forEach((g, i) => { g.drawText('My pages', { x: L, y: 34, size: 9, font: body, color: soft }); const t = 'Page ' + (base + i + 1); g.drawText(t, { x: 612 - L - body.widthOfTextAtSize(t, 9), y: 34, size: 9, font: body, color: soft }); if (asOf) g.drawText(asOf, { x: 612 - L - body.widthOfTextAtSize(asOf, 9), y: 22.5, size: 9, font: body, color: soft });
       const up = 'Back to contents', wide = bold.widthOfTextAtSize(up, 9.5), x = (612 - wide) / 2, olive = rgb(.29, .41, .27);
       g.drawText(up, { x, y: 34, size: 9.5, font: bold, color: olive }); g.drawRectangle({ x, y: 32.2, width: wide, height: .7, color: olive });
       g.node.addAnnot(pdf.context.register(pdf.context.obj({ Type: 'Annot', Subtype: 'Link', F: 4, Border: [0, 0, 0], Rect: [231, 4, 381, 56], Dest: [pdf.getPage(1).ref, 'XYZ', 0, 792, 0], Contents: PDFString.of(up) }))); });
