@@ -1,0 +1,5 @@
+.lms-note{background:#E8D08A;color:#0D1F1A;padding:12px 20px;font-size:16px;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center}
+.lms-note[hidden]{display:none}
+.lms-note p{margin:0;max-width:75ch;color:inherit}
+.lms-note button{font:inherit;color:inherit;background:none;border:1px solid currentColor;border-radius:6px;min-height:44px;padding:8px 18px;cursor:pointer}
+.lms-note button:focus-visible{outline:3px solid #0D1F1A;outline-offset:2px}
