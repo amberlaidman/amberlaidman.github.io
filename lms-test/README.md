@@ -1,0 +1,5 @@
+© 2026 Amber Laidman. All rights reserved. This folder holds the files for my test LMS, a player and dashboard for my own courses. You're welcome to look around, but there is no license to copy, change or reuse the text, designs or course content without my written permission. Fonts and code libraries made by other people keep their own licenses. You can reach me through amberlaidman.com.
+
+This copy of the Mindfulness course (folder "course") has knowledge check answers turned on (sendAnswers: true in course/settings.js), so the dashboard can show them. The player keeps results in the browser only, and records no names.
+
+Admin test build (admin.html): Content and Reports screens. Everything is kept in this browser only; the player follows Published, Unpublished and Archived in this browser only (people with saved progress can still finish) and does not read codes or groups yet. Fonts: Fraunces, Space Grotesk and Atkinson Hyperlegible (fonts folder), each under the SIL Open Font License, with the license text beside them. QR code maker: qrcode-generator by Kazuhiko Arase, MIT license (vendor folder).

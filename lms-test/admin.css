@@ -1,0 +1,77 @@
+/* © 2026 Amber Laidman. All rights reserved. Fonts: Fraunces and Space Grotesk, SIL Open Font License (see fonts folder). */
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk.ttf) format("truetype");font-weight:300 700;font-display:swap}
+:root{--cream:#f5f1e8;--teal:#2e5461;--mint:#c7e0d0;--ink:#1e2a2e;--soft:#46606a;--butter:#f6e3a8;--line:#d5e1d0;--mid:#7fa896;--card:#fff;--warn:#8a3200}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:1.0625rem/1.55 "Space Grotesk",system-ui,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.skip{position:absolute;left:8px;top:-300px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:30}.skip:focus{top:8px}
+.top{background:var(--cream);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.brand{display:flex;align-items:center;gap:12px}.brand h1{font:500 1.5rem/1.2 Fraunces,Georgia,serif;margin:0}
+.tag{background:var(--mint);color:#1f3b44;padding:2px 12px;border-radius:14px;font-size:.875rem}
+nav{margin-left:auto;display:flex;gap:6px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:9px 20px;min-height:44px;border-radius:24px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--teal);color:#fff}
+.plain-link{color:var(--soft);font-size:.9375rem}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,#main:focus-visible{outline:3px solid #1b3fa0;outline-offset:2px}
+#msg{padding:0 24px;min-height:0;color:#1f3b44}#msg:not(:empty){background:var(--mint);padding:10px 24px;border-bottom:1px solid var(--line)}
+main{flex:1;padding:22px 24px 34px;max-width:1100px;width:100%;margin:0 auto}main:focus{outline:none}
+h2{font:500 2rem/1.2 Fraunces,Georgia,serif;margin:0 0 14px}
+.crumb{font-size:.9375rem;color:var(--soft);margin-bottom:4px}.crumb a{color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.filters label{position:absolute;left:-9999px}
+.filters input,.filters select,.field input,.field select{font:inherit;border:2px solid var(--mid);border-radius:24px;background:#fff;color:var(--ink);padding:8px 16px;min-height:44px}
+.hint,.sm{font-size:.9375rem;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:.875rem;color:var(--soft);padding:8px 10px;border-bottom:2px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.b{display:inline-block;padding:2px 12px;border-radius:14px;font-size:.875rem;white-space:nowrap}.pub{background:var(--mint);color:#1f3b44}.unp{background:var(--butter);color:#4a3a05}.arc{background:#e6e2d6;color:#3b4348}.on{background:var(--mint);color:#1f3b44}.off{background:#e6e2d6;color:#3b4348}
+.btn{font:600 1rem "Space Grotesk",Arial,sans-serif;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:24px;padding:8px 20px;min-height:44px;cursor:pointer}
+.btn.g{background:#fff;color:var(--ink);border-color:var(--mid)}.btn.danger{background:var(--warn);border-color:var(--warn)}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.acts{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.assign-row td{background:var(--cream);padding:10px 16px}.assign-row h3{margin:0 0 6px;font-size:.9375rem;color:var(--soft)}
+.arow{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:6px 0}.arow .name{font-weight:600;min-width:10rem}
+.menu{position:relative;display:inline-block}
+.menu .pop{position:absolute;right:0;top:calc(100% + 6px);width:290px;background:#fff;border:1px solid var(--mid);border-radius:16px;padding:6px;box-shadow:0 8px 24px rgba(30,42,46,.2);z-index:20;text-align:left}
+.menu .pop[hidden]{display:none}
+.menu .pop button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--ink)}
+.menu .pop button:hover,.menu .pop button:focus-visible{background:var(--mint)}
+.menu .pop button small{display:block;color:var(--soft);font-size:.8125rem}
+.menu .pop button[disabled]{color:#767676;cursor:not-allowed}.menu .pop button[disabled]:hover{background:none}
+.menu .pop .del{color:var(--warn);font-weight:700}
+.field{margin:0 0 14px}.field label{display:block;font-weight:600;margin-bottom:4px}.field input{width:100%;max-width:26rem;border-radius:12px}
+.row{display:flex;flex-wrap:wrap;gap:16px}.row .card{flex:1 1 220px}
+.big{font:500 2.5rem/1.1 Fraunces,Georgia,serif}
+.codebig{font:500 2.25rem/1.2 Fraunces,Georgia,serif;margin:2px 0 10px;letter-spacing:.02em}
+.linkbox{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.linkbox input{flex:1 1 18rem;max-width:none;border-radius:12px;font-size:.9375rem}
+.created{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}.created .qr{background:#fff;border:1px solid var(--mint);border-radius:12px;padding:10px;display:inline-block}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-bottom:16px}
+.q .qt{margin:0 0 4px;font-weight:700}.q .qn{font-size:.875rem;color:var(--soft);margin:0 0 8px}
+.bar{display:flex;align-items:center;gap:12px;margin:9px 0}.bar .lab{flex:0 0 46%}.bar .tr{flex:1;height:20px;background:var(--mint);border-radius:10px;overflow:hidden}.bar .fl{display:block;height:20px;background:var(--mid);border-radius:10px}.bar.ok .fl{background:var(--teal)}.bar .n{flex:0 0 5.5rem;text-align:right;color:var(--soft)}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.note{background:var(--butter);color:#4a3a05;border-radius:14px;padding:10px 16px;margin:0 0 16px;font-size:.9375rem}
+dialog{border:2px solid var(--warn);border-radius:22px;padding:24px 28px;max-width:34rem;width:calc(100% - 32px);color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(245,241,232,.75)}dialog h2{font-size:1.5rem}dialog .acts{justify-content:flex-start;margin-top:14px}
+dialog.plain{border-color:var(--mid)}
+footer{padding:12px 24px;font-size:.875rem;color:var(--soft);border-top:1px solid var(--line)}
+@media (max-width:700px){.top{padding:10px 14px}nav{margin-left:0;width:100%}main{padding:16px 14px}.tbl-wrap{overflow-x:auto}.bar{flex-wrap:wrap}.bar .lab{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+select{max-width:100%}.filters select,.field select{appearance:none;-webkit-appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%232e5461' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center}.row .card{min-width:0}.row select{width:100%}
+
+tbody th.rn{font-size:1.0625rem;font-weight:700;color:var(--ink);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}tr:last-child th.rn{border-bottom:0}
+.arow .menu .pop{right:auto;left:0}
+td .acts{flex-wrap:nowrap;white-space:nowrap}td:last-child{width:1%;white-space:nowrap}
+
+
+@media (max-width:1000px){
+.tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap th,.tbl-wrap td{display:block;width:auto}
+.tbl-wrap thead{position:absolute;left:-9999px}
+.tbl-wrap tr{border-bottom:2px solid var(--line);padding:10px 0}.tbl-wrap tr:last-child{border-bottom:0}
+.tbl-wrap tbody th.rn{border:0;padding:4px 0}
+.tbl-wrap td{border:0;padding:4px 0;display:flex;gap:10px}
+.tbl-wrap td[data-label]::before{content:attr(data-label);flex:0 0 6rem;color:var(--soft);font-size:.9375rem}
+.tbl-wrap td:last-child{width:auto;white-space:normal}
+.tbl-wrap td .acts{flex-wrap:wrap;justify-content:flex-start}
+.tbl-wrap tr.assign-row{border-bottom:0;padding:0}.tbl-wrap .assign-row td{display:block;padding:10px 12px;border-radius:14px}
+}

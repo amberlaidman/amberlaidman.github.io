@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="mindfulness_2004" version="1.0" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3" xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3" xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3" xmlns:imsss="http://www.imsglobal.org/xsd/imsss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd http://www.adlnet.org/xsd/adlseq_v1p3 adlseq_v1p3.xsd http://www.adlnet.org/xsd/adlnav_v1p3 adlnav_v1p3.xsd http://www.imsglobal.org/xsd/imsss imsss_v1p0.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 3rd Edition</schemaversion>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Mindfulness &amp; Stress Management in the Workplace</title>
+      <item identifier="item_1" identifierref="res_1" isvisible="true">
+        <title>Mindfulness &amp; Stress Management in the Workplace</title>
+        <imsss:sequencing>
+          <imsss:deliveryControls completionSetByContent="true" objectiveSetByContent="true"/>
+        </imsss:sequencing>
+      </item>
+      <imsss:sequencing>
+        <imsss:rollupRules rollupObjectiveSatisfied="true" rollupProgressCompletion="true">
+          <imsss:rollupRule childActivitySet="all">
+            <imsss:rollupConditions>
+              <imsss:rollupCondition condition="satisfied"/>
+            </imsss:rollupConditions>
+            <imsss:rollupAction action="satisfied"/>
+          </imsss:rollupRule>
+        </imsss:rollupRules>
+      </imsss:sequencing>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res_1" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="course.css"/>
+      <file href="course.js"/>
+      <file href="fonts/gfs-didot-latin-400-normal.woff2"/>
+      <file href="fonts/gfs-didot-vietnamese-400-normal.woff2"/>
+      <file href="fonts/mulish-latin-400-italic.woff2"/>
+      <file href="fonts/mulish-latin-400-normal.woff2"/>
+      <file href="fonts/mulish-latin-600-normal.woff2"/>
+      <file href="fonts/mulish-latin-700-normal.woff2"/>
+      <file href="fonts/mulish-latin-ext-400-normal.woff2"/>
+      <file href="img/askflower.webp"/>
+      <file href="img/body.webp"/>
+      <file href="img/edge-dark.webp"/>
+      <file href="img/edge.webp"/>
+      <file href="img/grain-dark.webp"/>
+      <file href="img/grain.webp"/>
+      <file href="img/hill-dark.webp"/>
+      <file href="img/hill-phone-dark.webp"/>
+      <file href="img/hill-phone.webp"/>
+      <file href="img/hill.webp"/>
+      <file href="img/lesson1-dark.webp"/>
+      <file href="img/lesson1-wide-dark.webp"/>
+      <file href="img/lesson1-wide.webp"/>
+      <file href="img/lesson1.webp"/>
+      <file href="img/lesson2-dark.webp"/>
+      <file href="img/lesson2-wide-dark.webp"/>
+      <file href="img/lesson2-wide.webp"/>
+      <file href="img/lesson2.webp"/>
+      <file href="img/lesson3-dark.webp"/>
+      <file href="img/lesson3-wide-dark.webp"/>
+      <file href="img/lesson3-wide.webp"/>
+      <file href="img/lesson3.webp"/>
+      <file href="img/petals.webp"/>
+      <file href="img/phone-dark.webp"/>
+      <file href="img/phone.webp"/>
+      <file href="img/title-dark.webp"/>
+      <file href="img/title.webp"/>
+      <file href="img/vine_small-dark.webp"/>
+      <file href="img/vine_small.webp"/>
+      <file href="img/wrap-dark.webp"/>
+      <file href="img/wrap-wide-dark.webp"/>
+      <file href="img/wrap-wide.webp"/>
+      <file href="img/wrap.webp"/>
+      <file href="index.html"/>
+      <file href="lms.css"/>
+      <file href="lms.js"/>
+      <file href="mindfulness-and-stress-management.pdf"/>
+      <file href="pdf-lib-LICENSE.md"/>
+      <file href="pdf-lib.min.js"/>
+      <file href="plan-walkthrough.mp3"/>
+      <file href="practice.js"/>
+      <file href="settings.js"/>
+      <file href="title.js"/>
+      <file href="video/guided-meditation.jpg"/>
+      <file href="video/guided-meditation.mp4"/>
+      <file href="video/guided-meditation.vtt"/>
+      <file href="video/mindfulness.jpg"/>
+      <file href="video/mindfulness.mp4"/>
+      <file href="video/mindfulness.vtt"/>
+      <file href="video/stress-in-the-workplace.jpg"/>
+      <file href="video/stress-in-the-workplace.mp4"/>
+      <file href="video/stress-in-the-workplace.vtt"/>
+    </resource>
+  </resources>
+</manifest>

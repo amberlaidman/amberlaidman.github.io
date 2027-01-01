@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Amber's LMS, test build</title>
+<link rel="stylesheet" href="lms.css"></head><body>
+<a class="skip" href="#main">Skip to the course</a>
+<header class="top">
+<div class="brand"><img src="divider.svg" alt="" class="curl"><h1>Amber's LMS</h1><span class="tag">Test build</span></div>
+<div class="disp"><button type="button" id="disp-btn" class="btn plain" aria-expanded="false" aria-controls="disp-panel">Display</button>
+<div id="disp-panel" role="group" aria-label="Display choices" hidden>
+<div class="dh"><p class="dl" id="size-l">Text size</p><button type="button" id="pref-reset" class="btn plain sm2">Reset all</button></div>
+<div class="seg" role="group" aria-labelledby="size-l"><button type="button" data-size="normal" aria-pressed="true">Standard</button><button type="button" data-size="large" aria-pressed="false">Large</button><button type="button" data-size="xlarge" aria-pressed="false">Largest</button></div>
+<p class="dl" id="sp-l">Spacing between lines</p>
+<div class="seg" role="group" aria-labelledby="sp-l"><button type="button" data-spacing="normal" aria-pressed="true">Standard</button><button type="button" data-spacing="roomy" aria-pressed="false">Roomy</button><button type="button" data-spacing="roomiest" aria-pressed="false">Roomiest</button></div>
+<p class="dl" id="ft-l">Reading font</p>
+<div class="seg" role="group" aria-labelledby="ft-l"><button type="button" data-font="course" aria-pressed="true">Course font</button><button type="button" data-font="plain" aria-pressed="false">Plain sans</button><button type="button" data-font="hyper" aria-pressed="false">Hyperlegible</button></div>
+<label class="chk"><input type="checkbox" id="pref-contrast"><span>Stronger contrast (this page)</span></label>
+<label class="chk"><input type="checkbox" id="pref-motion"><span>Stop movement and animation</span></label>
+<div class="kb"><button type="button" id="kb-btn" class="linkbtn" aria-expanded="false" aria-controls="kb-list">Keyboard help</button>
+<ul id="kb-list" class="keys" hidden><li><kbd>Tab</kbd><span>Move to the next button or link</span></li><li><kbd>Shift + Tab</kbd><span>Move back</span></li><li><kbd>Enter or Space</kbd><span>Select the button you are on</span></li><li><kbd>Esc</kbd><span>Close this panel</span></li></ul></div>
+<p class="sm">The course has its own Lessons menu, search and light or dark mode. Your choices here stay in this browser.</p>
+</div></div>
+</header>
+<div id="note" role="status" hidden></div>
+<main id="main" tabindex="-1">
+<section id="course-panel"><iframe id="course-frame" title="Mindfulness and Stress Management in the Workplace" src="course/index.html"></iframe></section>
+</main>
+<footer>© 2026 Amber Laidman. All rights reserved. Results in this test build are saved in this browser only, and nobody is identified by name.</footer>
+<script src="store.js"></script><script src="scorm.js"></script><script src="app.js"></script>
+</body></html>

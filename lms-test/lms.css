@@ -1,0 +1,67 @@
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk.ttf) format("truetype");font-weight:300 700;font-display:swap}
+:root{--sage:#2e5461;--deep:#2e5461;--paper:#f5f1e8;--ink:#1e2a2e;--soft:#46606a;--leaf:#c7e0d0;--mid:#7fa896;--terra:#2e5461;--cream:#f5f1e8;--line:#d5e1d0;--card:#fff}
+*{box-sizing:border-box}
+html{font-size:100%}html[data-size=large]{font-size:118%}html[data-size=xlarge]{font-size:136%}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.55 "Space Grotesk","Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+.skip{position:absolute;left:8px;top:-300px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{top:8px}
+.top{flex-shrink:0;background:#f5f1e8;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.curl{width:46px;height:30px;object-fit:cover;object-position:left center;border-radius:15px;background:var(--sage)}
+.brand h1{font:400 1.5rem/1.2 Fraunces,Georgia,serif;margin:0}
+.tag{background:var(--leaf);color:#1f3b44;padding:2px 12px;border-radius:14px;font-size:.875rem}
+.tabs{display:flex;gap:4px;background:var(--leaf);padding:4px;border-radius:26px;margin-left:auto}
+.tabs button{font:600 1rem "Space Grotesk",Arial,sans-serif;color:#1f3b44;background:transparent;border:0;border-radius:22px;padding:8px 22px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--sage);color:#fff}
+.disp{position:relative}
+#disp-panel{max-height:calc(100vh - 90px);overflow:auto;position:absolute;right:0;top:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 8px 28px rgba(30,43,30,.2)}
+#disp-panel[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.dh .dl{margin:0}.sm2{min-height:36px;padding:4px 14px;font-size:.875rem}.dl{margin:0 0 6px;font-weight:700;font-size:.9375rem}
+.seg{display:flex;gap:6px;margin-bottom:14px}.seg button{flex:1;font:600 .9375rem "Space Grotesk",Arial,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--mid);background:#fff;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;font-size:.9375rem;cursor:pointer}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--sage);flex:none}
+.kb{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.linkbtn{font:700 .9375rem "Space Grotesk",Arial,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 2px;cursor:pointer}
+.keys{list-style:none;margin:4px 0 6px;padding:0;font-size:.875rem}.keys[hidden]{display:none}.keys li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--leaf)}.keys kbd{flex:0 0 7.5rem;font:700 .8125rem "Space Grotesk",Arial,sans-serif;background:var(--paper);border:1px solid var(--mid);border-radius:6px;padding:2px 8px;text-align:center;align-self:flex-start}
+.top button:focus-visible,.btn:focus-visible,a:focus-visible,.chk input:focus-visible,#main:focus-visible{outline:3px solid #1b3fa0;outline-offset:2px}
+#note{flex-shrink:0;background:#f6e3a8;color:#4a3a05;padding:10px 24px;font-size:.9375rem;border-bottom:1px solid #F3DFBB}
+#note[hidden]{display:none}
+main{flex:1;display:flex;flex-direction:column}main:focus{outline:none}
+#course-panel{flex:1;display:flex}
+#course-panel[hidden],#dash-panel[hidden]{display:none}
+#course-frame{flex:1;border:0;width:100%;min-height:calc(100vh - 120px)}
+#dash-panel{padding:8px 24px 30px;max-width:1100px;width:100%;margin:0 auto}
+h2{font:400 1.5rem Fraunces,Georgia,serif;margin:26px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:18px}
+.card{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.card h3{margin:0 0 8px;font:400 1.1875rem Fraunces,Georgia,serif}
+.big{font:400 2.75rem/1.1 Fraunces,Georgia,serif;color:var(--terra)}
+.sm{font-size:.9375rem;color:var(--soft);margin-top:6px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-bottom:16px}
+.q .qt{margin:0 0 4px;font-weight:600}.q .qn{font-size:.875rem;color:var(--soft);margin:0 0 8px}
+.bar{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:1rem}
+.bar .lab{flex:0 0 46%}.bar .tr{flex:1;height:20px;background:var(--leaf);border-radius:10px;overflow:hidden}
+.bar .fl{display:block;height:20px;background:var(--mid);border-radius:10px}
+.bar.ok .fl{background:var(--terra)}.bar .n{flex:0 0 5.5rem;text-align:right;color:var(--soft)}
+.foot{margin-top:22px;font-size:.9375rem;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{font:600 1rem "Space Grotesk",Arial,sans-serif;background:var(--terra);color:#fff;border:0;border-radius:22px;padding:10px 22px;min-height:44px;cursor:pointer}
+.btn.plain{background:#fff;color:var(--ink);border:2px solid var(--mid)}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+footer{flex-shrink:0;padding:12px 24px;font-size:.875rem;color:var(--soft);border-top:1px solid var(--line)}
+html[data-spacing=roomy] body{line-height:1.8}html[data-spacing=roomy] main p,html[data-spacing=roomy] main li{line-height:1.8}
+html[data-spacing=roomiest] body{line-height:2.1}html[data-spacing=roomiest] main,html[data-spacing=roomiest] footer{letter-spacing:.04em;word-spacing:.1em}html[data-spacing=roomiest] main p,html[data-spacing=roomiest] main li{line-height:2.1}#disp-panel{line-height:1.45!important;letter-spacing:normal!important;word-spacing:normal!important}
+html[data-font=plain] body,html[data-font=plain] button,html[data-font=plain] h1,html[data-font=plain] h2,html[data-font=plain] h3{font-family:Arial,Helvetica,sans-serif}
+html[data-contrast=high]{--paper:#fff;--ink:#000;--soft:#000;--line:#000;--leaf:#e8e8e8;--mid:#000;--terra:#8A3200;--sage:#1d3a19}
+html[data-contrast=high] .tag{background:#fff;border:1px solid #000;color:#000}
+html[data-contrast=high] .tabs button{color:#000}html[data-contrast=high] .tabs button[aria-selected=true]{color:#fff}
+html[data-contrast=high] .bar .tr{border:1px solid #000;background:#fff}
+html[data-motion=stop] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:640px){.top{padding:10px 14px}.tabs{margin-left:0;width:100%}.tabs button{flex:1}.disp{margin-left:auto}.brand h1{font-size:1.25rem}#dash-panel{padding:4px 14px 26px}.bar{flex-wrap:wrap}.bar .lab{flex:1 0 100%}#note{padding:10px 14px}}
+.disp{margin-left:auto}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/AtkinsonHyperlegible-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/AtkinsonHyperlegible-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/AtkinsonHyperlegible-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/AtkinsonHyperlegible-BoldItalic.ttf) format("truetype");font-weight:700;font-style:italic;font-display:swap}
+html[data-font=hyper] body,html[data-font=hyper] button,html[data-font=hyper] h1,html[data-font=hyper] h2,html[data-font=hyper] h3{font-family:"Atkinson Hyperlegible",Arial,Helvetica,sans-serif}
+.unavail{max-width:34rem;margin:48px auto;padding:0 20px}.unavail h2{font-family:Fraunces,Georgia,serif;font-size:1.75rem;margin:0 0 10px}
