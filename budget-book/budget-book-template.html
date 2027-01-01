@@ -611,13 +611,13 @@ async function imgTx(file,mon){if(!sample)throw new Error("noSample");uplBusy="C
   const r=await sample.json(TXPROMPT+`\n\nThe image is a screenshot of credit card transactions. If a date shows no year, use the year from ${mon}. If a date shows no day, use ${mon}-01.`,{images:[file],modelTier:"default",cache:false});return cleanTx(r)}
 function startPreview(tx,fileName,kind){if(!tx.length){uplBusy="";upl={...upl,stage:null};render();toast("No purchases found in that file.");return}
   tx.forEach(t=>{const r=ruleFor(t.merchant);if(r)t.bucket=r});
-  const sn=srcName();upl={...upl,stage:"preview",tx,fileName,kind,src:sn};uplBusy="";render();
+  const sn=srcName();upl={...upl,stage:"preview",tx,fileName,kind,src:sn,target:""};uplBusy="";render();
   setTimeout(()=>{const c=$("#uplCard");if(c)c.scrollIntoView({block:"start"})},40)}
-function rUplPreview(){const u=upl;const tx=u.tx;const months=[...new Set(tx.map(t=>t.date.slice(0,7)))].sort();
+function rUplPreview(){const u=upl;const tx=u.tx;const tgt=u.target||"";const own=[...new Set(tx.map(t=>t.date.slice(0,7)))].sort();const months=tgt?[tgt]:own;
   const byB={};tx.forEach(t=>byB[t.bucket]=(byB[t.bucket]||0)+t.amount);const total=tx.reduce((a,t)=>a+t.amount,0);
   const mer={};tx.forEach(t=>{const k=t.merchant.toLowerCase();const m=mer[k]||(mer[k]={name:t.merchant,amt:0,n:0,b:t.bucket});m.amt+=t.amount;m.n++});
   const topM=Object.values(mer).sort((a,b)=>b.amt-a.amt).slice(0,15);
-  const src=(S.history&&S.history.sources||[]).find(x=>x.id===(u.src&&u.src.id));const over=src?months.filter(m=>src.byMonth&&src.byMonth[m]):[];
+  const src=(S.history&&S.history.sources||[]).find(x=>x.id===(u.src&&u.src.id));const over=src?months.filter(m=>src.byMonth&&src.byMonth[m]):[];const mtot=m=>Object.values((src&&src.byMonth&&src.byMonth[m])||{}).reduce((a,b)=>a+b,0);const dup=src&&(src.files||[]).find(f=>f.n===u.fileName&&Math.abs(f.t-total)<0.01);const shM=(m,d)=>{const [y,mo]=m.split("-").map(Number);const dt=new Date(y,mo-1+d,1);return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")};const opts=own.length?[...new Set([shM(own[0],-1),...own,shM(own[own.length-1],1)])]:[];
   const subs=Object.values(mer).filter(m=>m.b!=="bills"&&SUBS.test(m.name)&&!onList(m.name)).slice(0,6);
   return `<div class="card" id="uplCard" style="border-color:var(--accent)"><div class="between"><h2>Check before saving</h2><span class="tiny faint">${esc(u.fileName)}</span></div>
   <p class="small muted" style="margin:4px 0 8px"><b>${esc(u.src?u.src.name:"Card")}</b> · ${tx.length} purchases · ${money(total)} · ${months.length?esc(monthLabel(months[0]))+(months.length>1?" – "+esc(monthLabel(months[months.length-1])):""):""}</p>
@@ -626,22 +626,25 @@ function rUplPreview(){const u=upl;const tx=u.tx;const months=[...new Set(tx.map
   <h3 style="margin-top:12px">Top places <span class="tiny faint" style="font-family:var(--body);font-weight:400">tap to change category</span></h3>
   <div class="ledger">${topM.map(m=>`<button type="button" class="ln" data-act="upl-merch" data-n="${esc(m.name)}" style="background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%"><span class="grow">${esc(m.name)} <span class="tiny faint">${m.n}× · ${esc(bucketName(m.b))}</span></span><span>${money(m.amt)}</span></button>`).join("")}</div>
   ${subs.length?`<div class="note" style="margin-top:10px"><b>Looks like subscriptions not on your list:</b> ${subs.map(m=>esc(m.name)).join(", ")}. Add them in Expenses if they repeat.</div>`:""}
-  ${over.length?`<p class="small" style="color:var(--warn);margin:10px 0 0">This replaces what's saved for ${esc(u.src.name)} in ${over.map(m=>esc(monthLabel(m))).join(", ")}.</p>`:""}
-  <div class="btns" style="margin-top:10px"><button class="btn pri sm" data-act="upl-save" ${u.src?"":"disabled"}>Save to Trends</button><button class="btn sm" data-act="upl-cancel">Discard</button></div>
+  <div class="field" style="margin-top:10px"><label for="uplTarget">Count this file in</label><select id="uplTarget" class="fsel" data-act="upl-target"><option value=""${tgt?"":" selected"}>Each purchase in its own month</option>${opts.map(m=>`<option value="${m}"${tgt===m?" selected":""}>${esc(monthLabel(m))}</option>`).join("")}</select></div>
+  ${over.length?`<p class="small" style="color:var(--warn);margin:10px 0 0">This adds to what's saved for ${esc(u.src.name)}: ${over.map(m=>esc(monthLabel(m))+" ("+money(mtot(m))+" already)").join(", ")}.</p>`:""}
+  ${dup?`<p class="small" style="color:var(--bad);margin:10px 0 0">You already saved a file with this name and total${dup.d?" on "+esc(dup.d):""}. Saving it again would count it twice.</p>`:""}
+  <div class="btns" style="margin-top:10px"><button class="btn pri sm" data-act="upl-save" ${u.src?"":"disabled"}>${dup?"Save anyway":"Save to Trends"}</button><button class="btn sm" data-act="upl-cancel">Discard</button></div>
   ${u.src?"":`<p class="tiny" style="color:var(--bad)">Pick a card or type a new card name first.</p>`}</div>`}
 function saveUpload(){const u=upl;const sn=u.src;if(!sn)return;
   if(!S.history)S.history={sources:[],note:"",updated:""};const H=S.history;H.sources=H.sources||[];
   let src=H.sources.find(x=>x.id===sn.id);if(!src){src={id:sn.id,name:sn.name,byMonth:{}};H.sources.push(src)}src.byMonth=src.byMonth||{};
-  const byM={};u.tx.forEach(t=>{const m=t.date.slice(0,7);(byM[m]=byM[m]||[]).push(t)});
+  const tg=u.target||"";const byM={};u.tx.forEach(t=>{const m=tg||t.date.slice(0,7);(byM[m]=byM[m]||[]).push(t)});
   const touched=new Set();
-  for(const [m,list] of Object.entries(byM)){const bb={};list.forEach(t=>bb[t.bucket]=Math.round(((bb[t.bucket]||0)+t.amount)*100)/100);src.byMonth[m]=bb;
-    const agg={};list.forEach(t=>{const k=t.merchant.toLowerCase()+"|"+t.bucket;const a=agg[k]||(agg[k]=[t.merchant,t.bucket,0,t.fixed?1:0]);a[2]=Math.round((a[2]+t.amount)*100)/100});
+  for(const [m,list] of Object.entries(byM)){const bb={...(src.byMonth[m]||{})};list.forEach(t=>bb[t.bucket]=Math.round(((bb[t.bucket]||0)+t.amount)*100)/100);src.byMonth[m]=bb;
+    const agg={};const did0=src.id+"_"+m.slice(0,4);const old=(HM()[did0]&&HM()[did0].byMonth&&HM()[did0].byMonth[m])||[];old.forEach(r=>{agg[r[0].toLowerCase()+"|"+r[1]]=[r[0],r[1],r[2],r[3]?1:0]});list.forEach(t=>{const k=t.merchant.toLowerCase()+"|"+t.bucket;const a=agg[k]||(agg[k]=[t.merchant,t.bucket,0,t.fixed?1:0]);a[2]=Math.round((a[2]+t.amount)*100)/100});
     const rows=Object.values(agg).sort((a,b)=>b[2]-a[2]).slice(0,25).map(r=>r[3]?r:r.slice(0,3));
     const did=src.id+"_"+m.slice(0,4);const doc=HM()[did]||(HM()[did]={source:src.id,year:Number(m.slice(0,4)),byMonth:{}});doc.byMonth[m]=rows;touched.add(did)}
+  src.files=(src.files||[]).concat([{n:u.fileName,t:Math.round(u.tx.reduce((a,t)=>a+t.amount,0)*100)/100,d:today.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}]).slice(-60);
   delete src.estimated;const keys=Object.keys(src.byMonth).sort();src.coverage=monthLabel(keys[0])+(keys.length>1?" – "+monthLabel(keys[keys.length-1]):"");
   H.updated=today.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
   save("history");touched.forEach(d=>save("h:"+d));
-  const n=Object.keys(byM).length;upl={card:src.id};render();toast(`Saved ${n} month${n>1?"s":""} for ${src.name}`)}
+  const n=Object.keys(byM).length;upl={card:src.id};render();toast(`Added ${n} month${n>1?"s":""} to ${src.name}`)}
 function editUplMerchant(name){const u=upl;const k=name.toLowerCase();const cur=(u.tx.find(t=>t.merchant.toLowerCase()===k)||{}).bucket||"other";
   openSheet({title:name,values:{bucket:cur,scope:"always"},fields:[
     {k:"bucket",label:"Category",type:"select",full:true,opts:BUCKETS.map(b=>[b,bucketName(b)])},
@@ -1137,6 +1140,7 @@ V.addEventListener("change",async e=>{
     case"upl-card":upl={...(upl||{}),card:el.value};render();break;
     case"upl-name":upl={...(upl||{}),newName:el.value};break;
     case"upl-month":upl={...(upl||{}),month:el.value};break;
+    case"upl-target":upl={...(upl||{}),target:el.value};render();setTimeout(()=>{const c=$("#uplCard");if(c)c.scrollIntoView({block:"nearest"})},0);break;
     case"upl-file":{const f=el.files&&el.files[0];if(!f)break;const nm=f.name;const low=nm.toLowerCase();
       try{if(/\.csv$/.test(low)||f.type==="text/csv"){startPreview(csvTx(await f.text()),nm,"csv")}
         else if(/\.pdf$/.test(low)||f.type==="application/pdf"){if(!sample){toast("Reading PDFs needs Claude, which isn't available in this view.");break}startPreview(await pdfTx(f),nm,"pdf")}
